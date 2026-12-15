@@ -67,17 +67,18 @@ public partial class Board{
  Surface page=new(4000,3000);
  Stroke stroke;
  Tiles tiles=new();
- public Board(string? version=null){Version=version??Desktop.Stage;stroke=new(page);ConfigureStroke();if(Painter)stroke.Settings=presets[current];}
+ public Board(string? version=null){Version=version??Desktop.Stage;stroke=new(page);ConfigureStroke();if(Painter){Manager.New();Camera=Manager.Front.View;Rebind();}}
  public override void Render(DrawingContext context){
   var bounds=new Rect(Bounds.Size);
   context.FillRectangle(Brushes.DimGray,bounds);
   context.Custom(new Tiles.Draw(tiles,bounds,Camera,Scale,W,H));Outline(context);
  }
  void Present(long start){
-  tiles.Update(page);UpdatePanel();InvalidateVisual();
+  if(Painter){Doc.Compose();tiles.Update(Doc.Composite);}else tiles.Update(page);UpdatePanel();InvalidateVisual();
   shell?.FrameWork(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
  }
 }
+
 
 
 

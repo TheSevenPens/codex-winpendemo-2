@@ -47,14 +47,19 @@ public partial class Board{
    DocumentSize=new(W,H),Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°",$"{current} {stroke.Size:0.#} px"],
    Layers=[new("1","paint","Layer 1",true,false,false,1,"normal",(int)Revision)],CurrentLayerId="1",Paper=new("#ffffff",true)
   };
-  return snapshot;
+  return Painter?WithDocument(snapshot):snapshot;
  }
  IReadOnlyList<SettingInfo> Settings()=>[new("brush.size","Size","slider",stroke.Size,1,300)];
  public new CommandState IsEnabled(string id,object? args=null){
+  if(Painter){
+   bool? enabled=id switch{"layer.new"=>true,"layer.delete"=>Doc.Layers.Count>1&&!Doc.Selected.Locked,"edit.undo"=>Doc.Depth>0,"edit.redo"=>Doc.CanRedo,_=>(bool?)null};
+   if(enabled!=null)return enabled.Value?CommandState.On:CommandState.Off("No available edit");
+  }
   if(id.StartsWith("view.")||id.StartsWith("brush.")||id.StartsWith("tool.")||id.StartsWith("help.")||shell?.Handles(id)==true)return CommandState.On;
   return CommandState.Off("Unavailable at this stage");
  }
  public void Run(string id,object? args=null){
+  if(LayerAction(id))return;
   double x=PixelWidth*.5,y=PixelHeight*.5;
   switch(id){
    case "view.fit":Fit();break;
@@ -76,6 +81,7 @@ public partial class Board{
   shell?.Changed("brush","tool","status");
  }
  public void SetValue(string path,object? value,Phase phase){
+  if(LayerSetting(path,value,phase))return;
   double N()=>Convert.ToDouble(value,System.Globalization.CultureInfo.InvariantCulture);
   switch(path){
    case "brush.current":
@@ -94,3 +100,4 @@ public partial class Board{
  public Avalonia.Media.Imaging.Bitmap? Thumbnail(string layerId,int width,int height)=>null;
  public string Notes()=>"4000 × 3000 px · 8-bit layers. No layered save. Closing loses work. Touch is ignored. No selections, blend modes or transforms.";
 }
+

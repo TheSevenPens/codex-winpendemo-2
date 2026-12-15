@@ -11,6 +11,7 @@ public readonly record struct Dab(double X,double Y,double Diameter,double Minor
 public partial class Stroke{
  public BrushSettings Settings=new();
  public Action<Dab>? Observe;
+ public Action? Commit;
  readonly Dictionary<int,float[]> masks=[];
  readonly Stack<float[]> pool=[];
  double remaining;
@@ -33,7 +34,7 @@ public partial class Stroke{
 #endif
    foreach(var m in masks.Values)pool.Push(m);
    masks.Clear();
-   page.Finish(s.Phase==Contact.Cancel);return;
+   if(s.Phase==Contact.Up&&Commit!=null)Commit();else page.Finish(s.Phase==Contact.Cancel);return;
   }
   if(s.Phase==Contact.Down){Stamp(s);last=s;return;}
   double dx=s.X-last.X,dy=s.Y-last.Y,len=Math.Sqrt(dx*dx+dy*dy);
@@ -106,3 +107,4 @@ public partial class Stroke{
   }
  }
 }
+

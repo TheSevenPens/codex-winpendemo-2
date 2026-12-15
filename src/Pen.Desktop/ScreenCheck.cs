@@ -100,7 +100,7 @@ public partial class Board{
    Camera=v;InvalidateVisual();
    var partial=await CanvasShot();
    if(k==0)ScreenCheck.Save(Path.Combine(AppContext.BaseDirectory,"replay.png"),partial,PixelWidth,PixelHeight);
-   var old=tiles;tiles=new();
+   var old=tiles;tiles=new();if(Painter)Doc.Refresh();
    for(int i=0;i<page.Blocks.Length;i++)if(page.Blocks[i]!=null)page.Dirty.Add(i);
    Present(Stopwatch.GetTimestamp());var full=await CanvasShot();old.Dispose();
    t.Check("Partial"+(++k),partial.AsSpan().SequenceEqual(full),$"{v.Zoom:P1}, {v.Angle} degrees, mirror {v.MirrorX}");
@@ -115,6 +115,7 @@ public partial class Board{
   return true;
  }
 }
+
 
 
 

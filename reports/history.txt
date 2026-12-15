@@ -1,0 +1,2 @@
+ budget 65000000 peak 64998400 steps 82 dropped 121
+ budget 512000000 peak 160043520 steps 203 dropped 0

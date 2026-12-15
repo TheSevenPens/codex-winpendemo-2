@@ -154,7 +154,7 @@ public partial class Board:Control {
   Process(s);
  }
  void Process(Sample s){
-  stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
+  if(Painter){Paint(s);return;}stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
  
  public void Cancel(bool reset=false){
@@ -220,6 +220,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 
