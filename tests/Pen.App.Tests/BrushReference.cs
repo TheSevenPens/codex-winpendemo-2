@@ -60,6 +60,14 @@ public class BrushReference{
    Assert.Equal(rate/2+1,n);Assert.Equal(1-Math.Pow(.8,n),page.OpacityAt(60,40),6);
   }
  }
+ [Fact]public void AlphaCancel(){
+  var page=new Surface(200,200){MeasureAlpha=true};var pen=new Stroke(page){Settings=new(){Tip=Tip.Opacity}};
+  for(int i=1;i<=6;i++){
+   pen.Push(new(50,50,.2,1,Phase:Contact.Down));
+   pen.Push(new(50,50,0,2,Phase:i%2==0?Contact.Cancel:Contact.Up));
+   Assert.Equal(1-Math.Pow(.8,(i+1)/2),page.OpacityAt(50,50),6);
+  }
+ }
  [Fact]public void C3(){
   var (page,_)=Render(Line(100),new(){Tip=Tip.Opacity});
   Assert.Equal(.5,page.OpacityAt(40,50),6);

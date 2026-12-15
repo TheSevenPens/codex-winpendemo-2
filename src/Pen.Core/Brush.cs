@@ -128,8 +128,8 @@ public partial class Stroke{
    float[]? precise=null,initial=null;
    if(page.MeasureAlpha){
     page.Alpha.TryGetValue(key,out initial);
-    if(!page.LiveAlpha.TryGetValue(key,out precise))
-     page.LiveAlpha[key]=precise=initial?.ToArray()??new float[4096];
+    precise=page.EditAlpha(key,initial);
+
    }
    for(int y=y0;y<y1;y++){
     double dy=y+.5-s.Y,dy2=dy*dy;

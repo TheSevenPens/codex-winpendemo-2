@@ -1,0 +1,84 @@
+  WinPenKit -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\external\WinPenKit\WinPenKit\bin\Release\net10.0-windows\WinPenKit.dll
+  PenShell -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell\bin\Release\net11.0-windows\PenShell.dll
+  Pen.Core -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Core\bin\Release\net11.0-windows\Pen.Core.dll
+  WinPenKit.Avalonia -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\external\WinPenKit\WinPenKit.Avalonia\bin\Release\net10.0-windows\WinPenKit.Avalonia.dll
+  PenShell.Conformance -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell.Conformance\bin\Release\net11.0-windows\PenShell.Conformance.dll
+  PenShell.Bench -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell.Bench\bin\Release\net11.0-windows\PenShell.Bench.dll
+  Pen.Interaction -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Interaction\bin\Release\net11.0-windows\Pen.Interaction.dll
+  Pen.Replay -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Replay\bin\Release\net11.0-windows\Pen.Replay.dll
+  Pen.Desktop -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Desktop\bin\Release\net11.0-windows\Pen.Desktop.dll
+  Pen.App.Stage0 -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.App.Stage0\bin\Release\net11.0-windows\Pen.App.Stage0.dll
+  Pen.App.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\bin\Release\net11.0-windows\Pen.App.Tests.dll
+Test run for C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\bin\Release\net11.0-windows\Pen.App.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\bin\Release\net11.0-windows\Pen.App.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 11.0.0)
+[xUnit.net 00:00:00.25]   Discovering: Pen.App.Tests
+[xUnit.net 00:00:00.51]   Discovered:  Pen.App.Tests
+[xUnit.net 00:00:00.71]   Starting:    Pen.App.Tests
+  Passed BrushReference.C3 [203 ms]
+  Passed BrushReference.B7 [23 ms]
+  Passed BrushReference.B5 [6 ms]
+  Passed BrushReference.B9 [1 ms]
+  Passed BrushReference.B1 [< 1 ms]
+  Passed BrushReference.AlphaCancel [< 1 ms]
+  Passed BrushReference.B8 [3 ms]
+  Passed BrushReference.B2 [< 1 ms]
+  Passed BrushReference.B4 [8 ms]
+  Passed BrushReference.B10 [2 ms]
+  Passed TileChecks.WP2(tip: Width) [294 ms]
+  Standard Output Messages:
+ Width: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Eraser) [54 ms]
+  Standard Output Messages:
+ Eraser: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Rotation) [107 ms]
+  Standard Output Messages:
+ Rotation: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Direction) [108 ms]
+  Standard Output Messages:
+ Direction: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Fixed) [15 ms]
+  Standard Output Messages:
+ Fixed: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Airbrush) [44 ms]
+  Standard Output Messages:
+ Airbrush: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Round) [49 ms]
+  Standard Output Messages:
+ Round: 0 allocated bytes
+
+
+[xUnit.net 00:00:01.73]   Finished:    Pen.App.Tests (ID = 'c74238a8d0eb08c83190c960d6917ac0130f7d9d16127bc18e50f5577409d378')
+  Passed TileChecks.WP2(tip: Amount) [45 ms]
+  Standard Output Messages:
+ Amount: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Opacity) [123 ms]
+  Standard Output Messages:
+ Opacity: 0 allocated bytes
+
+
+  Passed TileChecks.WP2(tip: Pencil) [100 ms]
+  Standard Output Messages:
+ Pencil: 0 allocated bytes
+
+
+
+Test Run Successful.
+Total tests: 20
+     Passed: 20
+ Total time: 2.2625 Seconds

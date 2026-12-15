@@ -1,5 +1,5 @@
 using Ink;
-public class TileChecks {
+public class TileChecks(ITestOutputHelper log) {
  [Theory][InlineData(1)][InlineData(3)]
  public void WP1_PF3(int scale){
   var page=new Surface(4000,3000);using var screen=new Tiles();
@@ -11,9 +11,15 @@ public class TileChecks {
   Assert.True(clock.Elapsed.TotalMilliseconds/500<.5);
   Assert.Equal(1,screen.Copies);screen.Update(page);Assert.Equal(0,screen.Copies);
  }
- [Fact]public void WP2(){
+ [Theory]
+ [InlineData(Tip.Fixed)][InlineData(Tip.Width)][InlineData(Tip.Opacity)]
+ [InlineData(Tip.Direction)][InlineData(Tip.Amount)][InlineData(Tip.Rotation)]
+ [InlineData(Tip.Round)][InlineData(Tip.Eraser)][InlineData(Tip.Airbrush)][InlineData(Tip.Pencil)]
+ public void WP2(Tip tip){
   var samples=Recording.Load(Path.Combine(AppContext.BaseDirectory,"recordings","fast-stroke.json"));
-  var page=new Surface(4000,3000);var pen=new Stroke(page);using var tiles=new Tiles();var route=new ContactRouter();var view=new View();
+  var page=new Surface(4000,3000);page.MeasureAlpha=tip is >=Tip.Width and <=Tip.Rotation;
+  var pen=new Stroke(page){Settings=new(){Tip=tip,Size=tip switch{Tip.Eraser=>64,Tip.Airbrush=>90,Tip.Pencil=>25,_=>32},
+    FlowMode=tip==Tip.Airbrush,Erase=tip==Tip.Eraser}};using var tiles=new Tiles();var route=new ContactRouter();var view=new View();
   void Play(){
    for(int i=0;i<samples.Length;i++){
     pen.Push(route.Map(samples[i],default,view,true));
@@ -22,6 +28,7 @@ public class TileChecks {
   }
   for(int i=0;i<4;i++)Play();
   long bytes=GC.GetAllocatedBytesForCurrentThread();Play();bytes=GC.GetAllocatedBytesForCurrentThread()-bytes;
+  log.WriteLine($"{tip}: {bytes} allocated bytes");
   Assert.True(bytes<65536,$"allocated {bytes}");
  }
 }

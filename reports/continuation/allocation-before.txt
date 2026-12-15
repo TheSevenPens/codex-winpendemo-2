@@ -1,0 +1,57 @@
+  WinPenKit -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\external\WinPenKit\WinPenKit\bin\Release\net10.0-windows\WinPenKit.dll
+  Pen.Core -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Core\bin\Release\net11.0-windows\Pen.Core.dll
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell\ShellView.cs(499,72): warning CS0618: 'TextBox.Watermark' is obsolete: 'Use PlaceholderText instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell\PenShell.csproj]
+  WinPenKit.Avalonia -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\external\WinPenKit\WinPenKit.Avalonia\bin\Release\net10.0-windows\WinPenKit.Avalonia.dll
+  PenShell -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell\bin\Release\net11.0-windows\PenShell.dll
+  Pen.Interaction -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Interaction\bin\Release\net11.0-windows\Pen.Interaction.dll
+  Pen.Replay -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Replay\bin\Release\net11.0-windows\Pen.Replay.dll
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell.Conformance\Opened.cs(52,111): warning CS0618: 'Bitmap.Save(string, int?)' is obsolete: 'Use the overload accepting BitmapEncoderOptions instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell.Conformance\PenShell.Conformance.csproj]
+  PenShell.Conformance -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell.Conformance\bin\Release\net11.0-windows\PenShell.Conformance.dll
+  PenShell.Bench -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\vendor\windows\reference-shell\src\PenShell.Bench\bin\Release\net11.0-windows\PenShell.Bench.dll
+  Pen.Desktop -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.Desktop\bin\Release\net11.0-windows\Pen.Desktop.dll
+  Pen.App.Stage0 -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\src\Pen.App.Stage0\bin\Release\net11.0-windows\Pen.App.Stage0.dll
+  Pen.App.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\bin\Release\net11.0-windows\Pen.App.Tests.dll
+Test run for C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\bin\Release\net11.0-windows\Pen.App.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.15]     TileChecks.WP2(tip: Width) [FAIL]
+[xUnit.net 00:00:01.33]     TileChecks.WP2(tip: Rotation) [FAIL]
+  Failed TileChecks.WP2(tip: Width) [316 ms]
+  Error Message:
+   allocated 1673616
+  Stack Trace:
+     at TileChecks.WP2(Tip tip) in C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\TileChecks.cs:line 31
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.44]     TileChecks.WP2(tip: Direction) [FAIL]
+[xUnit.net 00:00:01.61]     TileChecks.WP2(tip: Amount) [FAIL]
+[xUnit.net 00:00:01.74]     TileChecks.WP2(tip: Opacity) [FAIL]
+  Failed TileChecks.WP2(tip: Rotation) [112 ms]
+  Error Message:
+   allocated 1706432
+  Stack Trace:
+     at TileChecks.WP2(Tip tip) in C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\TileChecks.cs:line 31
+   at InvokeStub_TileChecks.WP2(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed TileChecks.WP2(tip: Direction) [112 ms]
+  Error Message:
+   allocated 1706432
+  Stack Trace:
+     at TileChecks.WP2(Tip tip) in C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\TileChecks.cs:line 31
+   at InvokeStub_TileChecks.WP2(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed TileChecks.WP2(tip: Amount) [51 ms]
+  Error Message:
+   allocated 1493128
+  Stack Trace:
+     at TileChecks.WP2(Tip tip) in C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\TileChecks.cs:line 31
+   at InvokeStub_TileChecks.WP2(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed TileChecks.WP2(tip: Opacity) [126 ms]
+  Error Message:
+   allocated 1804880
+  Stack Trace:
+     at TileChecks.WP2(Tip tip) in C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\tests\Pen.App.Tests\TileChecks.cs:line 31
+   at InvokeStub_TileChecks.WP2(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+Failed!  - Failed:     5, Passed:     5, Skipped:     0, Total:    10, Duration: 1 s - Pen.App.Tests.dll (net11.0)

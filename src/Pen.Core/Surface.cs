@@ -13,6 +13,13 @@ public sealed class Surface(int width,int height){
  public bool MeasureAlpha {get;set;}
  internal readonly Dictionary<int,float[]> Alpha=[];
  internal readonly Dictionary<int,float[]> LiveAlpha=[];
+ readonly Stack<float[]> spareAlpha=[];
+ internal float[] EditAlpha(int key,float[]? initial){
+  if(LiveAlpha.TryGetValue(key,out var block))return block;
+  if(!spareAlpha.TryPop(out block))block=new float[4096];
+  if(initial==null)Array.Clear(block);else initial.CopyTo(block,0);
+  return LiveAlpha[key]=block;
+ }
  public double OpacityAt(int x,int y){
   int key=y/64*Cols+x/64;
   if(LiveAlpha.TryGetValue(key,out var b)||Alpha.TryGetValue(key,out b))return b[(y&63)*64+(x&63)];
@@ -36,7 +43,16 @@ public sealed class Surface(int width,int height){
    if(cancel){spare.Push(Blocks[k]!);Blocks[k]=b;Dirty.Add(k);}
    else if(b!=null)spare.Push(b);
   }
-  if(!cancel)foreach(var (key,block) in LiveAlpha)Alpha[key]=block;
+  foreach(var (key,block) in LiveAlpha){
+#if FAULTS
+   if(Faults.Is("allocate alpha on every stroke")){if(!cancel)Alpha[key]=block;continue;}
+#endif
+   if(cancel)spareAlpha.Push(block);
+   else{
+    if(Alpha.TryGetValue(key,out var previous))spareAlpha.Push(previous);
+    Alpha[key]=block;
+   }
+  }
   LiveAlpha.Clear();Before.Clear();
  }
 }

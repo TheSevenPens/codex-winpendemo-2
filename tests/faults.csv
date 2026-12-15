@@ -105,3 +105,4 @@
 "size backing in DIPs","App","DisplayMath.D1"
 "drop fractional canvas offset","App","DisplayMath.D3"
 "omit partially painted tiles","App","Integration.C4"
+"allocate alpha on every stroke","App","TileChecks.WP2"
