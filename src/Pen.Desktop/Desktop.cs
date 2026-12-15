@@ -70,8 +70,8 @@ public partial class Board:Control {
  public Window Create(){
   Win=new Window{Title="Pen · Stage "+Desktop.Stage,Width=960,Height=680,WindowStartupLocation=WindowStartupLocation.CenterScreen};
   PointerExited+=(_,_)=>{hover=null;InvalidateVisual();};AttachMouse();ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
-  if(Desktop.Has("--bench")){
-   Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage="2A"});
+  if(Painter||Desktop.Has("--bench")){
+   Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage=Painter?Version:"2A",Prefs=new PenShell.Prefs(Desktop.Args.Length==0?Path.Combine(AppContext.BaseDirectory,"prefs.json"):null)});
   }else Win.Content=Tester?TesterPanel():BenchPanel();
   Win32Properties.AddWndProcHookCallback(Win,TabletGestures.Hook);
   Win.Opened+=(_,_)=>StartInput();
@@ -83,7 +83,7 @@ public partial class Board:Control {
   Win.Screens.Changed+=(_,_)=>session?.RefreshMapping();
   Win.Closed+=(_,_)=>{Stop();tiles.Dispose();};
   Win.ScalingChanged+=(_,_)=>session?.RefreshMapping();
-  SizeChanged+=(_,_)=>Fit();
+  SizeChanged+=(_,_)=>{if(!Painter)Fit();};
   return Win;
  }
  public void Fit(){
@@ -148,7 +148,7 @@ public partial class Board:Control {
  public void Feed(Sample raw,XY origin){
   if(Tester)Read(raw,origin);if(injecting)delivered.Add(raw);last=Stopwatch.GetTimestamp();
   double x=raw.X-origin.X,y=raw.Y-origin.Y;
-  var s=route.Map(raw,origin,Camera,x>=0&&y>=0&&x<Bounds.Width*Scale&&y<Bounds.Height*Scale);
+  var s=route.Map(raw,origin,Camera,!blocked&&!panning&&!panHeld&&x>=0&&y>=0&&x<Bounds.Width*Scale&&y<Bounds.Height*Scale);
   hover=x>=0&&y>=0&&x<PixelWidth&&y<PixelHeight?s:null;
   if(recording)capture.Add(s);
   Process(s);
@@ -220,6 +220,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 

@@ -4,6 +4,7 @@
   <Project Path="external/WinPenKit/WinPenKit/WinPenKit.csproj" />
   <Project Path="src/Pen.App.Stage0/Pen.App.Stage0.csproj" />
   <Project Path="src/Pen.App.Stage1/Pen.App.Stage1.csproj" />
+  <Project Path="src/Pen.App.Stage2A/Pen.App.Stage2A.csproj" />
   <Project Path="src/Pen.Core/Pen.Core.csproj" />
   <Project Path="src/Pen.Desktop/Pen.Desktop.csproj" />
   <Project Path="src/Pen.Interaction/Pen.Interaction.csproj" />

@@ -1,5 +1,5 @@
 namespace Ink;
-public class View {
+public partial class View {
  public double Zoom=1, Angle, X,Y;
  public bool MirrorX,MirrorY;
  public double A=>Math.Cos(Angle*Math.PI/180)*Zoom*(MirrorX?-1:1);
@@ -43,4 +43,5 @@ public class ContactRouter {
  public void Cancel(bool reset=false){Active=false;if(reset)held=false;}
 }
 public static class MappingMath { public static XY Origin(double x,double y,double left,double top,double scale)=>new(x+left*scale,y+top*scale); }
+
 
