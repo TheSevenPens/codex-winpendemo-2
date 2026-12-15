@@ -1,4 +1,5 @@
 using SkiaSharp;
+using Avalonia.VisualTree;
 using System.Runtime.InteropServices;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
@@ -24,19 +25,34 @@ public static class Images{
  }
 }
 public partial class Board{
- public unsafe Bitmap? Thumbnail(string layerId,int width,int height){
-  if(!Full||Desktop.Has("--no-thumbs")||Doc.Layers.FirstOrDefault(x=>x.Id==layerId) is not {} layer)return null;
-  using var small=new SKBitmap(width,height,SKColorType.Rgba8888,SKAlphaType.Premul);
-  var dst=MemoryMarshal.Cast<byte,uint>(small.GetPixelSpan());var p=layer.Pixels;
+ readonly Dictionary<string,WeakReference<WriteableBitmap>> miniature=new();
+ void UpdateThumbnail(){
+  if(!Full||shell is not PenShell.ShellView view||!miniature.TryGetValue(Doc.Current,out var weak)||!weak.TryGetTarget(out var live))return;
+  // The layer model hasn't changed. Paint into the existing preview instead of
+  // rebuilding every row, grip and toggle when the stylus lifts.
+  FillThumbnail(live,Doc.Selected.Pixels);
+  foreach(var img in view.GetVisualDescendants().OfType<Image>())if(ReferenceEquals(img.Source,live))img.InvalidateVisual();
+ }
+ public Bitmap? Thumbnail(string layerId,int width,int height){
+  if(!Full||hideThumbs||Desktop.Has("--no-thumbs")||Doc.Layers.FirstOrDefault(x=>x.Id==layerId) is not {} layer)return null;
+  var image=new WriteableBitmap(new(width,height),new(96,96),PixelFormat.Rgba8888,AlphaFormat.Premul);
+  FillThumbnail(image,layer.Pixels);
+  miniature[layerId]=new(image);
+  return image;
+ }
+ static unsafe void FillThumbnail(WriteableBitmap image,Surface p){
+  using var frame=image.Lock();
+  int width=frame.Size.Width,height=frame.Size.Height,W=p.Width,H=p.Height;
+  var dst=new Span<uint>((void*)frame.Address,frame.RowBytes*height/4);
   for(int y=0;y<height;y++)for(int x=0;x<width;x++){
    uint best=0;
    for(int j=0;j<8;j++)for(int i=0;i<8;i++){
     uint c=p.Pixel((x*8+i)*W/(width*8),(y*8+j)*H/(height*8));
     if((c>>24)>(best>>24))best=c;
    }
-   dst[y*width+x]=best;
+   dst[y*frame.RowBytes/4+x]=best;
   }
-  return new Bitmap(PixelFormat.Rgba8888,AlphaFormat.Premul,small.GetPixels(),new(width,height),new(96,96),small.RowBytes);
+
  }
  async void ImageCommand(string id){
   Cancel();var doc=Doc;
@@ -57,4 +73,6 @@ public partial class Board{
   }catch(Exception e){await shell!.Error("Image operation failed",e.Message);}
  }
 }
+
+
 

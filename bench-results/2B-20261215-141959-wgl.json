@@ -1,0 +1,210 @@
+{
+  "schema": "pen-bench-result/1",
+  "tool": {
+    "name": "PenShell.Bench (Avalonia)",
+    "version": "1.0.0"
+  },
+  "benchmarkVersion": "1",
+  "recordingsVersion": "1",
+  "startedAt": "2026-12-15T22:19:59.6853265Z",
+  "app": {
+    "project": "Pen.App.Stage2B wgl",
+    "stage": "2B",
+    "fault": null
+  },
+  "trialsAsked": 1,
+  "setup": {
+    "os": {
+      "name": "Microsoft Windows 10.0.26200",
+      "version": "Microsoft Windows NT 10.0.26200.0",
+      "platform": "X64"
+    },
+    "framework": {
+      "name": "Avalonia",
+      "version": "12.1.2",
+      "dotnet": ".NET 11.0.0",
+      "headless": false
+    },
+    "graphics": {
+      "backend": "WglPlatformOpenGlInterface",
+      "vendor": "not reported",
+      "driver": "not reported"
+    },
+    "gpuKind": "not reported: the runner cannot tell integrated from dedicated",
+    "refresh": {
+      "hz": 59.5,
+      "periodMs": 16.81,
+      "source": "measured: median of 90 idle frames"
+    },
+    "displayScale": 2.25,
+    "window": {
+      "width": 1240,
+      "height": 800
+    },
+    "power": "not reported",
+    "buildType": "Release",
+    "inputPath": "replay into the canvas host: Avalonia pen pointer events raised on the element under the point, not through Windows, the pen driver, WinPenKit or Avalonia's input manager",
+    "presentation": "not seen: the frame callback shows when Avalonia started a frame, not when it reached the screen"
+  },
+  "workloads": [
+    {
+      "id": "fast",
+      "label": "The fast stroke (PF5)",
+      "recording": {
+        "file": "fast-stroke.json",
+        "source": "synthetic (make-synthetic.mjs)",
+        "what": "PF5's fast stroke: a long diagonal sweep in 0.5 s, 180 readings a second in bursts of three"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "revisionReported": true,
+          "appWorkReported": true,
+          "heap": {
+            "beforeMB": 11.31,
+            "afterMB": 26.61,
+            "what": ".NET managed heap only"
+          },
+          "segments": [
+            {
+              "label": "warm-up",
+              "warmUp": true,
+              "brush": null,
+              "size": null,
+              "seconds": 0.96,
+              "frames": 50,
+              "intervals": {
+                "median": 16.01,
+                "p95": 17.48,
+                "p99": null,
+                "max": 132.13
+              },
+              "late": {
+                "count": 2,
+                "frames": [
+                  {
+                    "at": 47.57,
+                    "ms": 38.07,
+                    "appWorkMs": 6.31,
+                    "cause": "below the app"
+                  },
+                  {
+                    "at": 741.99,
+                    "ms": 132.13,
+                    "appWorkMs": 0,
+                    "cause": "below the app"
+                  }
+                ]
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.5,
+                "p95": 1.53,
+                "max": 6.31,
+                "secondMeans": [
+                  0.85
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 1.31,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            },
+            {
+              "label": "The fast stroke (PF5)",
+              "warmUp": false,
+              "brush": null,
+              "size": null,
+              "seconds": 2.53,
+              "frames": 166,
+              "intervals": {
+                "median": 16.01,
+                "p95": 17.14,
+                "p99": null,
+                "max": 20.02
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.17,
+                "p95": 0.7,
+                "max": 2.44,
+                "secondMeans": [
+                  0.36,
+                  0.41,
+                  0.29
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.44,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 1,
+                  "readingsSent": 91,
+                  "penUpMs": 2.05,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 2,
+                  "readingsSent": 91,
+                  "penUpMs": 0.17,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "endedAt": "2026-12-15T22:20:06.2525323Z"
+}

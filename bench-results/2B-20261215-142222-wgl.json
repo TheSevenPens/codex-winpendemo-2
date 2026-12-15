@@ -1,0 +1,766 @@
+{
+  "schema": "pen-bench-result/1",
+  "tool": {
+    "name": "PenShell.Bench (Avalonia)",
+    "version": "1.0.0"
+  },
+  "benchmarkVersion": "1",
+  "recordingsVersion": "1",
+  "startedAt": "2026-12-15T22:22:24.0054598Z",
+  "app": {
+    "project": "Pen.App.Stage2B wgl",
+    "stage": "2B",
+    "fault": null
+  },
+  "trialsAsked": 5,
+  "setup": {
+    "os": {
+      "name": "Microsoft Windows 10.0.26200",
+      "version": "Microsoft Windows NT 10.0.26200.0",
+      "platform": "X64"
+    },
+    "framework": {
+      "name": "Avalonia",
+      "version": "12.1.2",
+      "dotnet": ".NET 11.0.0",
+      "headless": false
+    },
+    "graphics": {
+      "backend": "WglPlatformOpenGlInterface",
+      "vendor": "not reported",
+      "driver": "not reported"
+    },
+    "gpuKind": "not reported: the runner cannot tell integrated from dedicated",
+    "refresh": {
+      "hz": 62.51,
+      "periodMs": 16,
+      "source": "measured: median of 90 idle frames"
+    },
+    "displayScale": 2.25,
+    "window": {
+      "width": 1240,
+      "height": 800
+    },
+    "power": "not reported",
+    "buildType": "Release",
+    "inputPath": "replay into the canvas host: Avalonia pen pointer events raised on the element under the point, not through Windows, the pen driver, WinPenKit or Avalonia's input manager",
+    "presentation": "not seen: the frame callback shows when Avalonia started a frame, not when it reached the screen"
+  },
+  "workloads": [
+    {
+      "id": "fast",
+      "label": "The fast stroke (PF5)",
+      "recording": {
+        "file": "fast-stroke.json",
+        "source": "synthetic (make-synthetic.mjs)",
+        "what": "PF5's fast stroke: a long diagonal sweep in 0.5 s, 180 readings a second in bursts of three"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "revisionReported": true,
+          "appWorkReported": true,
+          "heap": {
+            "beforeMB": 19.42,
+            "afterMB": 30.67,
+            "what": ".NET managed heap only"
+          },
+          "segments": [
+            {
+              "label": "warm-up",
+              "warmUp": true,
+              "brush": null,
+              "size": null,
+              "seconds": 0.86,
+              "frames": 52,
+              "intervals": {
+                "median": 16.01,
+                "p95": 21.3,
+                "p99": null,
+                "max": 33.65
+              },
+              "late": {
+                "count": 1,
+                "frames": [
+                  {
+                    "at": 646.84,
+                    "ms": 33.65,
+                    "appWorkMs": 0,
+                    "cause": "below the app"
+                  }
+                ]
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.29,
+                "p95": 3.13,
+                "max": 17.06,
+                "secondMeans": [
+                  1.35
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 3.13,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            },
+            {
+              "label": "The fast stroke (PF5)",
+              "warmUp": false,
+              "brush": null,
+              "size": null,
+              "seconds": 2.54,
+              "frames": 164,
+              "intervals": {
+                "median": 16.02,
+                "p95": 17.3,
+                "p99": null,
+                "max": 32.71
+              },
+              "late": {
+                "count": 2,
+                "frames": [
+                  {
+                    "at": 638.04,
+                    "ms": 32.71,
+                    "appWorkMs": 0,
+                    "cause": "below the app"
+                  },
+                  {
+                    "at": 1543.41,
+                    "ms": 30.39,
+                    "appWorkMs": 0,
+                    "cause": "below the app"
+                  }
+                ]
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.17,
+                "p95": 0.59,
+                "max": 1.55,
+                "secondMeans": [
+                  0.28,
+                  0.23,
+                  0.33
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 1,
+                  "readingsSent": 91,
+                  "penUpMs": 0.12,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 2,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": false,
+              "failures": [
+                "2 late frames (longest 32.71 ms)"
+              ]
+            }
+          ],
+          "passed": false,
+          "failures": [
+            "The fast stroke (PF5): 2 late frames (longest 32.71 ms)"
+          ]
+        },
+        {
+          "trial": 2,
+          "revisionReported": true,
+          "appWorkReported": true,
+          "heap": {
+            "beforeMB": 31.04,
+            "afterMB": 36.77,
+            "what": ".NET managed heap only"
+          },
+          "segments": [
+            {
+              "label": "warm-up",
+              "warmUp": true,
+              "brush": null,
+              "size": null,
+              "seconds": 0.83,
+              "frames": 54,
+              "intervals": {
+                "median": 16.01,
+                "p95": 17.09,
+                "p99": null,
+                "max": 17.63
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.19,
+                "p95": 1.26,
+                "max": 1.48,
+                "secondMeans": [
+                  0.37
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.12,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            },
+            {
+              "label": "The fast stroke (PF5)",
+              "warmUp": false,
+              "brush": null,
+              "size": null,
+              "seconds": 2.51,
+              "frames": 165,
+              "intervals": {
+                "median": 16.01,
+                "p95": 17.24,
+                "p99": null,
+                "max": 19.35
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.15,
+                "p95": 0.54,
+                "max": 1.41,
+                "secondMeans": [
+                  0.24,
+                  0.24,
+                  0.48
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.1,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 1,
+                  "readingsSent": 91,
+                  "penUpMs": 0.11,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 2,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "passed": true,
+          "failures": []
+        },
+        {
+          "trial": 3,
+          "revisionReported": true,
+          "appWorkReported": true,
+          "heap": {
+            "beforeMB": 37.13,
+            "afterMB": 45.7,
+            "what": ".NET managed heap only"
+          },
+          "segments": [
+            {
+              "label": "warm-up",
+              "warmUp": true,
+              "brush": null,
+              "size": null,
+              "seconds": 0.84,
+              "frames": 54,
+              "intervals": {
+                "median": 16.07,
+                "p95": 17.18,
+                "p99": null,
+                "max": 17.27
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.13,
+                "p95": 0.58,
+                "max": 1.11,
+                "secondMeans": [
+                  0.27
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            },
+            {
+              "label": "The fast stroke (PF5)",
+              "warmUp": false,
+              "brush": null,
+              "size": null,
+              "seconds": 2.52,
+              "frames": 167,
+              "intervals": {
+                "median": 16.01,
+                "p95": 17.01,
+                "p99": null,
+                "max": 23.45
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.14,
+                "p95": 0.61,
+                "max": 1.85,
+                "secondMeans": [
+                  0.22,
+                  0.32,
+                  0.28
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 1,
+                  "readingsSent": 91,
+                  "penUpMs": 0.12,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 2,
+                  "readingsSent": 91,
+                  "penUpMs": 0.11,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "passed": true,
+          "failures": []
+        },
+        {
+          "trial": 4,
+          "revisionReported": true,
+          "appWorkReported": true,
+          "heap": {
+            "beforeMB": 46.05,
+            "afterMB": 54.63,
+            "what": ".NET managed heap only"
+          },
+          "segments": [
+            {
+              "label": "warm-up",
+              "warmUp": true,
+              "brush": null,
+              "size": null,
+              "seconds": 0.85,
+              "frames": 54,
+              "intervals": {
+                "median": 16.13,
+                "p95": 17.23,
+                "p99": null,
+                "max": 18.03
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.18,
+                "p95": 0.44,
+                "max": 1.75,
+                "secondMeans": [
+                  0.26
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.12,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            },
+            {
+              "label": "The fast stroke (PF5)",
+              "warmUp": false,
+              "brush": null,
+              "size": null,
+              "seconds": 2.54,
+              "frames": 167,
+              "intervals": {
+                "median": 16.01,
+                "p95": 17.1,
+                "p99": null,
+                "max": 19.09
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.15,
+                "p95": 0.75,
+                "max": 1.83,
+                "secondMeans": [
+                  0.22,
+                  0.27,
+                  0.47
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 1,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 2,
+                  "readingsSent": 91,
+                  "penUpMs": 0.08,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            }
+          ],
+          "passed": true,
+          "failures": []
+        },
+        {
+          "trial": 5,
+          "revisionReported": true,
+          "appWorkReported": true,
+          "heap": {
+            "beforeMB": 54.98,
+            "afterMB": 58.22,
+            "what": ".NET managed heap only"
+          },
+          "segments": [
+            {
+              "label": "warm-up",
+              "warmUp": true,
+              "brush": null,
+              "size": null,
+              "seconds": 0.84,
+              "frames": 54,
+              "intervals": {
+                "median": 16,
+                "p95": 17.02,
+                "p99": null,
+                "max": 17.79
+              },
+              "late": {
+                "count": 0,
+                "frames": []
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.13,
+                "p95": 1.19,
+                "max": 1.87,
+                "secondMeans": [
+                  0.33
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.1,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": true,
+              "failures": []
+            },
+            {
+              "label": "The fast stroke (PF5)",
+              "warmUp": false,
+              "brush": null,
+              "size": null,
+              "seconds": 2.56,
+              "frames": 167,
+              "intervals": {
+                "median": 16.02,
+                "p95": 17.07,
+                "p99": null,
+                "max": 26.68
+              },
+              "late": {
+                "count": 1,
+                "frames": [
+                  {
+                    "at": 710.35,
+                    "ms": 26.68,
+                    "appWorkMs": 0,
+                    "cause": "below the app"
+                  }
+                ]
+              },
+              "appWork": {
+                "reported": true,
+                "median": 0.15,
+                "p95": 0.66,
+                "max": 1.67,
+                "secondMeans": [
+                  0.15,
+                  0.34,
+                  0.45
+                ]
+              },
+              "strokes": [
+                {
+                  "stroke": 0,
+                  "readingsSent": 91,
+                  "penUpMs": 0.11,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 1,
+                  "readingsSent": 91,
+                  "penUpMs": 0.09,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                },
+                {
+                  "stroke": 2,
+                  "readingsSent": 91,
+                  "penUpMs": 0.17,
+                  "penUpSource": "app work",
+                  "proof": {
+                    "active": true,
+                    "endedOnPenUp": true,
+                    "revisionStep": 1,
+                    "keptFocus": true
+                  },
+                  "problems": []
+                }
+              ],
+              "hovers": [],
+              "passed": false,
+              "failures": [
+                "1 late frame (longest 26.68 ms)"
+              ]
+            }
+          ],
+          "passed": false,
+          "failures": [
+            "The fast stroke (PF5): 1 late frame (longest 26.68 ms)"
+          ]
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "endedAt": "2026-12-15T22:22:43.0322334Z",
+  "observations": {
+    "primaryHz": 60,
+    "variant": null,
+    "notForegroundAtOpenOrDeactivated": "",
+    "tracing": true
+  }
+}

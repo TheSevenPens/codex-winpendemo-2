@@ -16,7 +16,7 @@ public partial class Board{
   if(strokePage!=page){
    strokePage=page;stroke=new(page){Commit=Doc.Commit,Settings=presets[current]};
   }
-  Revision=Doc.Revision;
+  Revision=Manager.Documents.Sum(item=>item.Document.Revision);
   shell?.Changed("documents","layers","commands","status");
   if(Win!=null)Present(Stopwatch.GetTimestamp());
  }
@@ -40,7 +40,8 @@ public partial class Board{
   stroke.Push(s);
   if(s.Phase is Contact.Cancel or Contact.Up){
    if(borrowed!=null){stroke.Settings=borrowed;borrowed=null;}
-   Revision=Doc.Revision;shell?.Changed("layers","commands","status","documents");
+   Revision=Manager.Documents.Sum(item=>item.Document.Revision);
+   if(s.Phase==Contact.Up){UpdateThumbnail();shell?.Changed("status");}
   }
  }
  static uint ParseHex(string hex){
@@ -51,7 +52,7 @@ public partial class Board{
   Documents=[new(Manager.Front.Id,"Untitled",Doc.Dirty)],CurrentDocumentId=Manager.Front.Id,
   CurrentLayerId=Doc.Current,Layers=Doc.Layers.AsEnumerable().Reverse().Select(l=>new LayerInfo(l.Id,"paint",l.Name,l.Visible,l.Locked,l.AlphaLocked,l.Opacity,"normal",l.Changed)).ToArray(),
   Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°{(Camera.MirrorX?" H":"")}{(Camera.MirrorY?" V":"")}",$"{current} {stroke.Size:0} {(stroke.Settings.Erase?"erase":fg)}",Doc.Selected.Name,$"Undo {Doc.Bytes/1048576d:F1} MiB"],
-  Revision=Doc.Revision
+  Revision=Manager.Documents.Sum(item=>item.Document.Revision)
  };
  bool LayerAction(string id){
   if(!Painter||!(id.StartsWith("layer.")||id.StartsWith("edit.")))return false;
@@ -64,8 +65,10 @@ public partial class Board{
    case "layer.alphaLock":Doc.Change(()=>Doc.Selected.AlphaLocked=!Doc.Selected.AlphaLocked);break;
    case "layer.new":Doc.Add();break;
    case "layer.delete":Doc.Delete();break;
-   case "edit.undo":Doc.Undo();break;
-   case "edit.redo":Doc.Redo();break;
+   case "edit.undo":case "edit.redo":
+    if(!(id=="edit.undo"?Doc.Undo():Doc.Redo())&&Doc.LastError is {} error)shell?.Notice(error);
+    break;
+   
    default:return false;
   }
   Rebind();return true;
@@ -93,6 +96,8 @@ public partial class Board{
   Rebind();return true;
  }
 }
+
+
 
 
 

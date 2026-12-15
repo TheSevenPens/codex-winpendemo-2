@@ -44,17 +44,11 @@ public partial class Document{
   }
   Peak=Math.Max(Peak,Bytes);
  }
- public bool Undo(){
-  if(cursor==0)return false;
-  var e=edits[cursor-1];e.Undo();cursor--;Position=e.From;return true;
- }
- public bool Redo(){
-  if(!CanRedo)return false;
-  var e=edits[cursor];e.Redo();cursor++;Position=e.To;return true;
- }
+ public bool Undo()=>Apply(true);
+ public bool Redo()=>Apply(false);
  State Capture()=>new(Layers.Select(l=>l.Snapshot()).ToArray(),Current,Paper,PaperVisible);
  void Restore(State state){
-  Layers=state.Layers.Select(l=>l.Snapshot()).ToList();Current=state.Current;Paper=state.Paper;PaperVisible=state.Visible;Refresh();
+  Layers=state.Layers.Select(l=>l.Snapshot()).ToList();Current=state.Current;Paper=state.Paper;PaperVisible=state.Visible;foreach(var layer in Layers)Touch(layer);Refresh();
  }
  void RecordState(State old){
   var next=Capture();
@@ -83,17 +77,30 @@ public partial class Document{
  public void Commit(){
   var layer=Selected;var p=layer.Pixels;
   var blocks=p.Before;if(blocks.Count==0)return;
-  p.Before=new();layer.Changed++;
+  p.Before=new();Touch(layer);
   var id=layer.Id;
   void Swap(){
 #if FAULTS
    if(Faults.Is("undo without restoring tiles"))return;
 #endif
    Current=id;
-   foreach(var k in blocks.Keys){
-    var tmp=blocks[k];blocks[k]=p.Blocks[k];p.Blocks[k]=tmp;p.Dirty.Add(k);
+   var keys=blocks.Keys.ToArray();
+   int done=0;
+   void Exchange(int k){
+    var tmp=blocks[k];blocks[k]=p.Blocks[k];p.Blocks[k]=tmp;
    }
-   Selected.Changed++;
+   try{
+    foreach(int k in keys){
+     p.Dirty.Add(k);Exchange(k);done++;AfterExchange?.Invoke(done);
+    }
+    Touch(Selected);
+   }catch{
+#if FAULTS
+    if(Faults.Is("a failed undo leaves the step half done"))throw;
+#endif
+    while(done>0)Exchange(keys[--done]);
+    throw;
+   }
   }
   Record(Swap,Swap,blocks.Count*16384L);
  }
@@ -145,6 +152,7 @@ public partial class Document{
   return result;
  }
 }
+
 
 
 

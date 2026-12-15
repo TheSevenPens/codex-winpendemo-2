@@ -62,7 +62,7 @@ public partial class Board{
     var reset=new Button{Content="Reset pressure curve"};
     reset.Click+=(_,_)=>{var b=presets[current];b.Low=0;b.High=1;ChangeBrush("brush.bend",0);};
     panel=new Border{Width=222,Padding=new Thickness(10),Background=fly.Background,BorderBrush=fly.BorderBrush,BorderThickness=new Thickness(1),
-     Child=new StackPanel{Spacing=6,Children={new TextBlock{Text="Stroke · size capped at 90 px"},new Border{Background=Brushes.White,Child=preview},curve,reset}}};
+     Child=new ScrollViewer{HorizontalScrollBarVisibility=Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,Content=new StackPanel{Spacing=6,Children={new TextBlock{Text="Stroke · size capped at 90 px"},new Border{Background=Brushes.White,Child=preview},curve,reset}}}};
     canvas.Children.Add(panel);
     updatePreview=()=>{
      curve.InvalidateVisual();var p=Preview();var data=new uint[40000];
@@ -73,8 +73,18 @@ public partial class Board{
     };
     updatePreview();
    }
+   panel.MaxHeight=Math.Max(100,view.Bounds.Height-12);
    double x=Canvas.GetLeft(fly)+fly.Width+6;
-   Canvas.SetLeft(panel,x+222<=view.Bounds.Width?x:Math.Max(0,Canvas.GetLeft(fly)-228));
+   double left=Canvas.GetLeft(fly);
+   var right=view.Bounds.Width-x;
+   var room=Math.Max(left-6,right);
+   panel.Width=Math.Min(222,Math.Max(room,120));
+   if(panel.Child is ScrollViewer scroll&&scroll.Content is StackPanel stack){
+    var size=panel.Width-22;
+    foreach(var curve in stack.Children.OfType<Curve>())curve.Width=curve.Height=size;
+    if(stack.Children[1] is Border{Child:Image img}){img.Width=size;img.Height=size/4;}
+   }
+   Canvas.SetLeft(panel,right>=222||right>=left?x:Math.Max(0,left-panel.Width-6));
    Canvas.SetTop(panel,Math.Max(0,Math.Min(Canvas.GetTop(fly),view.Bounds.Height-370)));
   }
   canvas.Children.CollectionChanged+=(_,_)=>Dispatcher.UIThread.Post(Sync);
@@ -92,4 +102,5 @@ public partial class Board{
   };
  }
 }
+
 

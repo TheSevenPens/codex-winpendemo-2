@@ -21,6 +21,8 @@ public partial class Desktop:Application {
  public static int Start(string stage,string[] args){
   Stage=stage;Args=args;
   // Request fine waits for this process for the lifetime of the desktop loop.
+  System.Runtime.GCSettings.LatencyMode=System.Runtime.GCLatencyMode.SustainedLowLatency;
+  if(!Has("--normal-waits"))Scheduling.RequestFineWaits();
   var fine=timeBeginPeriod(1)==0;
   try {return AppBuilder.Configure<Desktop>().UseWin32().UseSkia().UseHarfBuzz()
     .With(new Win32PlatformOptions{CompositionMode=Has("--renderer=angle")?[Win32CompositionMode.LowLatencyDxgiSwapChain,Win32CompositionMode.DirectComposition,Win32CompositionMode.RedirectionSurface]:[Win32CompositionMode.RedirectionSurface],RenderingMode=Has("--renderer=angle")?[Win32RenderingMode.AngleEgl]:[Win32RenderingMode.Wgl,Win32RenderingMode.AngleEgl,Win32RenderingMode.Software]})
@@ -80,7 +82,15 @@ public partial class Board:Control {
   Win.AddHandler(PointerPressedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.AddHandler(PointerReleasedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.Activated+=(_,_)=>session?.OnActivated();
-  Win.Deactivated+=(_,_)=>Cancel(true);
+  Win.Deactivated+=(_,_)=>{panning=false;penContact=false;mouse.Clear();mouseDown=false;Cancel(true);};
+  PointerCaptureLost+=(_,e)=>{
+   panning=false;
+   if(e.Pointer.Type==PointerType.Pen&&penContact&&session?.Api==InputApi.AvaloniaPointer){
+    penContact=false;
+    while(session.DrainPoints(buffer)>0){}
+    Cancel(true);
+   }
+  };
   Win.Screens.Changed+=(_,_)=>session?.RefreshMapping();
   Win.Closed+=(_,_)=>{Stop();tiles.Dispose();};
   Win.ScalingChanged+=(_,_)=>session?.RefreshMapping();
@@ -126,13 +136,17 @@ public partial class Board:Control {
    await Task.Delay(4,token);
   }}catch(OperationCanceledException){}
  }
+ bool penContact;
  void Signal(object? sender,PointerEventArgs e){
   if(e.Pointer.Type!=PointerType.Pen)return;
+  if(e is PointerPressedEventArgs)penContact=true;
+  if(e is PointerReleasedEventArgs)penContact=false;
   if(e is PointerPressedEventArgs&&shell is PenShell.ShellView s)blocked=s.OpenSurfaceKinds.Count>0;
   Wake();
  }
  void Wake(){if(!queued){queued=true;Win.RequestAnimationFrame(Frame);}}
  int frameNumber;
+ long lastRelease;
  void Frame(TimeSpan _){
   frameNumber++;
   queued=false;if(session==null||!Win.IsVisible)return;var start=Stopwatch.GetTimestamp();
@@ -149,7 +163,10 @@ public partial class Board:Control {
   }
   Spray();
   if(route.Active&&!stroke.Spraying&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
-  Present(start);if(route.Active)Wake();
+  Present(start);
+  // A short presentation tail keeps closely spaced strokes on the same cadence.
+  // Otherwise the Win32 compositor falls back to half rate between marks.
+  if(route.Active||Stopwatch.GetElapsedTime(lastRelease).TotalMilliseconds<350)Wake();
  }
  public void Feed(Sample raw,XY origin){
   if(Tester)Read(raw,origin);if(injecting)delivered.Add(raw);last=Stopwatch.GetTimestamp();
@@ -160,6 +177,7 @@ public partial class Board:Control {
   Process(s);
  }
  void Process(Sample s){
+  if(s.Phase==Contact.Up)lastRelease=Stopwatch.GetTimestamp();
   if(Painter){Paint(s);return;}stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
  
@@ -226,6 +244,11 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
+
+
+
+
 
 
 

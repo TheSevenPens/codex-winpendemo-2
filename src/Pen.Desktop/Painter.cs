@@ -24,12 +24,13 @@ public partial class Board{
    oldW=size.DeviceWidth;oldH=size.DeviceHeight;ChangedView();
   });
   if(!Painter)return;
-  if(Full&&s is ShellView view)WatchSettings(view);
+  if(Full&&s is ShellView view){WatchSettings(view);ConnectPalette(view);}
   PointerWheelChanged+=(_,e)=>{
    var p=e.GetPosition(this);Camera.Anchor(p.X*Scale,p.Y*Scale,Camera.Zoom*Math.Pow(1.2,e.Delta.Y));ChangedView();e.Handled=true;
   };
   AddHandler(PointerPressedEvent,(_,e)=>{
    blocked=!h.Owns(e);
+   if(!blocked&&e.Pointer.Type==PointerType.Pen)e.Pointer.Capture(this);
    if(!blocked&&(panHeld||e.GetCurrentPoint(this).Properties.IsMiddleButtonPressed)){
     panning=true;panStart=e.GetPosition(this);e.Pointer.Capture(this);e.Handled=true;
    }
@@ -100,7 +101,10 @@ public partial class Board{
    case "color.fg":fg=(string)value!;shell?.Changed("color");return;
   }
  }
- public void KeyHeld(string id,bool down){
+ readonly Modifiers modifiers=new();
+ public void KeyHeld(string id,bool down)=>Hold(id,"keyboard",down);
+ public void Hold(string id,string source,bool down){
+  if(!modifiers.Set(id,source,down))return;
   if(id=="tool.eyedropperHeld")altPick=down;
   if(id=="tool.pan")panHeld=down;
   if(id=="tool.eraser")EraserKey(down);
@@ -108,6 +112,8 @@ public partial class Board{
  
  public string Notes()=>"4000 × 3000 px · 8-bit layers. No layered save. Closing loses work. Touch is ignored. No selections, blend modes or transforms.";
 }
+
+
 
 
 

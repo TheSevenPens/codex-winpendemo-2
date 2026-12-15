@@ -28,3 +28,4 @@ flatten transparency,App,ImageTests.T4_LM10
 duplicate shares pixels,App,ImageTests.LM1_LM2_LM3_LM4
 forget favorites,App,Workflow.K5_Pins
 picker paints,App,Artist.T3_K6_K7_K8
+a failed undo leaves the step half done,Core,Recovery.AR5

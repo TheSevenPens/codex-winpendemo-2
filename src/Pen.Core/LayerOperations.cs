@@ -15,7 +15,7 @@ public partial class Document{
  }
  public bool Clear(){
   if(Selected.Locked||!Selected.Visible||Selected.AlphaLocked)return false;
-  Change(()=>{Selected.Pixels=new(Width,Height);Selected.Changed++;});return true;
+  Change(()=>{Selected.Pixels=new(Width,Height);Touch(Selected);});return true;
  }
  public void Import(string name,int w,int h,ReadOnlySpan<uint> rgba){
   var l=new Layer(name,new(Width,Height));var p=l.Pixels;
@@ -47,4 +47,5 @@ public partial class Document{
   return data;
  }
 }
+
 

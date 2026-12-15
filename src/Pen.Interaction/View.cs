@@ -27,11 +27,13 @@ public partial class View {
 }
 public class ContactRouter {
  bool held;
+ string? owner;
  public bool Active {get;private set;}
  public Sample Map(Sample raw,XY origin,View view,bool inside){
   #if FAULTS
   if(InputFaults.IgnoreOffset)origin=default;
 #endif
+  if(raw.Pointer=="touch"||owner!=null&&owner!=raw.Pointer)return raw with{Phase=Contact.Hover};
   var p=view.Document(raw.X-origin.X,raw.Y-origin.Y);
   #if FAULTS
   if(Faults.Is("round document sample coordinates"))p=new(Math.Round(p.X),Math.Round(p.Y));
@@ -44,12 +46,13 @@ public class ContactRouter {
   var phase=Contact.Hover;
   if(down&&!held&&inside){Active=true;phase=Contact.Down;}
   else if(Active){phase=down?Contact.Move:Contact.Up;Active=down;}
-  held=down;
+  held=down;owner=down?raw.Pointer:null;
   return raw with{X=p.X,Y=p.Y,Direction=view.Axis(raw.Direction),Twist=view.Axis(raw.Twist),Phase=phase};
  }
- public void Cancel(bool reset=false){Active=false;if(reset)held=false;}
+ public void Cancel(bool reset=false){Active=false;if(reset){held=false;owner=null;}}
 }
 public static class MappingMath { public static XY Origin(double x,double y,double left,double top,double scale)=>new(x+left*scale,y+top*scale); }
+
 
 
 

@@ -6,10 +6,11 @@ public class ShellCases{
   var errors=new List<string>();
   foreach(var id in Checks.Ids){
    var o=Opened.Open(()=>new Board(stage),stage,theme);
-   try{foreach(var problem in Checks.Run(o,id))errors.Add(id+" "+problem);}
+   try{var problems=Checks.Run(o,id);Commands.CheckStructure(o,id,problems);foreach(var problem in problems)errors.Add(id+" "+problem);}
    finally{o.Window.Close();}
   }
   Assert.True(errors.Count==0,string.Join(Environment.NewLine,errors));
  }
 }
+
 
