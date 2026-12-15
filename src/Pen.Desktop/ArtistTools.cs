@@ -34,7 +34,7 @@ public partial class Board{
    case "color.favorites":favorites=((string?[])value!).ToArray();shell?.Prefs.Set("favorites",favorites);shell?.Changed("color");return true;
    default:return false;
   }
-  shell?.Changed("brush","settings","status");return true;
+  updatePreview?.Invoke();shell?.Changed("brush","settings","status");return true;
  }
  bool ArtistCommand(string id){
   switch(id){
@@ -58,3 +58,4 @@ public partial class Board{
   long now=Stopwatch.GetTimestamp();stroke.Advance(Stopwatch.GetElapsedTime(sprayTime,now).TotalSeconds);sprayTime=now;
  }
 }
+

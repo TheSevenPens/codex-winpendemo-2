@@ -50,7 +50,7 @@ public partial class Board{
    case "brush.end":b.EndTaper=n!=0;break;
    case "brush.min":b.MinWidth=n;break;
   }
-  shell?.Changed("settings","status");InvalidateVisual();
+  updatePreview?.Invoke();shell?.Changed("settings","status");InvalidateVisual();
  }
  void EraserKey(bool down){
   if(down&&held==null){
@@ -64,4 +64,5 @@ public partial class Board{
   }
  }
 }
+
 

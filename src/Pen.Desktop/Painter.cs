@@ -24,6 +24,7 @@ public partial class Board{
    oldW=size.DeviceWidth;oldH=size.DeviceHeight;ChangedView();
   });
   if(!Painter)return;
+  if(Full&&s is ShellView view)WatchSettings(view);
   PointerWheelChanged+=(_,e)=>{
    var p=e.GetPosition(this);Camera.Anchor(p.X*Scale,p.Y*Scale,Camera.Zoom*Math.Pow(1.2,e.Delta.Y));ChangedView();e.Handled=true;
   };
@@ -82,7 +83,7 @@ public partial class Board{
  void Choose(string id){
   if(!presets.TryGetValue(id,out var b))return;
   Cancel();if(id!="eraser")previous=id;current=id;tool=id=="eraser"?"eraser":"brush";stroke.Settings=b;
-  shell?.Changed("brush","tool","status");
+  updatePreview?.Invoke();shell?.Changed("brush","tool","status");
  }
  public void SetValue(string path,object? value,Phase phase){
   if(Full&&ArtistValue(path,value))return;
@@ -92,7 +93,7 @@ public partial class Board{
    case "brush.current":
     if(Version=="1"&&Enum.TryParse<Tip>(value?.ToString(),out var tip))stroke.Settings.Tip=tip;
     else if(Painter)Choose((string)value!);return;
-   case "brush.size":stroke.Size=Math.Clamp(N(),1,300);shell?.Changed("settings","status");return;
+   case "brush.size":stroke.Size=Math.Clamp(N(),1,300);updatePreview?.Invoke();shell?.Changed("settings","status");return;
    case "view.zoom":Camera.Anchor(PixelWidth/2d,PixelHeight/2d,N());ChangedView();return;
    case "view.angle":Camera.Anchor(PixelWidth/2d,PixelHeight/2d,angle:N());ChangedView();return;
    default:if(Painter&&path.StartsWith("brush."))ChangeBrush(path,N());return;
@@ -107,6 +108,7 @@ public partial class Board{
  
  public string Notes()=>"4000 × 3000 px · 8-bit layers. No layered save. Closing loses work. Touch is ignored. No selections, blend modes or transforms.";
 }
+
 
 
 

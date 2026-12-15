@@ -73,6 +73,7 @@ public partial class Board:Control {
   if(Painter||Desktop.Has("--bench")){
    Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage=Painter?Version:"2A",Prefs=new PenShell.Prefs(Desktop.Args.Length==0?Path.Combine(AppContext.BaseDirectory,"prefs.json"):null)});
   }else Win.Content=Tester?TesterPanel():BenchPanel();
+  if(Full&&!Desktop.Args.Any(x=>x is "--bench" or "--selftest" or "--profile" or "--replay" or "--inject"))GuardClose();
   Win32Properties.AddWndProcHookCallback(Win,TabletGestures.Hook);
   Win.Opened+=(_,_)=>StartInput();
   Win.AddHandler(PointerMovedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
@@ -225,6 +226,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 
