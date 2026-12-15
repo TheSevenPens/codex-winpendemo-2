@@ -23,3 +23,8 @@ barrel blocks contact,Interaction,Contacts.WI4_I8_I9
 ignore dock ownership,Interaction,Contacts.WI4_I8_I9
 reset spacing,App,BrushTests.B1_B2_B7
 add overlapping dabs,App,BrushTests.B8_B9_C3
+preview adds undo,App,PreviewTests.T6
+flatten transparency,App,ImageTests.T4_LM10
+duplicate shares pixels,App,ImageTests.LM1_LM2_LM3_LM4
+forget favorites,App,Workflow.K5_Pins
+picker paints,App,Artist.T3_K6_K7_K8

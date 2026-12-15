@@ -8,6 +8,9 @@ public partial class Board{
   Recording.Place(data,400,100);return data;
  });
  public Surface Preview(){
+  #if FAULTS
+  if(Faults.Is("preview adds undo"))Doc.Add();
+#endif
   var b=presets[current].Copy();b.Color=ParseHex(fg);b.AlphaLock=false;b.Size=Math.Min(90,b.Size);
   var area=new Surface(400,100);
   if(b.Erase){for(int i=0;i<area.Blocks.Length;i++)Array.Fill(area.Edit(i),0xff986444u);area.Finish(false);}
@@ -89,3 +92,4 @@ public partial class Board{
   };
  }
 }
+

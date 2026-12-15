@@ -75,11 +75,19 @@ public partial class Board{
    for(int y=m.Y;y<m.Y+m.Size;y++)for(int x=m.X;x<m.X+m.Size;x++)Put(x,y,0xff000000u|m.R|((uint)m.G<<8)|((uint)m.B<<16));
   });
   Present(Stopwatch.GetTimestamp());
-  string? temp=Environment.GetEnvironmentVariable("TEMP");
+  // The whole-window probe also counts magenta and cyan on the hue ring.
+  var wheels=Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(Win).OfType<PenShell.HueTriangle>().Select(c=>(c,c.Opacity)).ToArray();
+  foreach(var (wheel,_) in wheels)wheel.Opacity=0;
+  string? temp=Environment.GetEnvironmentVariable("TEMP"),tmp=Environment.GetEnvironmentVariable("TMP");
   try{
    Environment.SetEnvironmentVariable("TEMP",AppContext.BaseDirectory);
+   Environment.SetEnvironmentVariable("TMP",AppContext.BaseDirectory);
+   await CanvasShot();
    await probe.MeasureAsync(t,hwnd,TimeSpan.FromSeconds(3));
-  }finally{Environment.SetEnvironmentVariable("TEMP",temp);}
+  }finally{
+   Environment.SetEnvironmentVariable("TEMP",temp);Environment.SetEnvironmentVariable("TMP",tmp);
+   foreach(var (wheel,alpha) in wheels)wheel.Opacity=alpha;
+  }
   var random=new Random(148);var target=new uint[60000];
   for(int y=0;y<200;y++)for(int x=0;x<300;x++){
    uint bgra=target[y*300+x]=(uint)(x is 0 or 299||y is 0 or 199?0xff3109:random.Next(0x1000000));
@@ -115,6 +123,7 @@ public partial class Board{
   return true;
  }
 }
+
 
 
 

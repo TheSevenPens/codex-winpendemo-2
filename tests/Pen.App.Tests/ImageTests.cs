@@ -15,7 +15,7 @@ public class ImageTests{
  }
  [Fact]public void LM1_LM2_LM3_LM4(){
   var d=new Document(200,200);var a=d.Selected;a.Pixels.Edit(0)[0]=0x80000080;d.Commit();
-  var start=LongSession.Hash(d);d.Duplicate();string copy=d.Current;d.Move(copy,a.Id,false);
+  var start=LongSession.Hash(d);d.Duplicate();Assert.NotSame(a.Pixels,d.Selected.Pixels);string copy=d.Current;d.Move(copy,a.Id,false);
   Assert.True(d.Layers.IndexOf(d.Selected)<d.Layers.IndexOf(a));d.Clear();Assert.Equal(0x80000080u,a.Pixels.Pixel(0,0));
   var final=LongSession.Hash(d);for(int i=0;i<3;i++)d.Undo();Assert.Equal(start,LongSession.Hash(d));
   for(int i=0;i<3;i++)d.Redo();Assert.Equal(final,LongSession.Hash(d));
@@ -25,3 +25,4 @@ public class ImageTests{
   p.Push(new(1,1,1,0,Phase:Contact.Down));Assert.Equal(0x80008000u,a.Pixels.Pixel(0,0));Assert.Equal(0u,a.Pixels.Pixel(1,0));
  }
 }
+

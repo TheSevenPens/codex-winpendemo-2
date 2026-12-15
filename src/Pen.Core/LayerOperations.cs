@@ -3,6 +3,9 @@ public partial class Document{
  public void Duplicate(){
   var l=Selected.Snapshot();l.Id=Guid.NewGuid().ToString("N");l.Name+=" copy";l.Pixels=new(Width,Height);
   for(int i=0;i<l.Pixels.Blocks.Length;i++)l.Pixels.Blocks[i]=Selected.Pixels.Blocks[i]?.ToArray();
+#if FAULTS
+  if(Faults.Is("duplicate shares pixels"))l.Pixels=Selected.Pixels;
+#endif
   Add(l);
  }
  public void Move(string id,string target,bool above){
@@ -22,6 +25,9 @@ public partial class Document{
    int X=x+dx,Y=y+dy,k=Y/64*p.Cols+X/64;
    (p.Blocks[k]??=new uint[4096])[(Y&63)*64+(X&63)]=c;
   }
+#if FAULTS
+  if(Faults.Is("duplicate shares pixels"))l.Pixels=Selected.Pixels;
+#endif
   Add(l);
  }
  public uint[] Flatten(bool onPaper){
@@ -41,3 +47,4 @@ public partial class Document{
   return data;
  }
 }
+

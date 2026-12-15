@@ -1,0 +1,14 @@
+90 samples · 487.6 ms · 42.7% · 0° · 0.0, 162.0
+Updated 49 display tiles in replay
+SELFTEST Pen 2B
+[PASS] L0.dpi-awareness     PerMonitorV2
+[PASS] L0.window-placement  client 2790x1800 at 525,151; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query     answered 0x19, expected 0x19
+[PASS] L0.scale             2.25x
+[PASS] Replay               90 samples, 1 commits
+[PASS] WA3/I2               direct core vs frame loop
+[PASS] Partial1             42.7%, 0 degrees, mirror False
+[PASS] Partial2             100.0%, 0 degrees, mirror False
+[PASS] Partial3             35.0%, 21 degrees, mirror True
+RESULT 9/9 passed
+

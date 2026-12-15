@@ -20,6 +20,9 @@ public partial class Board{
    var saved=shell.Prefs.Get("pins."+id,promoted[id].ToArray());
    if(saved!=null)promoted[id]=new(saved);
   }
+  #if FAULTS
+  if(Faults.Is("forget favorites"))return;
+#endif
   var slots=shell.Prefs.Get("favorites",favorites);
   if(slots?.Length==8&&slots.All(x=>x==null||Hex.Valid(x)))favorites=slots;
  }
@@ -46,6 +49,9 @@ public partial class Board{
  static string ToHex(uint c)=>$"#{c&255:x2}{(c>>8)&255:x2}{(c>>16)&255:x2}";
  bool Pick(Sample s){
   if(s.Phase==Contact.Down)picking=Full&&(altPick||tool=="eyedropper"||(s.Buttons&1)!=0);
+  #if FAULTS
+  if(Faults.Is("picker paints"))return false;
+#endif
   if(!picking)return false;
   if(s.Phase is Contact.Up or Contact.Cancel){picking=false;return true;}
   if(s.X>=0&&s.Y>=0&&s.X<W&&s.Y<H){
@@ -58,4 +64,5 @@ public partial class Board{
   long now=Stopwatch.GetTimestamp();stroke.Advance(Stopwatch.GetElapsedTime(sprayTime,now).TotalSeconds);sprayTime=now;
  }
 }
+
 

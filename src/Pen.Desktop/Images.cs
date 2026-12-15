@@ -4,6 +4,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 public static class Images{
  public static byte[] Export(Document d,bool paper){
+  #if FAULTS
+  if(Faults.Is("flatten transparency"))paper=true;
+#endif
   using var bitmap=new SKBitmap(d.Width,d.Height,SKColorType.Rgba8888,SKAlphaType.Premul);
   d.Flatten(paper).AsSpan().CopyTo(MemoryMarshal.Cast<byte,uint>(bitmap.GetPixelSpan()));
   using var bytes=bitmap.Encode(SKEncodedImageFormat.Png,100);return bytes.ToArray();
@@ -54,3 +57,4 @@ public partial class Board{
   }catch(Exception e){await shell!.Error("Image operation failed",e.Message);}
  }
 }
+
