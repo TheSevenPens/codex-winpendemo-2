@@ -74,10 +74,11 @@ public partial class Board{
   context.Custom(new Tiles.Draw(tiles,bounds,Camera,Scale,W,H));
  }
  void Present(long start){
-  tiles.Update(page);InvalidateVisual();
+  tiles.Update(page);UpdatePanel();InvalidateVisual();
   shell?.FrameWork(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
  }
 }
+
 
 
 

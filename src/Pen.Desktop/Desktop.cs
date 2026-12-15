@@ -72,9 +72,9 @@ public partial class Board:Control {
   ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
   if(Desktop.Has("--bench")){
    Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage="2A"});
-  }else Win.Content=BenchPanel();
+  }else Win.Content=Tester?TesterPanel():BenchPanel();
   Win32Properties.AddWndProcHookCallback(Win,TabletGestures.Hook);
-  Win.Opened+=(_,_)=>Switch(InputApi.AvaloniaPointer);
+  Win.Opened+=(_,_)=>StartInput();
   Win.AddHandler(PointerMovedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.AddHandler(PointerPressedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.AddHandler(PointerReleasedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
@@ -106,7 +106,8 @@ public partial class Board:Control {
   Stop();
   session=api==InputApi.AvaloniaPointer?new AvaloniaPointerSession(Win):PenSessionFactory.Create(api);
   string? error=session.Start(Win.TryGetPlatformHandle()!.Handle);
-  if(error!=null){if(api!=InputApi.AvaloniaPointer)Switch(InputApi.AvaloniaPointer);Message=error;return;}
+  if(error!=null){if(api!=InputApi.AvaloniaPointer)Switch(InputApi.AvaloniaPointer);Message=error;status.Text="Wintab: no driver · "+error;return;}
+  if(Tester){values["API"].Text=ApiName(api);arrivals.Clear();twisted=false;}
   poll=new();Watch(session,poll.Token);
  }
  async void Watch(IPenSession input,CancellationToken token){
@@ -125,7 +126,7 @@ public partial class Board:Control {
   if(session!=null&&session.HasNewData){
    var origin=Origin();int n;
    while((n=session.DrainPoints(buffer))>0)for(int i=0;i<n;i++){
-    var pt=buffer[i];
+    var pt=buffer[i];near=pt.IsInProximity;
     if(Win.IsActive)Feed(Recording.ConvertPoint(pt,session.MaxPressure,session.Capabilities,buttons),origin);
    }
   }
@@ -133,13 +134,14 @@ public partial class Board:Control {
   Present(start);if(route.Active)Wake();
  }
  public void Feed(Sample raw,XY origin){
-  if(injecting)delivered.Add(raw);last=Stopwatch.GetTimestamp();
+  if(Tester)Read(raw,origin);if(injecting)delivered.Add(raw);last=Stopwatch.GetTimestamp();
   double x=raw.X-origin.X,y=raw.Y-origin.Y;
   var s=route.Map(raw,origin,Camera,x>=0&&y>=0&&x<Bounds.Width*Scale&&y<Bounds.Height*Scale);
   if(recording)capture.Add(s);
   Process(s);
  }
  void Process(Sample s){
+  if(Tester)return;
   stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
  
@@ -180,6 +182,11 @@ public partial class Board:Control {
  public async Task<int> Check(){
   var t=new SelfTest{AppName="Pen "+Desktop.Stage};var handle=Win.TryGetPlatformHandle()!.Handle;
   t.CheckDpiAwareness();t.CheckWindowPlacement(handle);t.CheckGestureQuery(handle);t.ReportScale(Scale);
+  if(Tester){
+   var o=Origin();Feed(new(o.X+30.25,o.Y+50.75,.25,100,10,90),o);UpdatePanel();Cancel(true);
+   t.Check("Layer0",values["Pressure"].Text==.25.ToString("0.0000")&&page.Blocks.All(b=>b==null),values["Canvas"].Text!);
+   Console.WriteLine(t.Format());return t.AllPassed?0:1;
+  }
   if(Desktop.Has("--replay")){
    capture.Clear();recording=true;
    var file=Desktop.After("--replay")??Files.First(f=>f.EndsWith("fast-stroke.json"));
@@ -201,6 +208,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 

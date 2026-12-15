@@ -38,3 +38,6 @@ Targeted sections and check tables included. Browser startup, DOM, CDP, web laye
 1. [build-a-scribble-app/framework-deltas.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-scribble-app/framework-deltas.md)
 1. [build-a-pen-web-app/what-a-real-pen-does.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/what-a-real-pen-does.md)
 1. [build-a-pen-web-app/how-painting-apps-test-themselves.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/how-painting-apps-test-themselves.md)
+1. [build-a-pen-web-app/specs/stage-1-pen-tester.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/specs/stage-1-pen-tester.md)
+1. [build-a-pen-web-app/2-layers.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/2-layers.md)
+1. [build-a-pen-web-app/5-brush-engine.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/5-brush-engine.md)
