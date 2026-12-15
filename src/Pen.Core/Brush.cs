@@ -44,6 +44,9 @@ public partial class Stroke{
  void Line(Sample s){
   double dx=s.X-last.X,dy=s.Y-last.Y,len=Math.Sqrt(dx*dx+dy*dy);
   double at=remaining;
+#if FAULTS
+  if(Faults.Is("reset spacing"))at=.5;
+#endif
   while(at<=len+1e-10&&len>0){
    double t=Math.Min(1,at/len);
    var pressure=last.Pressure+(s.Pressure-last.Pressure)*t;
@@ -107,6 +110,9 @@ public partial class Stroke{
       if(!hard)a*=Math.Clamp((1-Math.Sqrt(q))/(1-b.Hardness),0,1);
      }
      if(a<=0)continue;
+     #if FAULTS
+     if(Faults.Is("add overlapping dabs"))mask[index]=(float)Deposit(mask[index],a*dab.Alpha,true);
+#endif
      var alpha=Deposit(mask[index],a*(b.FlowMode?b.Flow:dab.Alpha),b.FlowMode);
      if(alpha<=mask[index])continue;
      mask[index]=(float)alpha;
@@ -120,5 +126,6 @@ public partial class Stroke{
   }
  }
 }
+
 
 

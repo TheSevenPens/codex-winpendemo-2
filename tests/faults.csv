@@ -9,3 +9,17 @@ round rectangle origin,Core,Geometry.S2
 binary disk,Core,Geometry.S4
 pressure not interpolated between samples,App,BrushTests.B3
 paint the release,Core,Ends.I9
+ignore pressure curve,Core,PressureCases.Q6_T5
+smoothing ignored,Core,PressureCases.Q1_Q2_Q3
+no catch-up,Core,PressureCases.Q4
+redraw whole taper,Core,PressureCases.Q5
+undo without restoring tiles,Core,History.L4_L5_L6
+unbounded history,Core,History.L7
+ignore layer opacity,Core,History.L1_L2_L3
+document not grown,Core,Geometry.D5
+zoom about origin,Interaction,Views.V1_V2_V6_V7_V10_V11_V12_V13
+tilt not rotated,Interaction,Sampling.V3_V4_V5_V8
+barrel blocks contact,Interaction,Contacts.WI4_I8_I9
+ignore dock ownership,Interaction,Contacts.WI4_I8_I9
+reset spacing,App,BrushTests.B1_B2_B7
+add overlapping dabs,App,BrushTests.B8_B9_C3

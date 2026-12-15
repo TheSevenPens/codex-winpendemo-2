@@ -3,10 +3,18 @@ public partial class BrushSettings{
  public double Low,High=1,Bend,PositionSmooth,PressureSmooth,Taper,MinWidth=1;
  public bool EndTaper;
  public double Curve(double p){
+  #if FAULTS
+  if(Faults.Is("ignore pressure curve"))return p;
+#endif
   if(p<=Low)return 0;if(p>=High)return 1;
   return Math.Pow((p-Low)/(High-Low),Math.Pow(4,-Bend));
  }
- public static double Filter(double old,double sample,double strength)=>strength==0?sample:old+(sample-old)*(1-strength);
+ public static double Filter(double old,double sample,double strength){
+#if FAULTS
+  if(Faults.Is("smoothing ignored"))return sample;
+#endif
+  return strength==0?sample:old+(sample-old)*(1-strength);
+ }
  public static double Ramp(double position,double length){
   if(length<=0)return 1;var t=Math.Clamp(position/length,0,1);return t*t*(3-2*t);
  }
@@ -29,6 +37,10 @@ public partial class Stroke{
    Pressure=BrushSettings.Filter(last.Pressure,p,b.PressureSmooth)};
  }
  void FinishLine(){
+#if FAULTS
+  if(Faults.Is("no catch-up"))return;
+  if(Faults.Is("redraw whole taper"))FullTailOracle=true;
+#endif
   if(last.X!=rawLast.X||last.Y!=rawLast.Y)Line(last with{X=rawLast.X,Y=rawLast.Y});
   if(!Settings.EndTaper||Settings.Taper<=0||history.Count==0)return;
   var tailStart=Math.Max(0,distance-Settings.Taper);
@@ -62,3 +74,4 @@ public partial class Stroke{
   clip=null;
  }
 }
+

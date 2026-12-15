@@ -125,7 +125,11 @@ public partial class Board:Control {
    await Task.Delay(4,token);
   }}catch(OperationCanceledException){}
  }
- void Signal(object? sender,PointerEventArgs e){if(e.Pointer.Type==PointerType.Pen)Wake();}
+ void Signal(object? sender,PointerEventArgs e){
+  if(e.Pointer.Type!=PointerType.Pen)return;
+  if(e is PointerPressedEventArgs&&shell is PenShell.ShellView s)blocked=s.OpenSurfaceKinds.Count>0;
+  Wake();
+ }
  void Wake(){if(!queued){queued=true;Win.RequestAnimationFrame(Frame);}}
  int frameNumber;
  void Frame(TimeSpan _){
@@ -212,7 +216,7 @@ public partial class Board:Control {
   }else{
    var a=Origin();Feed(new(a.X+100,a.Y+100,1,0),a);var started=route.Active;Cancel(true);
    t.Check("Cancel",started&&!route.Active&&Revision==0&&page.Blocks.All(b=>b==null),"discarded");
-   await TestScreen(t);if(Tester){TestContacts(t);TestTester(t);if(!Desktop.Has("--inject"))await LayoutTest(t);}if(Desktop.Has("--profile"))await Profile(t);if(Desktop.Has("--inject"))await Inject(t);
+   await TestScreen(t);if(Painter&&!Desktop.Has("--inject"))await PainterChecks(t);if(Tester){TestContacts(t);TestTester(t);if(!Desktop.Has("--inject"))await LayoutTest(t);}if(Desktop.Has("--profile"))await Profile(t);if(Desktop.Has("--inject"))await Inject(t);
   }
   var report=t.Format();Console.WriteLine(report);
   var name=Desktop.Has("--profile")?"profile":Desktop.Has("--inject")?"inject":Desktop.Has("--replay")?"replay":"selftest";
@@ -220,6 +224,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 

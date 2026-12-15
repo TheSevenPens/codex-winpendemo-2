@@ -5,7 +5,7 @@ public partial class Board{
  readonly Queue<Sample> mouse=new();
  bool mouseDown;
  void MouseEvent(object? sender,PointerEventArgs e){
-  if(panHeld||panning||blocked)return;
+  if(panHeld||panning||blocked||e is PointerPressedEventArgs&&host!=null&&!host.Owns(e))return;
   if(e.Pointer.Type==PointerType.Touch){if(Tester)status.Text="Touch ignored";return;}
   if(e.Pointer.Type!=PointerType.Mouse||Desktop.Stage=="0"||route.Active&&!mouseDown)return;
   var p=e.GetCurrentPoint(this);
@@ -41,4 +41,5 @@ public partial class Board{
   Switch(initial);ResetSurface();
  }
 }
+
 

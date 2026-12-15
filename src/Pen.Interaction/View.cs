@@ -13,6 +13,9 @@ public partial class View {
  }
  public double? Axis(double? a){
   if(a==null)return null;
+  #if FAULTS
+  if(Faults.Is("tilt not rotated"))return a;
+#endif
   var t=a.Value-Angle;
   if(MirrorX)t=180-t;if(MirrorY)t=-t;
   return (t%360+360)%360;
@@ -34,6 +37,10 @@ public class ContactRouter {
   if(Faults.Is("round document sample coordinates"))p=new(Math.Round(p.X),Math.Round(p.Y));
 #endif
   var down=raw.Pressure>0;
+#if FAULTS
+  if(Faults.Is("barrel blocks contact"))down=down&&raw.Buttons==0;
+  if(Faults.Is("ignore dock ownership"))inside=true;
+#endif
   var phase=Contact.Hover;
   if(down&&!held&&inside){Active=true;phase=Contact.Down;}
   else if(Active){phase=down?Contact.Move:Contact.Up;Active=down;}
@@ -43,5 +50,6 @@ public class ContactRouter {
  public void Cancel(bool reset=false){Active=false;if(reset)held=false;}
 }
 public static class MappingMath { public static XY Origin(double x,double y,double left,double top,double scale)=>new(x+left*scale,y+top*scale); }
+
 
 

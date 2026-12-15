@@ -20,7 +20,7 @@ public class BrushTests {
   for(int i=0;i<first.Length;i++){Assert.Equal(first[i].X,dabs[i].X,9);Assert.Equal(50+1.375*i,dabs[i].X,9);}
   dabs.Clear();var seq=Enumerable.Repeat(new Sample(50,60,1,0),100).Concat(Enumerable.Range(1,5).Select(i=>new Sample(50+i*20,60,1,0))).ToArray();
   Assert.Equal(100,seq.Count(x=>x.X==50));Assert.Equal(20,seq.Distinct().ElementAt(1).X-50);Play(p,seq);
-  Assert.Single(dabs.Where(d=>d.X==50));Assert.Equal(41,dabs.Count);
+  Assert.Single(dabs,d=>d.X==50);Assert.Equal(41,dabs.Count);
  }
  [Fact]public void B3(){
   Play(Pen(),[new(10,50,.01,0),new(510,50,1,1)]);
@@ -50,3 +50,4 @@ public class BrushTests {
   Assert.True(flow>.95);Assert.Equal(.3,cap,6);Assert.Equal(.36,Stroke.Deposit(.2,.2,true),6);
  }
 }
+

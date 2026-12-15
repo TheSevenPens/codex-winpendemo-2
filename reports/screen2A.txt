@@ -1,0 +1,25 @@
+SELFTEST Pen 2A
+[PASS] L0.dpi-awareness          PerMonitorV2
+[PASS] L0.window-placement       client 2790x1800 at 525,151; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query          answered 0x19, expected 0x19
+[PASS] L0.scale                  2.25x
+[PASS] Cancel                    discarded
+[PASS] L1.surface-physical       bitmap 1710x1606, expected 1710x1606 (= ceil(760x714 logical x 2.25))
+[PASS] L1.surface-alignment      origin 1065.00,282.00px
+[PASS] L1.presentation-1to1      bitmap 1710x1606 presented at 1710.0x1606.0 device px
+[PASS] L2.recording-subpixel     0.0% of 480 recorded points are on whole pixels
+[PASS] L3.conversion-snap        0.0% of converted points land on whole device pixels
+[PASS] L3.conversion-lossless    mean turn angle in 0.74 deg, out 0.74 deg (delta 0.00)
+[PASS] L3.origin-tracks-window   moved 37,23px; conversion followed
+[PASS] L1.presentation-sampling  markers 428x401 surface px apart appeared 428.0x401.0 device px apart (x 1.000, y 1.000; 1600/1600 px matched, 1600 drawn)
+[PASS] V9                        0 mismatches in 300 x 200 with one-pixel border
+[PASS] V3/V4                     4096 distinct positions, 0 and 90 degrees
+[PASS] PF7                       one upload for 64 square, transform redraw, screen settle included 330.9 / 319.2 ms
+[PASS] V5                        4x sharp True, quarter-size gray True
+[PASS] Shell.Light               0, 0, 760, 713.7777777777778
+[PASS] Shell.Dark                0, 0, 760, 713.7777777777778
+[PASS] UpperLayer                red over blue
+[PASS] T5                        eraser through rotated mirror
+[PASS] HoldE                     temporary eraser
+RESULT 22/22 passed
+

@@ -36,6 +36,9 @@ public class Document{
   while(edits.Count>cursor){Bytes-=edits[^1].Cost;edits.RemoveAt(edits.Count-1);}
   var edit=new Edit(undo,redo,cost,Position,++Revision);Position=Revision;
   edits.Add(edit);Bytes+=cost;cursor++;
+  #if FAULTS
+  if(Faults.Is("unbounded history"))return;
+#endif
   while(Bytes>Budget&&edits.Count>0){
    Bytes-=edits[0].Cost;edits.RemoveAt(0);cursor--;Dropped++;
   }
@@ -83,6 +86,9 @@ public class Document{
   p.Before=new();layer.Changed++;
   var id=layer.Id;
   void Swap(){
+#if FAULTS
+   if(Faults.Is("undo without restoring tiles"))return;
+#endif
    Current=id;
    foreach(var k in blocks.Keys){
     var tmp=blocks[k];blocks[k]=p.Blocks[k];p.Blocks[k]=tmp;p.Dirty.Add(k);
@@ -130,10 +136,14 @@ public class Document{
   return result;
  }
  public static uint Blend(uint src,uint dest,double opacity){
+#if FAULTS
+  if(Faults.Is("ignore layer opacity"))opacity=1;
+#endif
   double inv=1-opacity*(src>>24)/255d;
   uint result=0;
   for(int n=0;n<32;n+=8)result|=(uint)Math.Floor(((src>>n)&255)*opacity+((dest>>n)&255)*inv+.5)<<n;
   return result;
  }
 }
+
 

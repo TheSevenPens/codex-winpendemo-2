@@ -26,6 +26,9 @@ public static class Pixels{
  }
  public static uint Over(uint src,uint dst)=>src+Scale(dst,255-(int)(src>>24));
  public static Surface Grow(Surface old,int w,int h){
+  #if FAULTS
+  if(Faults.Is("document not grown"))return old;
+#endif
   if(w<=old.Width&&h<=old.Height)return old;
   var p=new Surface(Math.Max(w,old.Width),Math.Max(h,old.Height));
   for(int i=0;i<old.Blocks.Length;i++)if(old.Blocks[i]!=null){
@@ -34,3 +37,4 @@ public static class Pixels{
   return p;
  }
 }
+

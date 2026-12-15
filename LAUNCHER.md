@@ -8,3 +8,4 @@ Run `dotnet run -c Release --project src/Pen.App.Stage0`, substituting the stage
 |[0 Foundations](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/specs/stage-0-foundations.md)|Automated runner passed · stage-0-done · [cadence caveat](https://github.com/TheSevenPens/codex-winpendemo-2/issues/1)|pending|pending|[Bench only](reports/0.md), no undo or save|
 
 |[1 Pen tester](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/specs/stage-1-pen-tester.md)|Implemented checks passed · stage-1-done|pending|pending|[Report](reports/1.md) · no saving or undo, rear end draws red|
+|[2A Painter engine](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/specs/stage-2a-painter-engine.md)|Implemented checks passed · stage-2a-done|pending|pending|[Report](reports/2A.md) · no export or saving|
