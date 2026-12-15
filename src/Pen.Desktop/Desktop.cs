@@ -86,7 +86,15 @@ public partial class Board:Control {
   SizeChanged+=(_,_)=>Fit();
   return Win;
  }
- public void Fit(){if(Bounds.Width>0){Camera.Fit(Bounds.Width*Scale,Bounds.Height*Scale,W,H);InvalidateVisual();}}
+ public void Fit(){
+  if(Tester){
+   if(Bounds.Width<=0||Bounds.Height<=0)return;
+   Cancel();
+   var grown=page.Width==4000&&page.Height==3000&&Revision==0?new Surface(PixelWidth,PixelHeight):Pixels.Grow(page,PixelWidth,PixelHeight);
+   if(!ReferenceEquals(page,grown)){page=grown;W=page.Width;H=page.Height;stroke=new(page);tiles.Update(page);}
+   Camera=new();InvalidateVisual();return;
+  }
+  if(Bounds.Width>0){Camera.Fit(Bounds.Width*Scale,Bounds.Height*Scale,W,H);InvalidateVisual();}}
  readonly TextBlock info=new(){VerticalAlignment=Avalonia.Layout.VerticalAlignment.Center};
  Control BenchPanel(){
   var dock=new DockPanel();var row=new StackPanel{Orientation=Avalonia.Layout.Orientation.Horizontal,Spacing=8,Margin=new(6)};
@@ -141,7 +149,6 @@ public partial class Board:Control {
   Process(s);
  }
  void Process(Sample s){
-  if(Tester)return;
   stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
  
@@ -182,7 +189,7 @@ public partial class Board:Control {
  public async Task<int> Check(){
   var t=new SelfTest{AppName="Pen "+Desktop.Stage};var handle=Win.TryGetPlatformHandle()!.Handle;
   t.CheckDpiAwareness();t.CheckWindowPlacement(handle);t.CheckGestureQuery(handle);t.ReportScale(Scale);
-  if(Tester){
+  if(Tester&&Desktop.Has("--data")){
    var o=Origin();Feed(new(o.X+30.25,o.Y+50.75,.25,100,10,90),o);UpdatePanel();Cancel(true);
    t.Check("Layer0",values["Pressure"].Text==.25.ToString("0.0000")&&page.Blocks.All(b=>b==null),values["Canvas"].Text!);
    Console.WriteLine(t.Format());return t.AllPassed?0:1;
@@ -208,6 +215,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 

@@ -5,3 +5,5 @@ mapping ignores the canvas offset in both directions,Interaction,Mapping.WorkedE
 a cancelled stroke is committed,Core,Raster.CancelRestoresEveryBlock
 drop dirty uploads,App,TileChecks.WP1_PF3
 round document sample coordinates,App,Recordings.Ninety
+round rectangle origin,Core,Geometry.S2
+binary disk,Core,Geometry.S4

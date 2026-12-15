@@ -20,3 +20,4 @@ The 4000 × 3000 document fits 16 × 12 padded RGBA tiles of 256² pixels, or 48
 The first WGL profile measured Fit contact / hover median 1.495 / 2.153 ms, despite zero dirty tiles during hover. Caching an immutable Skia image until its tile changes brought this to 0.178 / 0.084 ms. At 200% the new medians were 0.118 / 0.032 ms. See [profile](profile0.txt) for tails, including a 1.131 ms maximum. These are CPU times submitting canvas commands on the render thread. They exclude presentation and scanout.
 
 
+Stage 1 surface / fast, supplied bench host, stand-in, 3 commits, work p95 0.23 ms, max lift 0.13 ms, gap 33.24 ms. Native tester 1:1 contact / hover median 0.163 / 0.050 ms in profile1.txt.

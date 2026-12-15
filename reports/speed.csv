@@ -123,3 +123,4 @@
 "0","0-20261215-123940-wgl.json","WglPlatformOpenGlInterface","2.25","33.18","sustained","3","3 × (10 s drawing, 10 s hovering)","61.21","4545","0","23.4","34.6","0.05","0.03","0.04","6","True","True"
 "0","0-20261215-123940-wgl.json","WglPlatformOpenGlInterface","2.25","33.18","sustained","4","3 × (10 s drawing, 10 s hovering)","61.19","4493","0","23.73","36.1","0.05","0.04","0.05","6","True","True"
 "0","0-20261215-123940-wgl.json","WglPlatformOpenGlInterface","2.25","33.18","sustained","5","3 × (10 s drawing, 10 s hovering)","61.18","4495","0","23.22","36.06","0.05","0.04","0.05","6","True","True"
+"1","1-20261215-125204-wgl.json","WglPlatformOpenGlInterface","2.25","32.87","fast","1","The fast stroke (PF5)","2.68","154","0","31.49","33.24","0.23","0.13","0.13","3","True","True"
