@@ -49,3 +49,5 @@ Targeted sections and check tables included. Browser startup, DOM, CDP, web laye
 1. [painting-app-ui/shell-spec/contract.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/painting-app-ui/shell-spec/contract.md)
 1. [build-a-pen-web-app/painter/2-layers-and-undo.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/painter/2-layers-and-undo.md)
 1. [build-a-pen-web-app/painter/3-pressure-and-smoothing.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/painter/3-pressure-and-smoothing.md)
+1. [processing-pen-data/pressure-curves/README.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/processing-pen-data/pressure-curves/README.md)
+1. [build-a-pen-web-app/painter/4-brushes-and-tools.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-web-app/painter/4-brushes-and-tools.md)

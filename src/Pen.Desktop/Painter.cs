@@ -49,7 +49,7 @@ public partial class Board{
   };
   return Painter?WithDocument(snapshot):snapshot;
  }
- IReadOnlyList<SettingInfo> Settings()=>[new("brush.size","Size","slider",stroke.Size,1,300)];
+ 
  public new CommandState IsEnabled(string id,object? args=null){
   if(Painter){
    bool? enabled=id switch{"layer.new"=>true,"layer.delete"=>Doc.Layers.Count>1&&!Doc.Selected.Locked,"edit.undo"=>Doc.Depth>0,"edit.redo"=>Doc.CanRedo,_=>(bool?)null};
@@ -60,7 +60,7 @@ public partial class Board{
  }
  public void Run(string id,object? args=null){
   if(LayerAction(id))return;
-  double x=PixelWidth*.5,y=PixelHeight*.5;
+  double x=Win==null?0:PixelWidth*.5,y=Win==null?0:PixelHeight*.5;
   switch(id){
    case "view.fit":Fit();break;
    case "view.actual":Camera.Anchor(x,y,1);break;
@@ -69,7 +69,7 @@ public partial class Board{
    case "view.resetRotation":Camera.Anchor(x,y,angle:0);break;
    case "view.mirrorX":case "view.mirrorY":Camera.Anchor(x,y,flipX:id=="view.mirrorX",flipY:id=="view.mirrorY");break;
    case "tool.eraser":Choose("eraser");return;
-   case "tool.brush":Choose("round");return;
+   case "tool.brush":Choose(previous);return;
    case "brush.larger":case "brush.smaller":
     SetValue("brush.size",Math.Clamp(stroke.Size+(id=="brush.larger"?1:-1)*Math.Max(1,Math.Round(.12*stroke.Size)),1,300),Phase.End);return;
   }
@@ -77,7 +77,7 @@ public partial class Board{
  }
  void Choose(string id){
   if(!presets.TryGetValue(id,out var b))return;
-  Cancel();current=id;tool=id=="eraser"?"eraser":"brush";stroke.Settings=b;
+  Cancel();if(id!="eraser")previous=id;current=id;tool=id=="eraser"?"eraser":"brush";stroke.Settings=b;
   shell?.Changed("brush","tool","status");
  }
  public void SetValue(string path,object? value,Phase phase){
@@ -90,14 +90,16 @@ public partial class Board{
    case "brush.size":stroke.Size=Math.Clamp(N(),1,300);shell?.Changed("settings","status");return;
    case "view.zoom":Camera.Anchor(PixelWidth/2d,PixelHeight/2d,N());ChangedView();return;
    case "view.angle":Camera.Anchor(PixelWidth/2d,PixelHeight/2d,angle:N());ChangedView();return;
+   default:if(Painter&&path.StartsWith("brush."))ChangeBrush(path,N());return;
    case "color.fg":fg=(string)value!;shell?.Changed("color");return;
   }
  }
  public void KeyHeld(string id,bool down){
   if(id=="tool.pan")panHeld=down;
-  if(id=="tool.eraser"&&down)Choose(current=="eraser"?"round":"eraser");
+  if(id=="tool.eraser")EraserKey(down);
  }
  public Avalonia.Media.Imaging.Bitmap? Thumbnail(string layerId,int width,int height)=>null;
  public string Notes()=>"4000 × 3000 px · 8-bit layers. No layered save. Closing loses work. Touch is ignored. No selections, blend modes or transforms.";
 }
+
 

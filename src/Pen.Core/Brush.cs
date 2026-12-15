@@ -1,6 +1,6 @@
 namespace Ink;
 public enum Tip { Fixed, Width, Opacity, Direction, Amount, Rotation, Round, Eraser, Airbrush, Pencil }
-public class BrushSettings{
+public partial class BrushSettings{
  public Tip Tip;
  public double Size=32,Spacing=.15,Minimum=.1,Opacity=1,Flow=1,Hardness=1;
  public bool Erase,AlphaLock,FlowMode;
@@ -32,11 +32,16 @@ public partial class Stroke{
 #if FAULTS
    if(Faults.Is("paint the release")&&s.Phase==Contact.Up)Stamp(s);
 #endif
+   if(Advanced&&s.Phase==Contact.Up)FinishLine();
    foreach(var m in masks.Values)pool.Push(m);
    masks.Clear();
    if(s.Phase==Contact.Up&&Commit!=null)Commit();else page.Finish(s.Phase==Contact.Cancel);return;
   }
-  if(s.Phase==Contact.Down){Stamp(s);last=s;return;}
+  if(Advanced)s=Smooth(s);
+  if(s.Phase==Contact.Down){distance=0;history.Clear();Stamp(s,0);last=s;return;}
+  Line(s);
+ }
+ void Line(Sample s){
   double dx=s.X-last.X,dy=s.Y-last.Y,len=Math.Sqrt(dx*dx+dy*dy);
   double at=remaining;
   while(at<=len+1e-10&&len>0){
@@ -45,13 +50,20 @@ public partial class Stroke{
 #if FAULTS
    if(Faults.Is("pressure not interpolated between samples"))pressure=last.Pressure;
 #endif
-   Stamp(s with{X=last.X+dx*t,Y=last.Y+dy*t,Pressure=pressure});
+   Stamp(s with{X=last.X+dx*t,Y=last.Y+dy*t,Pressure=pressure},distance+at);
    at+=remaining;
   }
-  remaining=Math.Max(1e-9,at-len);last=s;
+  distance+=len;remaining=Math.Max(1e-9,at-len);last=s;
  }
- void Stamp(Sample s){
-  var dab=Shape(Settings,s);Observe?.Invoke(dab);
+ void Stamp(Sample s,double at=0,double end=double.PositiveInfinity){
+  if(Settings.EndTaper&&Settings.Taper>0&&clip==null)history.Add((s,at));
+  var dab=Shape(Settings,s);
+  if(Advanced){
+   var d=Settings.Diameter(s.Pressure,at,end);
+   if(Settings.Tip==Tip.Pencil){double factor=d/Math.Max(dab.Diameter,1e-12);dab=dab with{Diameter=d,Minor=dab.Minor*factor};}
+   else dab=dab with{Diameter=d,Minor=d};
+  }
+  Observe?.Invoke(dab);
   remaining=Math.Max(.5,dab.Minor*Settings.Spacing);
   var b=Settings;
   double rx=dab.Diameter*.5,ry=dab.Minor*.5;if(rx<=0||ry<=0)return;
@@ -67,6 +79,7 @@ public partial class Stroke{
    int x0=Math.Max(left,bx*64),x1=Math.Min(right,bx*64+64);
    int y0=Math.Max(top,by*64),y1=Math.Min(bottom,by*64+64);
    int key=by*page.Cols+bx;
+   if(clip!=null&&!clip.Contains(key))continue;
    if(round){
     double l=Math.Clamp(s.X,x0,x1)-s.X,h=Math.Clamp(s.Y,y0,y1)-s.Y;
     if(l*l+h*h>=outer2)continue;
@@ -107,4 +120,5 @@ public partial class Stroke{
   }
  }
 }
+
 

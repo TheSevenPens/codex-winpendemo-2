@@ -25,6 +25,7 @@ public partial class Board{
  BrushSettings? borrowed;
  void Paint(Sample s){
   if(s.Phase==Contact.Down){
+   if(held!=null)drewWhileHeld=true;
    skip=!Doc.Selected.Visible||Doc.Selected.Locked;
    if(skip){shell?.Notice(Doc.Selected.Locked?"Layer is locked":"Layer is hidden",Doc.Current);return;}
    if(s.Eraser){borrowed=stroke.Settings;stroke.Settings=presets["eraser"];}
@@ -73,3 +74,4 @@ public partial class Board{
   Rebind();return true;
  }
 }
+
