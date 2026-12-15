@@ -1,4 +1,5 @@
 <Solution>
+  <Configurations><BuildType Name="Debug" /><BuildType Name="Release" /><BuildType Name="Faults" /></Configurations>
   <Project Path="external/WinPenKit/WinPenKit.Avalonia/WinPenKit.Avalonia.csproj" />
   <Project Path="external/WinPenKit/WinPenKit/WinPenKit.csproj" />
   <Project Path="src/Pen.App.Stage0/Pen.App.Stage0.csproj" />
@@ -13,3 +14,4 @@
   <Project Path="vendor/windows/reference-shell/src/PenShell.Bench/PenShell.Bench.csproj" />
   <Project Path="vendor/windows/reference-shell/src/PenShell.Conformance/PenShell.Conformance.csproj" />
 </Solution>
+

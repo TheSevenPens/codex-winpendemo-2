@@ -1,14 +1,48 @@
-param([switch]$Faults)
+[CmdletBinding()]
+param([switch]$Faults,[switch]$Inject,[switch]$Bench,[switch]$Gate,[switch]$Quick,
+      [string[]]$Stages=@(),[string]$Report='scratch/checks.txt')
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/.."
-dotnet build Pen.slnx -c Release
-if($LASTEXITCODE){exit 1}
-dotnet test Pen.slnx -c Release --no-build
-if($LASTEXITCODE){exit 1}
-foreach($stage in Get-ChildItem src/Pen.App.Stage* -Directory){
- foreach($mode in '--selftest','--replay'){
- & "$stage/bin/Release/net11.0-windows/$($stage.Name).exe" $mode
- if($LASTEXITCODE){exit $LASTEXITCODE}
+New-Item -ItemType Directory -Force scratch | Out-Null
+"Release checks $(Get-Date -Format o)" | Set-Content $Report
+$script:result=0
+function Invoke-Checked([string]$File,[string[]]$Arguments){
+  & $File @Arguments 2>&1 | Tee-Object -FilePath $Report -Append
+  if($LASTEXITCODE){$script:result=$LASTEXITCODE}
+}
+Invoke-Checked dotnet @('build','Pen.slnx','-c','Release')
+if($script:result){exit $script:result}
+Invoke-Checked dotnet @('test','Pen.slnx','-c','Release','--no-build')
+if($script:result){exit $script:result}
+if($Faults){
+ $previous=$env:PEN_FAULT
+ try{
+  $env:PEN_FAULT=$null
+  Invoke-Checked dotnet @('build','Pen.slnx','-c','Faults')
+  if($script:result){exit $script:result}
+  foreach($case in Import-Csv tests/faults.csv){
+    $env:PEN_FAULT=$case.Fault
+    $exe="tests/Pen.$($case.Project).Tests/bin/Faults/net11.0-windows/Pen.$($case.Project).Tests.exe"
+    $output=& $exe -noColor -method $case.Test 2>&1 | Out-String
+    $caught=$LASTEXITCODE -eq 1 -and $output.Contains($case.Test) -and $output.Contains('[FAIL]')
+    "Fault $($case.Fault) -> $($case.Test) caught=$caught" | Tee-Object -FilePath $Report -Append
+    if(!$caught){$output | Tee-Object -FilePath $Report -Append; $script:result=1}
+  }
+ }finally{$env:PEN_FAULT=$previous}
+}
+if(!$Quick){
+ foreach($stage in Get-ChildItem src/Pen.App.Stage* -Directory){
+  $id=$stage.Name.Substring('Pen.App.Stage'.Length)
+  if($Stages.Count -and $id -notin $Stages){continue}
+  $exe="$stage/bin/Release/net11.0-windows/$($stage.Name).exe"
+  Invoke-Checked $exe @('--selftest')
+  Invoke-Checked $exe @('--replay')
+  if($Inject){
+   Write-Output "Running --inject in Stage $id. Synthetic pen stops on loss of foreground."
+   Invoke-Checked $exe @('--selftest','--inject')
+  }
+  if($Gate){Invoke-Checked $exe @('--bench','--gate')}
+  elseif($Bench){Invoke-Checked $exe @('--bench')}
  }
 }
-exit 0
+exit $script:result

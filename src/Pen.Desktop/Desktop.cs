@@ -12,25 +12,36 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Themes.Fluent;
 using Avalonia.Skia;
 public partial class Desktop:Application {
+ [System.Runtime.InteropServices.DllImport("winmm")] static extern uint timeBeginPeriod(uint ms);
+ [System.Runtime.InteropServices.DllImport("winmm")] static extern uint timeEndPeriod(uint ms);
  public static string Stage="0";
  public static string[] Args=[];
  public static bool Has(string option)=>Args.Contains(option);
  public static string? After(string option)=>Args.SkipWhile(x=>x!=option).Skip(1).FirstOrDefault(x=>!x.StartsWith("--"));
  public static int Start(string stage,string[] args){
   Stage=stage;Args=args;
-  return AppBuilder.Configure<Desktop>().UseWin32().UseSkia().UseHarfBuzz()
-    .With(new Win32PlatformOptions{RenderingMode=Has("--renderer=angle")?[Win32RenderingMode.AngleEgl]:[Win32RenderingMode.Wgl,Win32RenderingMode.AngleEgl,Win32RenderingMode.Software]})
+  // Request fine waits for this process for the lifetime of the desktop loop.
+  var fine=timeBeginPeriod(1)==0;
+  try {return AppBuilder.Configure<Desktop>().UseWin32().UseSkia().UseHarfBuzz()
+    .With(new Win32PlatformOptions{CompositionMode=Has("--renderer=angle")?[Win32CompositionMode.LowLatencyDxgiSwapChain,Win32CompositionMode.DirectComposition,Win32CompositionMode.RedirectionSurface]:[Win32CompositionMode.RedirectionSurface],RenderingMode=Has("--renderer=angle")?[Win32RenderingMode.AngleEgl]:[Win32RenderingMode.Wgl,Win32RenderingMode.AngleEgl,Win32RenderingMode.Software]})
     .With(new SkiaOptions{MaxGpuResourceSizeBytes=128L*1024*1024})
-    .StartWithClassicDesktopLifetime(args);
+    .StartWithClassicDesktopLifetime(args);}finally{if(fine)timeEndPeriod(1);}
  }
  public override void Initialize()=>Styles.Add(new FluentTheme{DensityStyle=DensityStyle.Compact});
  public override void OnFrameworkInitializationCompleted(){
   var life=(IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!;
+  if(Has("--bench")){
+   life.ShutdownMode=ShutdownMode.OnExplicitShutdown;
+   Dispatcher.UIThread.Post(async()=>await Measure(life));base.OnFrameworkInitializationCompleted();return;
+  }
   var board=new Board();
   var w=board.Create();
   life.MainWindow=w;
-  if(Has("--selftest")||Has("--replay")) w.Opened+=async(_,_)=>{
-   try{await Task.Delay(450);life.Shutdown(await board.Check());}
+  if(Has("--selftest")||Has("--replay")||Has("--inject")||Has("--profile")) w.Opened+=async(_,_)=>{
+   try{await Task.Delay(300);w.Activate();ScreenCheck.SetForegroundWindow(w.TryGetPlatformHandle()!.Handle);await Task.Delay(450);
+    if(Has("--wait")||Environment.GetEnvironmentVariable("PEN_WAIT")=="1")for(int j=0;j<200&&!ScreenCheck.InFront(w);j++)await Task.Delay(100);
+    life.Shutdown(await board.Check());}
+   catch(ScreenCheck.Covered){Console.WriteLine("SKIP covered window");life.Shutdown(2);}
    catch(Exception e){Console.Error.WriteLine(e);life.Shutdown(1);}
   };
   base.OnFrameworkInitializationCompleted();
@@ -49,7 +60,7 @@ public partial class Board:Control {
  long last;
  public long Revision;
  public string Message="";
- public static string[] Files=>Directory.GetFiles(Path.Combine(AppContext.BaseDirectory,"recordings"),"*.json");
+ public static string[] Files=>Directory.GetFiles(Path.Combine(AppContext.BaseDirectory,"recordings")).Where(x=>x.EndsWith(".json")||x.EndsWith(".csv")).Order().ToArray();
  public double Scale=>Win.RenderScaling;
  public int W=4000,H=3000;
  public XY Origin(){
@@ -59,12 +70,18 @@ public partial class Board:Control {
  public Window Create(){
   Win=new Window{Title="Pen · Stage "+Desktop.Stage,Width=960,Height=680,WindowStartupLocation=WindowStartupLocation.CenterScreen};
   ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
-  Win.Content=BenchPanel();
+  if(Desktop.Has("--bench")){
+   Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage="2A"});
+  }else Win.Content=BenchPanel();
   Win32Properties.AddWndProcHookCallback(Win,TabletGestures.Hook);
   Win.Opened+=(_,_)=>Switch(InputApi.AvaloniaPointer);
+  Win.AddHandler(PointerMovedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+  Win.AddHandler(PointerPressedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
+  Win.AddHandler(PointerReleasedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.Activated+=(_,_)=>session?.OnActivated();
   Win.Deactivated+=(_,_)=>Cancel(true);
-  Win.Closed+=(_,_)=>Stop();
+  Win.Screens.Changed+=(_,_)=>session?.RefreshMapping();
+  Win.Closed+=(_,_)=>{Stop();tiles.Dispose();};
   Win.ScalingChanged+=(_,_)=>session?.RefreshMapping();
   SizeChanged+=(_,_)=>Fit();
   return Win;
@@ -77,7 +94,7 @@ public partial class Board:Control {
   var play=new Button{Content="Replay"};var record=new Button{Content="Record"};
   play.Click+=async(_,_)=>{play.IsEnabled=false;try{await Play(Files[select.SelectedIndex]);}finally{play.IsEnabled=true;}};
   record.Click+=(_,_)=>{
-   if(recording){var file=Path.Combine(AppContext.BaseDirectory,"recordings",$"take-{DateTime.Now:yyyyMMdd-HHmmss}.json");Recording.Save(file,capture);Message=file;record.Content="Record";}
+   if(recording){var file=Path.Combine(AppContext.BaseDirectory,"recordings",$"take-{DateTime.Now:yyyyMMdd-HHmmss}.json");Recording.Save(file,capture,new{Scale,Api=session?.Api.ToString(),Driver=session?.DebugInfo,Platform=Environment.OSVersion.ToString(),Width=W,Height=H});Message=Path.GetFileName(file);record.Content="Record";select.ItemsSource=Files.Select(Path.GetFileName).ToArray();select.SelectedIndex=Array.IndexOf(Files,file);}
    else {capture.Clear();record.Content="Stop";}
    recording=!recording;info.Text=Message;
   };
@@ -93,13 +110,17 @@ public partial class Board:Control {
   poll=new();Watch(session,poll.Token);
  }
  async void Watch(IPenSession input,CancellationToken token){
+  if(input.Api==InputApi.AvaloniaPointer)return;
   try{while(!token.IsCancellationRequested){
    if(input.HasNewData||route.Active)Wake();
    await Task.Delay(4,token);
   }}catch(OperationCanceledException){}
  }
+ void Signal(object? sender,PointerEventArgs e){if(e.Pointer.Type==PointerType.Pen)Wake();}
  void Wake(){if(!queued){queued=true;Win.RequestAnimationFrame(Frame);}}
+ int frameNumber;
  void Frame(TimeSpan _){
+  frameNumber++;
   queued=false;var start=Stopwatch.GetTimestamp();
   if(session!=null&&session.HasNewData){
    var origin=Origin();int n;
@@ -109,26 +130,33 @@ public partial class Board:Control {
    }
   }
   if(route.Active&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
-  Present(start);
+  Present(start);if(route.Active)Wake();
  }
  public void Feed(Sample raw,XY origin){
-  last=Stopwatch.GetTimestamp();
+  if(injecting)delivered.Add(raw);last=Stopwatch.GetTimestamp();
   double x=raw.X-origin.X,y=raw.Y-origin.Y;
   var s=route.Map(raw,origin,Camera,x>=0&&y>=0&&x<Bounds.Width*Scale&&y<Bounds.Height*Scale);
   if(recording)capture.Add(s);
   Process(s);
  }
  void Process(Sample s){
-  if(s.Phase==Contact.Up)Revision++;
+  stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
- void Present(long start){InvalidateVisual();}
+ 
  public void Cancel(bool reset=false){
-  if(route.Active)Process(new(0,0,0,0,Phase:Contact.Cancel));
+  if(route.Active){
+   var cancel=new Sample(0,0,0,capture.Count==0?0:capture[^1].Us,Phase:Contact.Cancel);
+   if(recording)capture.Add(cancel);Process(cancel);Wake();
+  }
   route.Cancel(reset);buttons.Reset();
  }
- public override void Render(DrawingContext context)=>context.FillRectangle(Brushes.White,new Rect(Bounds.Size));
+ 
  public async Task<int> Play(string file){
-  var samples=Recording.Load(file);Cancel(true);var clock=Stopwatch.StartNew();int i=0;
+  var samples=Recording.Load(file);
+  if(samples.Length==0)throw new InvalidDataException("No samples");
+  if(!Path.GetFileName(file).StartsWith("take-")&&
+     (samples.Any(p=>p.X<0||p.X>=W||p.Y<0||p.Y>=H)||Path.GetFileName(file).StartsWith("multi-stroke")))Recording.Place(samples,W,H);
+  Cancel(true);var clock=Stopwatch.StartNew();int i=0;
   while(i<samples.Length){
    var wait=(samples[i].Us-samples[0].Us)/1000-clock.Elapsed.TotalMilliseconds;
    if(wait>1)await Task.Delay((int)wait);
@@ -136,14 +164,16 @@ public partial class Board:Control {
    Win.RequestAnimationFrame(_=>{
     var start=Stopwatch.GetTimestamp();var origin=Origin();
     while(i<samples.Length&&samples[i].Us-samples[0].Us<=clock.Elapsed.TotalMicroseconds+500){
-     var s=samples[i++];var v=Camera.Screen(s.X,s.Y);
+     var s=samples[i++];
+     if(s.Phase==Contact.Cancel){Cancel(true);continue;}
+     var v=Camera.Screen(s.X,s.Y);
      Feed(s with{X=v.X+origin.X,Y=v.Y+origin.Y},origin);
     }
     Present(start);ready.SetResult();
    });
    await ready.Task;
   }
-  if(route.Active){var s=samples[^1];var p=Camera.Screen(s.X,s.Y);Feed(s with{X=p.X,Y=p.Y,Pressure=0},default);}
+  if(route.Active){var s=samples[^1];var p=Camera.Screen(s.X,s.Y);Feed(s with{X=p.X,Y=p.Y,Pressure=0},default);Present(Stopwatch.GetTimestamp());}
   info.Text=$"{i} samples · {clock.Elapsed.TotalMilliseconds:F1} ms · {Camera.Zoom:P1} · {Camera.Angle}° · {Camera.X:F1}, {Camera.Y:F1}";
   Console.WriteLine(info.Text);return i;
  }
@@ -151,12 +181,35 @@ public partial class Board:Control {
   var t=new SelfTest{AppName="Pen "+Desktop.Stage};var handle=Win.TryGetPlatformHandle()!.Handle;
   t.CheckDpiAwareness();t.CheckWindowPlacement(handle);t.CheckGestureQuery(handle);t.ReportScale(Scale);
   if(Desktop.Has("--replay")){
+   capture.Clear();recording=true;
    var file=Desktop.After("--replay")??Files.First(f=>f.EndsWith("fast-stroke.json"));
    int n=await Play(file);t.Check("Replay",n>0&&Revision>0&&!route.Active,$"{n} samples, {Revision} commits");
+   recording=false;
+   var direct=new Surface(W,H);var pen=new Stroke(direct){Size=stroke.Size};
+   foreach(var p in capture)pen.Push(p);
+   t.Check("WA3/I2",EqualPixels(page,direct)&&direct.Blocks.Any(b=>b!=null),"direct core vs frame loop");
+   Console.WriteLine($"Updated {tiles.Total} display tiles in replay");
+   await CompareFull(t);
   }else{
    var a=Origin();Feed(new(a.X+100,a.Y+100,1,0),a);var started=route.Active;Cancel(true);
-   t.Check("Cancel",started&&!route.Active&&Revision==0,"discarded");
+   t.Check("Cancel",started&&!route.Active&&Revision==0&&page.Blocks.All(b=>b==null),"discarded");
+   await TestScreen(t);if(Desktop.Has("--profile"))await Profile(t);if(Desktop.Has("--inject"))await Inject(t);
   }
-  Console.WriteLine(t.Format());return t.AllPassed?0:1;
+  var report=t.Format();Console.WriteLine(report);
+  var name=Desktop.Has("--profile")?"profile":Desktop.Has("--inject")?"inject":Desktop.Has("--replay")?"replay":"selftest";
+  File.WriteAllText(Path.Combine(AppContext.BaseDirectory,name+".json"),System.Text.Json.JsonSerializer.Serialize(new{Stage=Desktop.Stage,Scale,Pass=t.AllPassed,Checks=report.Split('\n')}));
+  return t.AllPassed?0:1;
  }
 }
+
+
+
+
+
+
+
+
+
+
+
+

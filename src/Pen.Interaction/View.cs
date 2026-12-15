@@ -26,7 +26,13 @@ public class ContactRouter {
  bool held;
  public bool Active {get;private set;}
  public Sample Map(Sample raw,XY origin,View view,bool inside){
+  #if FAULTS
+  if(InputFaults.IgnoreOffset)origin=default;
+#endif
   var p=view.Document(raw.X-origin.X,raw.Y-origin.Y);
+  #if FAULTS
+  if(Faults.Is("round document sample coordinates"))p=new(Math.Round(p.X),Math.Round(p.Y));
+#endif
   var down=raw.Pressure>0;
   var phase=Contact.Hover;
   if(down&&!held&&inside){Active=true;phase=Contact.Down;}
@@ -37,3 +43,4 @@ public class ContactRouter {
  public void Cancel(bool reset=false){Active=false;if(reset)held=false;}
 }
 public static class MappingMath { public static XY Origin(double x,double y,double left,double top,double scale)=>new(x+left*scale,y+top*scale); }
+

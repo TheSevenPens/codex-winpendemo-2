@@ -1,0 +1,22 @@
+# Performance
+
+[All judged segments](speed.csv) · [Raw benchmark reports](../bench-results)
+
+Windows 11 build 26200 x64, NVIDIA GeForce RTX 3060, driver 32.0.16.1088, 3840 × 2160 display at 225%, Windows video controller reports 59 Hz. Release .NET 11, Avalonia 12.1.2. Fixed replay uses Avalonia Pointer through WinPenKit. The raw result's graphics backend is authoritative for the selected path.
+
+|Stage / run|Trials per workload|Runner late|Max gap ms|Worst segment work p95 ms|Max lift ms|Verified commits|
+|---|---:|---:|---:|---:|---:|---:|
+|[0 WGL baseline](../bench-results/0-20261215-121934-wgl.json)|5|0|36.22|7.52|7.72|90|
+|[0 ANGLE low latency](../bench-results/0-20261215-122749-angle.json)|5|0|36.69|7.92|7.30|90|
+
+The [cached WGL gate](../bench-results/0-20261215-123940-wgl.json) passed 35/35 with zero runner late intervals, a 36.16 ms maximum gap, 0.80 ms worst work p95, 0.32 ms worst lift and 90 commits. All 40 segments exceeded the monitor threshold at least once.
+
+The CSV includes short diagnostic runs as well. Regenerate with `pwsh -File tools/speed-log.ps1`. Each segment links back by file, workload and trial number to the heap readings, stroke proofs, per-second work means and individual late intervals. Warmups stay in JSON only. The benchmark measures the median period of 90 idle callbacks for each new window, but persists only the first. That median can exceed 30 ms. Compare the independent DisplayGap column, which flags **any** segment with a maximum over 1500/59 ms. A segment count is a lower bound on misses, not a count of late frames. The supplied JSON does not retain all interval samples. Both initial gates had at least one such gap in every judged segment. This limits confidence even where the runner passes.
+
+## Cache and attribution
+
+The 4000 × 3000 document fits 16 × 12 padded RGBA tiles of 256² pixels, or 48 MiB resident textures. Budget another 48 MiB for transient replacements, about 19.2 MiB for the 2790 × 1800 client at 225% and 12.8 MiB for controls and overlays. The Skia resource limit is 128 MiB. There is no second resolution pyramid in this baseline. CPU storage and undo have separate budgets.
+
+The first WGL profile measured Fit contact / hover median 1.495 / 2.153 ms, despite zero dirty tiles during hover. Caching an immutable Skia image until its tile changes brought this to 0.178 / 0.084 ms. At 200% the new medians were 0.118 / 0.032 ms. See [profile](profile0.txt) for tails, including a 1.131 ms maximum. These are CPU times submitting canvas commands on the render thread. They exclude presentation and scanout.
+
+

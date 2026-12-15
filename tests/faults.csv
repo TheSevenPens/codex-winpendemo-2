@@ -1,0 +1,7 @@
+Fault,Project,Test
+timestamps rounded on save,App,Recordings.R1
+pressure maximum ignored,App,Recordings.R2
+mapping ignores the canvas offset in both directions,Interaction,Mapping.WorkedExample
+a cancelled stroke is committed,Core,Raster.CancelRestoresEveryBlock
+drop dirty uploads,App,TileChecks.WP1_PF3
+round document sample coordinates,App,Recordings.Ninety
