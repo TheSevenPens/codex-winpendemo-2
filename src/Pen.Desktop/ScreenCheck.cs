@@ -51,8 +51,14 @@ internal static class ScreenCheck {
  }
 }
 public partial class Board{
- public int PixelWidth=>(int)Math.Ceiling(Bounds.Width*Scale);
- public int PixelHeight=>(int)Math.Ceiling(Bounds.Height*Scale);
+ internal static int Physical(double width,double scale){
+#if FAULTS
+  if(Faults.Is("size backing in DIPs"))return (int)Math.Ceiling(width);
+#endif
+  return (int)Math.Ceiling(width*scale);
+ }
+ public int PixelWidth=>Physical(Bounds.Width,Scale);
+ public int PixelHeight=>Physical(Bounds.Height,Scale);
  async Task<uint[]> CanvasShot(){
   var o=Origin();return await ScreenCheck.Stable(Win,(int)Math.Round(o.X),(int)Math.Round(o.Y),PixelWidth,PixelHeight);
  }
@@ -88,6 +94,7 @@ public partial class Board{
    Environment.SetEnvironmentVariable("TEMP",temp);Environment.SetEnvironmentVariable("TMP",tmp);
    foreach(var (wheel,alpha) in wheels)wheel.Opacity=alpha;
   }
+  for(int y=0;y<128;y++)for(int x=0;x<128;x++)Put(64+x,64+y,((x+y)&1)==0?0xff000000:0xffffffff);
   var random=new Random(148);var target=new uint[60000];
   for(int y=0;y<200;y++)for(int x=0;x<300;x++){
    uint bgra=target[y*300+x]=(uint)(x is 0 or 299||y is 0 or 199?0xff3109:random.Next(0x1000000));
@@ -96,6 +103,9 @@ public partial class Board{
   Present(Stopwatch.GetTimestamp());
   var shot=await CanvasShot();int errors=0;
   for(int i=0;i<60000;i++)if((shot[(20+i/300)*w+350+i%300]&0xffffff)!=target[i])errors++;
+  bool exact=true;
+  for(int y=0;y<128;y++)for(int x=0;x<128;x++)exact&=(shot[(64+y)*w+64+x]&0xffffff)==(((x+y)&1)==0?0:0xffffff);
+  t.Check("D2",exact,"128 square checkerboard at one device pixel");
   t.Check("V9",errors==0,$"{errors} mismatches in 300 x 200 with one-pixel border");
   page.Finish(true);Present(Stopwatch.GetTimestamp());
   Fit();
@@ -123,9 +133,3 @@ public partial class Board{
   return true;
  }
 }
-
-
-
-
-
-

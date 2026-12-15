@@ -3,8 +3,8 @@ using PenShell;
 public class PressureGraph:Control{
  readonly double[] samples=new double[180];
  public int Count{get;private set;}
- static readonly Avalonia.Media.Pen line=new(new SolidColorBrush(Color.Parse("#19ac97")),1.8);
- static readonly Avalonia.Media.Pen grid=new(new SolidColorBrush(Color.Parse("#40888888")),1);
+ readonly Avalonia.Media.Pen line=new(new SolidColorBrush(Color.Parse("#19ac97")),1.8);
+ readonly Avalonia.Media.Pen grid=new(new SolidColorBrush(Color.Parse("#40888888")),1);
  public void Add(double p){samples[Count++%samples.Length]=p;InvalidateVisual();}
  public override void Render(DrawingContext dc){
   var w=Bounds.Width;var h=Bounds.Height-4;
@@ -20,16 +20,20 @@ public partial class Board{
  readonly PressureGraph graph=new(){Height=96};
  static readonly BrushInfo[] testBrushes=new[]{"Width","Opacity","Direction","Amount","Rotation"}.Select(x=>new BrushInfo(x,x,"brush",false)).ToArray();
  Sample? hover;
- static readonly Avalonia.Media.Pen light=new(Brushes.White,3),dark=new(Brushes.Black,1);
+ readonly Avalonia.Media.Pen light=new(Brushes.White,3),dark=new(Brushes.Black,1);
  void Outline(DrawingContext c){
-  if(hover is not Sample s||Desktop.Stage=="0")return;
+
+#if FAULTS
+  if(Faults.Is("missing hover outline"))return;
+#endif
+  if(hover is not Sample s||Version=="0")return;
   var b=stroke.Settings;
-  if(Desktop.Stage=="1"&&b.Tip is not(Tip.Direction or Tip.Amount or Tip.Rotation))return;
+  if(Version=="1"&&b.Tip is not(Tip.Direction or Tip.Amount or Tip.Rotation))return;
   var d=Stroke.Shape(b,s with{Pressure=1});
   var p=Camera.Screen(s.X,s.Y);
   var a=d.Angle*Math.PI/180;
   var angle=Math.Atan2(Camera.B*Math.Cos(a)+Camera.D*Math.Sin(a),Camera.A*Math.Cos(a)+Camera.C*Math.Sin(a));
-  double radius=Camera.Zoom/Scale*(Desktop.Stage=="1"?1.7:.5);
+  double radius=Camera.Zoom/Scale*(Version=="1"?1.7:.5);
   using(c.PushTransform(Matrix.CreateRotation(angle)*Matrix.CreateTranslation(p.X/Scale,p.Y/Scale))){
    c.DrawEllipse(null,light,default,d.Diameter*radius,d.Minor*radius);
    c.DrawEllipse(null,dark,default,d.Diameter*radius,d.Minor*radius);

@@ -1,31 +1,107 @@
-Fault,Project,Test
-timestamps rounded on save,App,Recordings.R1
-pressure maximum ignored,App,Recordings.R2
-mapping ignores the canvas offset in both directions,Interaction,Mapping.WorkedExample
-a cancelled stroke is committed,Core,Raster.CancelRestoresEveryBlock
-drop dirty uploads,App,TileChecks.WP1_PF3
-round document sample coordinates,App,Recordings.Ninety
-round rectangle origin,Core,Geometry.S2
-binary disk,Core,Geometry.S4
-pressure not interpolated between samples,App,BrushTests.B3
-paint the release,Core,Ends.I9
-ignore pressure curve,Core,PressureCases.Q6_T5
-smoothing ignored,Core,PressureCases.Q1_Q2_Q3
-no catch-up,Core,PressureCases.Q4
-redraw whole taper,Core,PressureCases.Q5
-undo without restoring tiles,Core,History.L4_L5_L6
-unbounded history,Core,History.L7
-ignore layer opacity,Core,History.L1_L2_L3
-document not grown,Core,Geometry.D5
-zoom about origin,Interaction,Views.V1_V2_V6_V7_V10_V11_V12_V13
-tilt not rotated,Interaction,Sampling.V3_V4_V5_V8
-barrel blocks contact,Interaction,Contacts.WI4_I8_I9
-ignore dock ownership,Interaction,Contacts.WI4_I8_I9
-reset spacing,App,BrushTests.B1_B2_B7
-add overlapping dabs,App,BrushTests.B8_B9_C3
-preview adds undo,App,PreviewTests.T6
-flatten transparency,App,ImageTests.T4_LM10
-duplicate shares pixels,App,ImageTests.LM1_LM2_LM3_LM4
-forget favorites,App,Workflow.K5_Pins
-picker paints,App,Artist.T3_K6_K7_K8
-a failed undo leaves the step half done,Core,Recovery.AR5
+"Fault","Project","Test"
+"timestamps rounded on save","App","Recordings.R1"
+"pressure maximum ignored","App","Recordings.R2"
+"mapping ignores the canvas offset in both directions","Interaction","Mapping.WorkedExample"
+"a cancelled stroke is committed","Core","Raster.CancelRestoresEveryBlock"
+"drop dirty uploads","App","TileChecks.WP1_PF3"
+"round document sample coordinates","App","Recordings.Ninety"
+"round rectangle origin","Core","Geometry.S2"
+"binary disk","Core","Geometry.S4"
+"pressure not interpolated between samples","App","BrushTests.B3"
+"the release sample is always drawn","Core","Ends.I9"
+"ignore pressure curve","Core","PressureCases.Q6_T5"
+"smoothing strength ignored","Core","Pipeline.Q2"
+"no catch-up when the pen lifts","Core","PressureCases.Q4"
+"redraw whole taper","Core","PressureCases.Q5"
+"undo does not restore pixels","Core","Layers.L4"
+"unbounded history","Core","History.L7"
+"layer opacity ignored when compositing","Core","Layers.L1"
+"document not grown when the canvas grows","Core","Geometry.D5"
+"zoom and rotate about the cursor without moving the pan","Interaction","ViewReference.V2"
+"tilt direction not turned by the view rotation","Interaction","ViewReference.V6"
+"no pressure fallback: a tip touching with only the barrel bit is not contact","Interaction","Contacts.WI4_I8_I9"
+"ignore dock ownership","Interaction","Contacts.WI4_I8_I9"
+"reset spacing","App","BrushTests.B1_B2_B7"
+"stroke blend adds dabs source-over instead of keeping the maximum","App","BrushReference.B9"
+"preview adds undo","App","PreviewTests.T6"
+"flatten transparency","App","ImageTests.T4"
+"duplicate shares pixels","App","ImageTests.LM1_LM2_LM3_LM4"
+"forget favorites","App","Workflow.K5_Pins"
+"Alt does not pick a color","App","Artist.T3"
+"a failed undo leaves the step half done","Core","Recovery.AR5"
+"screen to document inverts the wrong matrix entry","Interaction","ViewReference.V1"
+"the view drawn with zoom and pan only, ignoring rotation and flip","App","ProjectView.V3"
+"pan not rounded and smoothing on at 100%","Interaction","ViewReference.V4"
+"pen positions not mapped through the view","Interaction","ViewReference.V7"
+"rotation angle not kept between -180° and 180°","Interaction","ViewReference.V11"
+"top-to-bottom mirroring ignored when mapping","Interaction","ViewReference.V12"
+"the picture slides when the view changes size","App","ProjectView.V13"
+"touch accepted","App","Interactive.I4"
+"any accepted pointer can take over during a stroke","App","Interactive.I5"
+"hovering locks ownership (the bug found with a real pen)","App","Interactive.I12"
+"lost pointer capture not handled","App","Interactive.I7"
+"Clear does not cancel the stroke in progress","App","Interactive.I10"
+"pointerleave not handled","App","Interactive.I11"
+"eraser bit ignored","App","Interactive.I13"
+"missing hover outline","App","Interactive.C2"
+"a hidden paper still drawn, with no checkerboard","App","Interactive.LP1"
+"tool logic in the shell: the tablet erases with a tap of its own instead of the interaction model's eraser","App","Architecture.AR1"
+"a widget that keeps its own copy of the brush size","App","Architecture.AR4"
+"the eraser end switches to the eraser brush for good","App","Interactive.T5"
+"one pressure curve shared by every brush","App","Interactive.T5"
+"stale layer thumbnail","App","Interactive.LM1"
+"ignore layer lock","App","Interactive.LM3"
+"ignore alpha lock","App","Interactive.LM4"
+"curve nodes allowed to cross","App","Commands.T6"
+"ring has red at noon","App","PaletteTests.K4"
+"short hex ignored","App","PaletteTests.K3"
+"a modifier held as one flag, so any source releasing it releases it for all","App","Architecture.AR3"
+"the interaction model reading the keyboard itself","Interaction","ViewReference.AR2"
+"a zoom ladder without exactly 100%","Interaction","ViewReference.V10"
+"smoothing always on, even zoomed in","Interaction","ViewReference.V5"
+"a long input gap stamps an extra, larger dab","App","BrushReference.B4"
+"no width floor","App","BrushReference.B5"
+"dabs spaced three diameters apart","App","BrushTests.B6"
+"repeat stationary dabs","App","BrushReference.B7"
+"ignore flow","App","BrushReference.B8"
+"the pencil ignores how far the pen leans","Core","Tools.T2"
+"airbrush rate ignored","App","BrushReference.B10"
+"the airbrush only adds dabs when samples arrive","Core","Tools.T1"
+"the airbrush sprays while held still by default","Core","Tools.T1"
+"anti-aliasing None treated as the default soft edge","Core","Tools.AA1"
+"every anti-aliasing level gives the same edge","Core","Tools.AA2"
+"the eraser paints instead of removing paint","Core","Layers.L2"
+"no dead zone","Core","Pipeline.Q1"
+"dabs at the start spaced for full width, ignoring the taper","Core","Pipeline.Q5"
+"the tapered end redrawn with the dabs spaced for full width","Core","Pipeline.Q5"
+"only the end's own dabs redrawn, not the body passing through its tiles","Core","Pipeline.Q5"
+"a tapered stroke stops short of where the pen lifted","Core","Pipeline.Q5"
+"no minimum width","Core","Pipeline.Q5"
+"the dead zone still draws at the minimum width","Core","Pipeline.Q6"
+"stroke opacity applied twice when committing","Core","Layers.L3"
+"undo saves the whole layer before every stroke","Core","Layers.L5"
+"layer property changes not recorded for undo","Core","Layers.L6"
+"a deleted layer not charged to the undo budget","Core","History.L7"
+"the commit marks the stroke for redisplay","Core","Performance.PF6"
+"the whole view redrawn for every change of paint","Core","Performance.PF7"
+"export without bringing the document canvas up to date","App","ImageTests.T4"
+"inclusive right edge","Core","Geometry.S1"
+"divide by 256","Core","Geometry.C1"
+"a shell that converts screen to document ignoring its own canvas position","App","Architecture.AR1"
+"smoothing strength ignored (position)","Core","Pipeline.Q3"
+"tilt direction not turned by the view rotation (through the app)","Interaction","ViewReference.V8"
+"swap replaces the background","App","Interactive.K7"
+"stroke changes favorites","App","Interactive.K6"
+"eyedropper reads paper only","App","Interactive.K8"
+"pin toggle ignored","App","Workflow.Promoted"
+"switch keeps uncommitted brush changes","App","Interactive.SwitchCancelsPreview"
+"skip dirty prompt","App","Interactive.DirtyClose"
+"spacing in whole pixels","App","BrushReference.B2"
+"opaque opacity brush","App","BrushReference.C3"
+"snap line start","Core","Geometry.S3"
+"forget distance between reports","App","BrushReference.B1"
+"favorite context actions ignored","App","PaletteTests.K5"
+"tip interpreted as barrel","App","Recordings.TipMask"
+"size backing in DIPs","App","DisplayMath.D1"
+"drop fractional canvas offset","App","DisplayMath.D3"
+"omit partially painted tiles","App","Integration.C4"

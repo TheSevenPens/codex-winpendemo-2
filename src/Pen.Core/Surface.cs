@@ -8,6 +8,16 @@ public sealed class Surface(int width,int height){
  public readonly HashSet<int> Dirty=[];
  public Dictionary<int,uint[]?> Before=new();
  readonly Stack<uint[]> spare=[];
+ // Stage 1 measures deposited alpha before display quantization. The painter
+ // uses byte layers. A committed alpha block never changes during a stroke.
+ public bool MeasureAlpha {get;set;}
+ internal readonly Dictionary<int,float[]> Alpha=[];
+ internal readonly Dictionary<int,float[]> LiveAlpha=[];
+ public double OpacityAt(int x,int y){
+  int key=y/64*Cols+x/64;
+  if(LiveAlpha.TryGetValue(key,out var b)||Alpha.TryGetValue(key,out b))return b[(y&63)*64+(x&63)];
+  return (Pixel(x,y)>>24)/255d;
+ }
  public uint[] Edit(int key){
   Dirty.Add(key);
   if(Before.TryAdd(key,Blocks[key])){
@@ -26,7 +36,8 @@ public sealed class Surface(int width,int height){
    if(cancel){spare.Push(Blocks[k]!);Blocks[k]=b;Dirty.Add(k);}
    else if(b!=null)spare.Push(b);
   }
-  Before.Clear();
+  if(!cancel)foreach(var (key,block) in LiveAlpha)Alpha[key]=block;
+  LiveAlpha.Clear();Before.Clear();
  }
 }
 public partial class Stroke(Surface page){
@@ -56,6 +67,3 @@ public partial class Stroke(Surface page){
   }
  }
 }
-
-
-

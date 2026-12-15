@@ -19,7 +19,11 @@ public partial class Board{
   AttachedToVisualTree+=(_,_)=>{if(Win==null)Win=(Window)TopLevel.GetTopLevel(this)!;};
   h.OnResize(size=>{
    if(Win==null||size.Width<=0)return;
-   if(oldW==0||!Painter)Fit();
+
+#if FAULTS
+  if(Faults.Is("the picture slides when the view changes size")){oldW=size.DeviceWidth;oldH=size.DeviceHeight;}
+#endif
+  if(oldW==0||!Painter)Fit();
    else Camera.Pan((size.DeviceWidth-oldW)/2,(size.DeviceHeight-oldH)/2);
    oldW=size.DeviceWidth;oldH=size.DeviceHeight;ChangedView();
   });
@@ -51,11 +55,11 @@ public partial class Board{
   };
   return Painter?WithDocument(snapshot):snapshot;
  }
- 
+
  public new CommandState IsEnabled(string id,object? args=null){
   if(Painter){
    if(Full&&id is "file.import" or "file.exportOnPaper" or "file.exportTransparent" or "layer.duplicate" or "layer.alphaLock" or "layer.toggleLock" or "layer.toggleVisible")return CommandState.On;
-   if(Full&&id is "edit.clear" or "layer.clear")return Doc.Selected.Visible&&!Doc.Selected.Locked&&!Doc.Selected.AlphaLocked?CommandState.On:CommandState.Off("Check visibility and locks");
+   if(Full&&id is "edit.clear" or "layer.clear")return Doc.Selected.Visible&&!Doc.Selected.Locked&&!Doc.Selected.AlphaLocked?CommandState.On:CommandState.Off(Doc.Selected.Locked?"Layer is locked":Doc.Selected.AlphaLocked?"Alpha is locked":"Layer is hidden");
    bool? enabled=id switch{"color.swap"=>true,"layer.new"=>true,"layer.delete"=>Doc.Layers.Count>1&&!Doc.Selected.Locked,"edit.undo"=>Doc.Depth>0,"edit.redo"=>Doc.CanRedo,_=>(bool?)null};
    if(enabled!=null)return enabled.Value?CommandState.On:CommandState.Off("No available edit");
   }
@@ -77,16 +81,25 @@ public partial class Board{
    case "tool.eraser":Choose("eraser");return;
    case "tool.brush":Choose(previous);return;
    case "brush.larger":case "brush.smaller":
-    SetValue("brush.size",Math.Clamp(stroke.Size+(id=="brush.larger"?1:-1)*Math.Max(1,Math.Round(.12*stroke.Size)),1,300),Phase.End);return;
+
+#if FAULTS
+  if(Faults.Is("a widget that keeps its own copy of the brush size")){stroke.Size+=1;return;}
+#endif
+  SetValue("brush.size",Math.Clamp(stroke.Size+(id=="brush.larger"?1:-1)*Math.Max(1,Math.Round(.12*stroke.Size)),1,300),Phase.End);return;
   }
   ChangedView();
  }
  void Choose(string id){
   if(!presets.TryGetValue(id,out var b))return;
-  Cancel();if(id!="eraser")previous=id;current=id;tool=id=="eraser"?"eraser":"brush";stroke.Settings=b;
+
+#if FAULTS
+  if(Faults.Is("one pressure curve shared by every brush"))b.Low=stroke.Settings.Low;
+#endif
+  Cancel();CancelBrushEdit();if(id!="eraser")previous=id;current=id;tool=id=="eraser"?"eraser":"brush";stroke.Settings=b;
   updatePreview?.Invoke();shell?.Changed("brush","tool","status");
  }
  public void SetValue(string path,object? value,Phase phase){
+  if(!BeginSetting(path,phase))return;
   if(Full&&ArtistValue(path,value))return;
   if(LayerSetting(path,value,phase))return;
   double N()=>Convert.ToDouble(value,System.Globalization.CultureInfo.InvariantCulture);
@@ -104,19 +117,15 @@ public partial class Board{
  readonly Modifiers modifiers=new();
  public void KeyHeld(string id,bool down)=>Hold(id,"keyboard",down);
  public void Hold(string id,string source,bool down){
+
+#if FAULTS
+  if(Faults.Is("tool logic in the shell: the tablet erases with a tap of its own instead of the interaction model's eraser"))if(id=="tool.eraser"&&source=="button")return;
+#endif
   if(!modifiers.Set(id,source,down))return;
   if(id=="tool.eyedropperHeld")altPick=down;
   if(id=="tool.pan")panHeld=down;
   if(id=="tool.eraser")EraserKey(down);
  }
- 
+
  public string Notes()=>"4000 × 3000 px · 8-bit layers. No layered save. Closing loses work. Touch is ignored. No selections, blend modes or transforms.";
 }
-
-
-
-
-
-
-
-

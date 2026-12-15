@@ -10,7 +10,7 @@ public partial class Board{
   presets["pencil"]=new(){Tip=Tip.Pencil,Size=25};
   foreach(var id in presets.Keys){
    var paths=promoted[id]=["brush.size","brush.opacity"];
-   if(id is "round" or "eraser")paths.Add("brush.edge");
+
    if(id=="airbrush")paths.Add("brush.spray");
   }
  }
@@ -30,6 +30,10 @@ public partial class Board{
   switch(path){
    case "brush.promoted":
     var (name,on)=((string,bool))value!;
+#if FAULTS
+  if(Faults.Is("pin toggle ignored"))return true;
+#endif
+
     if(on)promoted[current].Add(name);else promoted[current].Remove(name);
     shell?.Prefs.Set("pins."+current,promoted[current].ToArray());break;
    case "brush.paintOrErase":presets[current].Erase=current=="eraser"||value?.ToString()=="erase";break;
@@ -42,7 +46,11 @@ public partial class Board{
  bool ArtistCommand(string id){
   switch(id){
    case "tool.eyedropper":Cancel();tool="eyedropper";shell?.Changed("tool","status");return true;
-   case "color.swap":(fg,bg)=(bg,fg);shell?.Changed("color","status");return true;
+   case "color.swap":
+#if FAULTS
+  if(Faults.Is("swap replaces the background"))return true;
+#endif
+  (fg,bg)=(bg,fg);shell?.Changed("color","status");return true;
    default:return false;
   }
  }
@@ -50,7 +58,8 @@ public partial class Board{
  bool Pick(Sample s){
   if(s.Phase==Contact.Down)picking=Full&&(altPick||tool=="eyedropper"||(s.Buttons&1)!=0);
   #if FAULTS
-  if(Faults.Is("picker paints"))return false;
+  if(Faults.Is("Alt does not pick a color"))return false;
+  if(Faults.Is("eyedropper reads paper only"))if(picking){fg=ToHex(Doc.Paper);return true;}
 #endif
   if(!picking)return false;
   if(s.Phase is Contact.Up or Contact.Cancel){picking=false;return true;}
@@ -64,5 +73,3 @@ public partial class Board{
   long now=Stopwatch.GetTimestamp();stroke.Advance(Stopwatch.GetElapsedTime(sprayTime,now).TotalSeconds);sprayTime=now;
  }
 }
-
-

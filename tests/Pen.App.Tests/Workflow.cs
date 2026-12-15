@@ -7,18 +7,45 @@ using Avalonia.Headless;
 using PenShell;
 using PenShell.Conformance;
 public class Workflow{
- [AvaloniaFact]public void K1_K2_K3_K4_K9(){
+ [AvaloniaFact]public void K1(){
   var c=new HueTriangle(160);
   for(int r=0;r<=255;r+=15)for(int g=0;g<=255;g+=15)for(int b=0;b<=255;b+=15){
    var value=Color.FromRgb((byte)r,(byte)g,(byte)b);c.SetColor(value);
    Assert.Equal(value,HueTriangle.FromHsv(c.Hue,c.Sat,c.Val));
   }
+ }
+ [AvaloniaFact]public void K2(){
+  var c=new HueTriangle(160);c.SetColor(Color.FromRgb(0,100,200));
+  c.SetColor(HueTriangle.FromHsv(c.Hue,0,1));Assert.Equal(210,c.Hue);
+  c.SetColor(Colors.Gray);Assert.Equal(210,c.Hue);
   c.SetColor(Colors.Blue);c.SetColor(Colors.Gray);Assert.Equal(240,c.Hue);
   Assert.Equal(Colors.Blue,HueTriangle.FromHsv(c.Hue,1,1));
   Assert.True(Hex.Valid("#ABCdef"));Assert.False(Hex.Valid("#23c0"));
   Assert.Equal(Colors.Red,HueTriangle.FromHsv(0,1,1));
+ }
+ [Fact]public void K9(){
   double L(double r,double g,double b)=>.210454*Math.Cbrt(.41222*r+.53633*g+.05145*b)+.793618*Math.Cbrt(.2119*r+.6807*g+.1074*b)-.004072*Math.Cbrt(.0883*r+.2817*g+.63*b);
-  Assert.True(L(1,1,0)>L(0,0,1)+.5);
+  Assert.True(L(1,1,0)>.95&&L(0,0,1)<.5&&Math.Abs(L(1,1,1)-1)<.001);
+ }
+ [AvaloniaFact]public void Promoted(){
+  var o=Opened.Open(()=>new Board("2B"));
+  try{
+   var b=(Board)o.App;b.NewDocument(300,300);b.Camera=new();o.Shell.OpenSurface("brushSettings");o.Settle();
+   void Eye(string name){o.Tap(o.All<Button>(o.Shell.SurfaceLayer).Single(x=>AutomationProperties.GetName(x)==name));o.Settle();}
+   Eye("Show Hardness in the brush panel");Eye("Remove Opacity from the brush panel");
+   Slider Get(bool fly)=>o.All<Slider>(fly?(Control)o.Shell.SurfaceLayer:o.Shell.SettingsBox).Single(x=>AutomationProperties.GetName(x)=="Hardness");
+   void Check()=>Assert.Equal(["Size","Hardness"],o.All<Slider>(o.Shell.SettingsBox).Select(AutomationProperties.GetName));
+   Check();
+   uint Dab(int y){
+    b.Feed(new(100,y,1,0),default);b.Feed(new(100,y,0,1),default);
+    return b.CurrentSurface.Pixel(113,y)>>24;
+   }
+   var hard=Dab(60);Get(true).Value=20;o.Settle();Assert.Equal(20,Get(false).Value);
+   var soft=Dab(120);Assert.True(hard>soft);
+   Get(false).Value=90;o.Settle();Assert.Equal(90,Get(true).Value);Assert.True(Dab(180)>soft);
+   o.Key(Key.Escape);b.SetValue("brush.current","pencil",Phase.End);o.Settle();
+   b.SetValue("brush.current","round",Phase.End);o.Settle();Check();Assert.Equal(90,Get(false).Value);
+  }finally{o.Window.Close();}
  }
  [AvaloniaFact]public void K5_Pins(){
   var prefs=new Prefs(null);

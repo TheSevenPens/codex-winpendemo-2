@@ -34,6 +34,10 @@ public partial class Board{
  }
  void ChangeBrush(string path,double n){
   var b=presets[current];double frac=n/100;
+#if FAULTS
+  if(Faults.Is("curve nodes allowed to cross"))if(path=="brush.high"){b.High=frac;return;}
+#endif
+
   switch(path){
    case "brush.hardness":b.Hardness=frac;break;
    case "brush.grain":b.Grain=frac;break;
@@ -64,5 +68,3 @@ public partial class Board{
   }
  }
 }
-
-

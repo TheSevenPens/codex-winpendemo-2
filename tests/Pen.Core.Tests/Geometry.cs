@@ -15,6 +15,13 @@ public class Geometry{
    }
   }
  }
+ [Fact]public void Golden(){
+  var path=Path.GetFullPath("../../../../golden/coverage.json",AppContext.BaseDirectory);
+  var expected=System.Text.Json.JsonSerializer.Deserialize<int[]>(File.ReadAllText(path))!;
+  var page=new Surface(32,32);var pen=new Stroke(page){Settings=new(){Tip=Tip.Round,Size=15}};
+  pen.Push(new(15.375,17.125,1,0,Phase:Contact.Down));
+  Assert.Equal(expected,Enumerable.Range(0,1024).Select(i=>(int)(page.Pixel(i%32,i/32)>>24)));
+ }
  [Fact]public void S4(){
   double area=0;for(int i=0;i<1024;i++){double x=i%32-15.5,y=i/32-15.5;area+=Pixels.Disk(x*x+y*y,5);}
   Assert.True(Math.Abs(area/(Math.PI*25)-1)<.01);

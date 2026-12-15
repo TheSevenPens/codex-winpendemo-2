@@ -25,19 +25,22 @@ public static class Images{
  }
 }
 public partial class Board{
- readonly Dictionary<string,WeakReference<WriteableBitmap>> miniature=new();
+
  void UpdateThumbnail(){
-  if(!Full||shell is not PenShell.ShellView view||!miniature.TryGetValue(Doc.Current,out var weak)||!weak.TryGetTarget(out var live))return;
+  if(!Full||shell is not PenShell.ShellView view)return;
+  var row=view.RightDock.GetVisualDescendants().OfType<Border>().FirstOrDefault(x=>Equals(x.Tag,Doc.Current)&&x.Classes.Contains("layer-row"));
+  var image=row?.GetVisualDescendants().OfType<Image>().FirstOrDefault();
+  if(image?.Source is not WriteableBitmap live)return;
   // The layer model hasn't changed. Paint into the existing preview instead of
   // rebuilding every row, grip and toggle when the stylus lifts.
   FillThumbnail(live,Doc.Selected.Pixels);
-  foreach(var img in view.GetVisualDescendants().OfType<Image>())if(ReferenceEquals(img.Source,live))img.InvalidateVisual();
+  image.InvalidateVisual();
  }
  public Bitmap? Thumbnail(string layerId,int width,int height){
   if(!Full||hideThumbs||Desktop.Has("--no-thumbs")||Doc.Layers.FirstOrDefault(x=>x.Id==layerId) is not {} layer)return null;
   var image=new WriteableBitmap(new(width,height),new(96,96),PixelFormat.Rgba8888,AlphaFormat.Premul);
   FillThumbnail(image,layer.Pixels);
-  miniature[layerId]=new(image);
+
   return image;
  }
  static unsafe void FillThumbnail(WriteableBitmap image,Surface p){
@@ -73,6 +76,3 @@ public partial class Board{
   }catch(Exception e){await shell!.Error("Image operation failed",e.Message);}
  }
 }
-
-
-

@@ -82,13 +82,13 @@ public partial class Board:Control {
   Win.AddHandler(PointerPressedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.AddHandler(PointerReleasedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.Activated+=(_,_)=>session?.OnActivated();
-  Win.Deactivated+=(_,_)=>{panning=false;penContact=false;mouse.Clear();mouseDown=false;Cancel(true);};
+  Win.Deactivated+=(_,_)=>{panning=false;penContact=false;LoseContact();CancelBrushEdit();};
   PointerCaptureLost+=(_,e)=>{
    panning=false;
    if(e.Pointer.Type==PointerType.Pen&&penContact&&session?.Api==InputApi.AvaloniaPointer){
     penContact=false;
     while(session.DrainPoints(buffer)>0){}
-    Cancel(true);
+    LoseContact();
    }
   };
   Win.Screens.Changed+=(_,_)=>session?.RefreshMapping();
@@ -148,7 +148,7 @@ public partial class Board:Control {
  int frameNumber;
  long lastRelease;
  void Frame(TimeSpan _){
-  frameNumber++;
+  frameNumber++;sampleFrames?.Add(Stopwatch.GetTimestamp());
   queued=false;if(session==null||!Win.IsVisible)return;var start=Stopwatch.GetTimestamp();
   while(mouse.TryDequeue(out var m))Feed(m,default);
   if(session!=null&&session.HasNewData){
@@ -169,10 +169,18 @@ public partial class Board:Control {
   if(route.Active||Stopwatch.GetElapsedTime(lastRelease).TotalMilliseconds<350)Wake();
  }
  public void Feed(Sample raw,XY origin){
+
+#if FAULTS
+  if(Faults.Is("a shell that converts screen to document ignoring its own canvas position"))origin=default;
+#endif
   if(Tester)Read(raw,origin);if(injecting)delivered.Add(raw);last=Stopwatch.GetTimestamp();
   double x=raw.X-origin.X,y=raw.Y-origin.Y;
   var s=route.Map(raw,origin,Camera,!blocked&&!panning&&!panHeld&&x>=0&&y>=0&&x<Bounds.Width*Scale&&y<Bounds.Height*Scale);
   hover=x>=0&&y>=0&&x<PixelWidth&&y<PixelHeight?s:null;
+
+#if FAULTS
+  if(Faults.Is("pointerleave not handled"))hover=s;
+#endif
   if(recording)capture.Add(s);
   Process(s);
  }
@@ -180,7 +188,7 @@ public partial class Board:Control {
   if(s.Phase==Contact.Up)lastRelease=Stopwatch.GetTimestamp();
   if(Painter){Paint(s);return;}stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
- 
+
  public void Cancel(bool reset=false){
   if(route.Active){
    var cancel=new Sample(0,0,0,capture.Count==0?0:capture[^1].Us,Phase:Contact.Cancel);
@@ -188,7 +196,7 @@ public partial class Board:Control {
   }
   hover=null;route.Cancel(reset);buttons.Reset();
  }
- 
+
  public async Task<int> Play(string file){
   var samples=Recording.Load(file);
   if(samples.Length==0)throw new InvalidDataException("No samples");
@@ -202,7 +210,7 @@ public partial class Board:Control {
    Win.RequestAnimationFrame(_=>{
     var start=Stopwatch.GetTimestamp();var origin=Origin();
     while(i<samples.Length&&samples[i].Us-samples[0].Us<=clock.Elapsed.TotalMicroseconds+500){
-     var s=samples[i++];
+     var s=samples[i++];if(s.Phase==Contact.Up)s=s with{Pressure=0};
      if(s.Phase==Contact.Cancel){Cancel(true);continue;}
      var v=Camera.Screen(s.X,s.Y);
      Feed(s with{X=v.X+origin.X,Y=v.Y+origin.Y},origin);
@@ -224,13 +232,17 @@ public partial class Board:Control {
    Console.WriteLine(t.Format());return t.AllPassed?0:1;
   }
   if(Desktop.Has("--replay")){
-   capture.Clear();recording=true;
-   var file=Desktop.After("--replay")??Files.First(f=>f.EndsWith("fast-stroke.json"));
-   int n=await Play(file);t.Check("Replay",n>0&&Revision>0&&!route.Active,$"{n} samples, {Revision} commits");
-   recording=false;
    var direct=new Surface(W,H);var pen=new Stroke(direct){Settings=stroke.Settings.Copy()};
-   foreach(var p in capture)pen.Push(p);
-   t.Check("WA3/I2",EqualPixels(page,direct)&&direct.Blocks.Any(b=>b!=null),"direct core vs frame loop");
+   string[] set=Desktop.After("--replay") is {} single?[single]:Files.Where(path=>!Path.GetFileName(path).StartsWith("take-")).ToArray();
+   if(set.Length==0)throw new InvalidDataException("Missing recordings");
+   foreach(var file in set){
+    capture.Clear();recording=true;var revision=Revision;
+    int n=await Play(file);recording=false;
+    var label=Path.GetFileName(file);
+    t.Check("Replay",n>0&&Revision>revision&&!route.Active,$"{label} · {n} samples, {Revision-revision} commits");
+    foreach(var p in capture)pen.Push(p);
+    t.Check("WA3/I2",EqualPixels(page,direct)&&direct.Blocks.Any(b=>b!=null),label+" direct core vs frame loop");
+   }
    Console.WriteLine($"Updated {tiles.Total} display tiles in replay");
    await CompareFull(t);
   }else{
@@ -244,30 +256,3 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

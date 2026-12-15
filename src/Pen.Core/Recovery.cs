@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Pen.Core.Tests")]
+[assembly: InternalsVisibleTo("Pen.App.Tests")]
 namespace Ink;
 
 public partial class Document {

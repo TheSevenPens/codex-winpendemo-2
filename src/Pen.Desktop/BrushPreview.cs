@@ -4,7 +4,10 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 public partial class Board{
  static readonly Lazy<Sample[]> example=new(()=>{
-  var data=Recording.Load(Files.First(f=>f.EndsWith("fast-stroke.json")));
+  var readings=Recording.Load(Files.First(f=>f.EndsWith("171943.json")));
+  int group=0;
+  var data=readings.GroupBy(s=>s.Pressure==0?group++:group)
+   .OrderByDescending(g=>g.Count()).First().ToArray();
   Recording.Place(data,400,100);return data;
  });
  public Surface Preview(){
@@ -90,17 +93,19 @@ public partial class Board{
   canvas.Children.CollectionChanged+=(_,_)=>Dispatcher.UIThread.Post(Sync);
   view.SizeChanged+=(_,_)=>Dispatcher.UIThread.Post(Sync);
  }
- void GuardClose(){
+ internal void GuardClose(){
   bool confirmed=false,asking=false;
   var view=(ShellView)Win.Content!;
   view.CloseApp=()=>{confirmed=true;Win.Close();};
   Win.Closing+=async(_,e)=>{
-   if(confirmed||!Doc.Dirty&&!route.Active)return;
+
+#if FAULTS
+  if(Faults.Is("skip dirty prompt"))return;
+#endif
+  if(confirmed||!Doc.Dirty&&!route.Active)return;
    e.Cancel=true;if(asking)return;asking=true;
    var answer=await view.Ask("Unsaved changes","Closing discards your layers. Export a PNG first to keep a flat copy.","Cancel","Discard");
    asking=false;if(answer=="Discard")Dispatcher.UIThread.Post(view.CloseApp);
   };
  }
 }
-
-

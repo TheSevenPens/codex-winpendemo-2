@@ -51,11 +51,19 @@ public partial class Document{
   Layers=state.Layers.Select(l=>l.Snapshot()).ToList();Current=state.Current;Paper=state.Paper;PaperVisible=state.Visible;foreach(var layer in Layers)Touch(layer);Refresh();
  }
  void RecordState(State old){
+
+#if FAULTS
+  if(Faults.Is("layer property changes not recorded for undo"))return;
+#endif
   var next=Capture();
   long cost=256L*(next.Layers.Length+old.Layers.Length);
   foreach(var p in old.Layers.Select(l=>l.Pixels).Except(next.Layers.Select(l=>l.Pixels))
    .Concat(next.Layers.Select(l=>l.Pixels).Except(old.Layers.Select(l=>l.Pixels))))
    cost+=p.Blocks.LongCount(b=>b!=null)*16384;
+
+#if FAULTS
+  if(Faults.Is("a deleted layer not charged to the undo budget"))cost=256;
+#endif
   Record(()=>Restore(old),()=>Restore(next),cost);
  }
  public void Change(Action mutate){
@@ -78,10 +86,15 @@ public partial class Document{
   var layer=Selected;var p=layer.Pixels;
   var blocks=p.Before;if(blocks.Count==0)return;
   p.Before=new();Touch(layer);
+
+#if FAULTS
+  if(Faults.Is("stroke opacity applied twice when committing"))foreach(var key in blocks.Keys){var a=p.Blocks[key]!;for(int i=0;i<a.Length;i++)a[i]=Pixels.Scale(a[i],128);}
+  if(Faults.Is("the commit marks the stroke for redisplay"))p.Dirty.UnionWith(blocks.Keys);
+#endif
   var id=layer.Id;
   void Swap(){
 #if FAULTS
-   if(Faults.Is("undo without restoring tiles"))return;
+   if(Faults.Is("undo does not restore pixels"))return;
 #endif
    Current=id;
    var keys=blocks.Keys.ToArray();
@@ -102,6 +115,10 @@ public partial class Document{
     throw;
    }
   }
+
+#if FAULTS
+  if(Faults.Is("undo saves the whole layer before every stroke")){Record(Swap,Swap,4L*Width*Height);return;}
+#endif
   Record(Swap,Swap,blocks.Count*16384L);
  }
  public void Refresh(){
@@ -112,8 +129,16 @@ public partial class Document{
  }
  public void Compose(){
   foreach(var l in Layers){
-   Composite.Dirty.UnionWith(l.Pixels.Dirty);l.Pixels.Dirty.Clear();
+
+#if FAULTS
+  if(Faults.Is("omit partially painted tiles"))continue;
+#endif
+  Composite.Dirty.UnionWith(l.Pixels.Dirty);l.Pixels.Dirty.Clear();
   }
+
+#if FAULTS
+  if(Faults.Is("the whole view redrawn for every change of paint"))Composite.Dirty.UnionWith(Enumerable.Range(0,Composite.Blocks.Length));
+#endif
   foreach(int k in Composite.Dirty){
    uint[]? target=Composite.Blocks[k];bool any=false;
    foreach(var l in Layers){
@@ -144,7 +169,7 @@ public partial class Document{
  }
  public static uint Blend(uint src,uint dest,double opacity){
 #if FAULTS
-  if(Faults.Is("ignore layer opacity"))opacity=1;
+  if(Faults.Is("layer opacity ignored when compositing"))opacity=1;
 #endif
   double inv=1-opacity*(src>>24)/255d;
   uint result=0;
@@ -152,7 +177,3 @@ public partial class Document{
   return result;
  }
 }
-
-
-
-

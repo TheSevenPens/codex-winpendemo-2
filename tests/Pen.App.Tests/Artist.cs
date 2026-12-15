@@ -2,7 +2,7 @@ using PenShell;
 using PenShell.Conformance;
 using Avalonia.Headless.XUnit;
 public class Artist{
- [AvaloniaFact]public void T3_K6_K7_K8(){
+ [AvaloniaFact]public void T3(){
   var o=Opened.Open(()=>new Board("2B"));
   try{
    var b=(Board)o.App;b.Fit();var p=b.Camera.Screen(2000,1500);

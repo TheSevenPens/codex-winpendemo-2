@@ -91,12 +91,18 @@ public partial class Board{
     var independent=new Surface(W,H);var painter=new Stroke(independent){Settings=stroke.Settings.Copy()};
     foreach(var s in combined)painter.Push(s);
     t.Check("I2.inject",EqualPixels(page,independent)&&combined.Any(s=>s.Phase==Contact.Down),"mapped contact pixels vs core");
+    if(Full&&shell is PenShell.ShellView view){
+     int depth=Doc.Depth;view.OpenSurface("brushSettings");await Task.Delay(200);
+     var point=new PixelPoint((int)origin.X+PixelWidth-120,mid.Y);
+     await Send(point,Range|Update);await Send(point,Range|ContactFlag|Down);
+     var nearby=new PixelPoint(point.X-6,point.Y+7);
+     await Send(nearby,Range|ContactFlag|Update);await Send(nearby,Range|Up);await Send(nearby,Update);
+     await Task.Delay(180);
+     t.Check("DismissPen",view.OpenSurfaceKinds.Count==0&&!route.Active&&depth==Doc.Depth&&EqualPixels(page,independent),"outside pen drag closes settings without paint or undo");
+    }
    }
   }finally{
    injecting=recording=false;DestroySyntheticPointerDevice(device);File.WriteAllLines(path,rows);
   }
  }
 }
-
-
-

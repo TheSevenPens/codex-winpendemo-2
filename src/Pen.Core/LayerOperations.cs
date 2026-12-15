@@ -33,7 +33,11 @@ public partial class Document{
  public uint[] Flatten(bool onPaper){
   var data=new uint[Width*Height];if(onPaper)Array.Fill(data,Paper);
   foreach(var layer in Layers){
-   if(!layer.Visible||layer.Opacity==0)continue;var p=layer.Pixels;
+
+#if FAULTS
+  if(Faults.Is("export without bringing the document canvas up to date"))if(layer==Selected)continue;
+#endif
+  if(!layer.Visible||layer.Opacity==0)continue;var p=layer.Pixels;
    for(int k=0;k<p.Blocks.Length;k++){
     if(p.Blocks[k] is not {} block)continue;
     int left=k%p.Cols*64,top=k/p.Cols*64;
@@ -47,5 +51,3 @@ public partial class Document{
   return data;
  }
 }
-
-

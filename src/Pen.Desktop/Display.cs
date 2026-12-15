@@ -44,10 +44,17 @@ public sealed class Tiles:IDisposable{
   using var shader=SKShader.CreateBitmap(b,SKShaderTileMode.Repeat,SKShaderTileMode.Repeat);
   return new SKPaint{Shader=shader};
  });
+ internal static SKMatrix Project(View v,double scale){
+
+#if FAULTS
+  if(Faults.Is("the view drawn with zoom and pan only, ignoring rotation and flip"))return SKMatrix.CreateScaleTranslation((float)(v.Zoom/scale),(float)(v.Zoom/scale),(float)(v.X/scale),(float)(v.Y/scale));
+#endif
+  return new((float)(v.A/scale),(float)(v.C/scale),(float)(v.X/scale),(float)(v.B/scale),(float)(v.D/scale),(float)(v.Y/scale),0,0,1);
+ }
  public sealed class Draw(Tiles owner,Rect bounds,View v,double scale,int w,int h,uint paper=0xffffffff):ICustomDrawOperation{
   public Rect Bounds=>bounds;
-  readonly SKMatrix matrix=new((float)(v.A/scale),(float)(v.C/scale),(float)(v.X/scale),(float)(v.B/scale),(float)(v.D/scale),(float)(v.Y/scale),0,0,1);
-  readonly bool smooth=v.Zoom<1||v.Angle%90!=0;
+  readonly SKMatrix matrix=Project(v,scale);
+  readonly bool smooth=v.Smooth;
   public bool Equals(ICustomDrawOperation? other)=>false;
   public bool HitTest(Point p)=>bounds.Contains(p);
   public void Dispose(){}
@@ -55,7 +62,11 @@ public sealed class Tiles:IDisposable{
    var start=Stopwatch.GetTimestamp();
    using var lease=context.TryGetFeature<ISkiaSharpApiLeaseFeature>()!.Lease();
    var c=lease.SkCanvas;c.Save();var m=matrix;c.Concat(in m);
-   c.ClipRect(SKRect.Create(w,h));if(paper==0)c.DrawPaint(checker.Value);else c.DrawColor(new SKColor((byte)paper,(byte)(paper>>8),(byte)(paper>>16)));
+   c.ClipRect(SKRect.Create(w,h));
+#if FAULTS
+  if(Faults.Is("a hidden paper still drawn, with no checkerboard"))if(paper==0){c.Clear(SKColors.White);c.Restore();return;}
+#endif
+  if(paper==0)c.DrawPaint(checker.Value);else c.DrawColor(new SKColor((byte)paper,(byte)(paper>>8),(byte)(paper>>16)));
    lock(owner.cache){
     var sampling=new SKSamplingOptions(smooth?SKFilterMode.Linear:SKFilterMode.Nearest);
     foreach(var (id,b) in owner.cache){
@@ -84,13 +95,3 @@ public partial class Board{
   shell?.FrameWork(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
  }
 }
-
-
-
-
-
-
-
-
-
-

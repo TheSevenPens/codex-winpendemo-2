@@ -12,5 +12,3 @@ public class ShellCases{
   Assert.True(errors.Count==0,string.Join(Environment.NewLine,errors));
  }
 }
-
-

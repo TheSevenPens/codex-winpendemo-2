@@ -1,5 +1,6 @@
 public partial class Board{
  void ConfigureStroke(){
+  page.MeasureAlpha=Version=="1";
   if(Desktop.Stage=="1")stroke.Settings.Tip=Tester&&brushPicker.SelectedIndex>=0?(Tip)(1+brushPicker.SelectedIndex):Tip.Width;
  }
  readonly Queue<Sample> mouse=new();
@@ -7,7 +8,7 @@ public partial class Board{
  void MouseEvent(object? sender,PointerEventArgs e){
   if(panHeld||panning||blocked||e is PointerPressedEventArgs&&host!=null&&!host.Owns(e))return;
   if(e.Pointer.Type==PointerType.Touch){if(Tester)status.Text="Touch ignored";return;}
-  if(e.Pointer.Type!=PointerType.Mouse||Desktop.Stage=="0"||route.Active&&!mouseDown)return;
+  if(e.Pointer.Type!=PointerType.Mouse||Version=="0"||route.Active&&!mouseDown)return;
   var p=e.GetCurrentPoint(this);
   if(e is PointerPressedEventArgs){
    if(!p.Properties.IsLeftButtonPressed)return;
@@ -20,7 +21,7 @@ public partial class Board{
  }
  void AttachMouse(){
   PointerPressed+=MouseEvent;PointerMoved+=MouseEvent;PointerReleased+=MouseEvent;
-  PointerCaptureLost+=(_,_)=>{if(mouseDown){mouseDown=false;mouse.Clear();Cancel(true);}};
+  PointerCaptureLost+=(_,_)=>{if(mouseDown)LoseContact();};
  }
  void TestContacts(SelfTest t){
   var o=Origin();var start=Revision;
@@ -41,5 +42,3 @@ public partial class Board{
   Switch(initial);ResetSurface();
  }
 }
-
-

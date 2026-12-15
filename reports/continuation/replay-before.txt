@@ -1,0 +1,38 @@
+90 samples · 488.1 ms · 42.7% · 0° · 0.0, 162.0
+961 samples · 4006.5 ms · 42.7% · 0° · 0.0, 162.0
+201 samples · 1003.1 ms · 42.7% · 0° · 0.0, 162.0
+4365 samples · 22333.2 ms · 42.7% · 0° · 0.0, 162.0
+4818 samples · 27024.9 ms · 42.7% · 0° · 0.0, 162.0
+1566 samples · 9027.7 ms · 42.7% · 0° · 0.0, 162.0
+480 samples · 2402.5 ms · 42.7% · 0° · 0.0, 162.0
+120 samples · 630.0 ms · 42.7% · 0° · 0.0, 162.0
+2070 samples · 11508.3 ms · 42.7% · 0° · 0.0, 162.0
+Updated 3348 display tiles in replay
+SELFTEST Pen 2B
+[PASS] L0.dpi-awareness     PerMonitorV2
+[PASS] L0.window-placement  client 2790x1800 at 525,151; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query     answered 0x19, expected 0x19
+[PASS] L0.scale             2.25x
+[PASS] Replay               fast-stroke.json · 90 samples, 1 commits
+[PASS] WA3/I2               fast-stroke.json direct core vs frame loop
+[PASS] Replay               figure-eight.json · 961 samples, 1 commits
+[PASS] WA3/I2               figure-eight.json direct core vs frame loop
+[FAIL] Replay               low-pressure-noise.csv · 201 samples, 0 commits
+[FAIL] WA3/I2               low-pressure-noise.csv direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-171943.json · 4365 samples, 5 commits
+[FAIL] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-171943.json direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-172050.json · 4818 samples, 12 commits
+[FAIL] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-172050.json direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-172455.json · 1566 samples, 4 commits
+[FAIL] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-172455.json direct core vs frame loop
+[PASS] Replay               reference-curve.csv · 480 samples, 1 commits
+[FAIL] WA3/I2               reference-curve.csv direct core vs frame loop
+[FAIL] Replay               slow-second-point.csv · 120 samples, 0 commits
+[FAIL] WA3/I2               slow-second-point.csv direct core vs frame loop
+[PASS] Replay               wmpointer-hardware-stroke.csv · 2070 samples, 1 commits
+[FAIL] WA3/I2               wmpointer-hardware-stroke.csv direct core vs frame loop
+[PASS] Partial1             42.7%, 0 degrees, mirror False
+[PASS] Partial2             100.0%, 0 degrees, mirror False
+[PASS] Partial3             35.0%, 21 degrees, mirror True
+RESULT 16/25 passed
+

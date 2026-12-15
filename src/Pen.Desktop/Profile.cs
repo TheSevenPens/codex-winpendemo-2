@@ -15,6 +15,21 @@ namespace Diagnostics {
  }
 }
 public partial class Board{
+ List<long>? sampleFrames;
+ async Task HoldSpray(SelfTest t){
+  Choose("airbrush");var b=stroke.Settings;b.Spray=true;b.Flow=.025;
+  var p=Camera.Screen(1000,750);var marks=sampleFrames=new List<long>();
+  Feed(new(p.X,p.Y,1,0),default);var start=page.Pixel(1000,750)>>24;Wake();
+  await Task.Delay(2000);sampleFrames=null;
+  var end=page.Pixel(1000,750)>>24;
+  Feed(new(p.X,p.Y,0,2000000),default);Wake();await Task.Delay(500);
+  var stopped=frameNumber;await Task.Delay(1000);
+  var gaps=marks.Zip(marks.Skip(1),(a,z)=>Stopwatch.GetElapsedTime(a,z).TotalMilliseconds).Order().ToArray();
+  double p95=gaps.Length>0?gaps[(int)(.95*gaps.Length)]:double.PositiveInfinity;
+  t.Check("WP6",start>0&&end>start&&marks.Count>=80&&p95<=25&&stopped==frameNumber,
+   $"held 2 s, alpha {start} to {end}, frames={marks.Count}, p95={p95:F2} ms, max={gaps.LastOrDefault():F2} ms, idle callbacks={frameNumber-stopped}");
+  b.Spray=false;b.Flow=.15;Choose("round");
+ }
  async Task Profile(SelfTest t){
   // Capture GPU command submission on the actual render thread. Never trace a gate.
   foreach(bool fit in new[]{true,false}){

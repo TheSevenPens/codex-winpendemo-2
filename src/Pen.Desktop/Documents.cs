@@ -30,18 +30,38 @@ public partial class Board{
    if(held!=null)drewWhileHeld=true;
    skip=Doc.Selected.AlphaLocked&&(s.Eraser||stroke.Settings.Erase);
    if(skip){shell?.Notice("Alpha is locked",Doc.Current);return;}
-   skip=!Doc.Selected.Visible||Doc.Selected.Locked;
+
+#if FAULTS
+  if(Faults.Is("ignore layer lock"))Doc.Selected.Locked=false;
+#endif
+  skip=!Doc.Selected.Visible||Doc.Selected.Locked;
    if(skip){shell?.Notice(Doc.Selected.Locked?"Layer is locked":"Layer is hidden",Doc.Current);return;}
    if(s.Eraser){borrowed=stroke.Settings;stroke.Settings=presets["eraser"];}
    stroke.Settings.AlphaLock=Doc.Selected.AlphaLocked;
-   stroke.Settings.Color=ParseHex(fg);
+
+#if FAULTS
+  if(Faults.Is("ignore alpha lock"))stroke.Settings.AlphaLock=false;
+#endif
+  stroke.Settings.Color=ParseHex(fg);
+#if FAULTS
+  if(Faults.Is("stroke changes favorites"))favorites[0]=fg;
+#endif
+
   }
   if(skip)return;
   stroke.Push(s);
   if(s.Phase is Contact.Cancel or Contact.Up){
-   if(borrowed!=null){stroke.Settings=borrowed;borrowed=null;}
+
+#if FAULTS
+  if(Faults.Is("the eraser end switches to the eraser brush for good"))borrowed=null;
+#endif
+  if(borrowed!=null){stroke.Settings=borrowed;borrowed=null;}
    Revision=Manager.Documents.Sum(item=>item.Document.Revision);
-   if(s.Phase==Contact.Up){UpdateThumbnail();shell?.Changed("status");}
+   if(s.Phase==Contact.Up){
+#if FAULTS
+  if(Faults.Is("stale layer thumbnail"))return;
+#endif
+  UpdateThumbnail();shell?.Changed("status");}
   }
  }
  static uint ParseHex(string hex){
@@ -59,7 +79,9 @@ public partial class Board{
   Cancel();Doc.CancelPreview();
   switch(id){
    case "layer.duplicate":Doc.Duplicate();break;
-   case "edit.clear":case "layer.clear":Doc.Clear();break;
+   case "edit.clear":case "layer.clear":
+    if(!Doc.Clear())shell?.Notice(Doc.Selected.Locked?"Layer is locked":Doc.Selected.AlphaLocked?"Alpha is locked":"Layer is hidden",Doc.Current);
+    break;
    case "layer.toggleLock":Doc.Change(()=>Doc.Selected.Locked=!Doc.Selected.Locked);break;
    case "layer.toggleVisible":Doc.Change(()=>Doc.Selected.Visible=!Doc.Selected.Visible);break;
    case "layer.alphaLock":Doc.Change(()=>Doc.Selected.AlphaLocked=!Doc.Selected.AlphaLocked);break;
@@ -68,7 +90,7 @@ public partial class Board{
    case "edit.undo":case "edit.redo":
     if(!(id=="edit.undo"?Doc.Undo():Doc.Redo())&&Doc.LastError is {} error)shell?.Notice(error);
     break;
-   
+
    default:return false;
   }
   Rebind();return true;
@@ -96,8 +118,3 @@ public partial class Board{
   Rebind();return true;
  }
 }
-
-
-
-
-

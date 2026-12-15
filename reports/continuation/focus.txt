@@ -1,0 +1,6 @@
+FAIL  fast        trial 1/1  interval p95 20.82 ms, late 5, app work p95 0.6 ms, pen-up max 0.68 ms
+        The fast stroke (PF5): 5 late frames (longest 36.97 ms)
+        The fast stroke (PF5): stroke 0: the window lost focus: not a timing result
+        The fast stroke (PF5): stroke 0: the stroke was cancelled
+        The fast stroke (PF5): stroke 0: the stroke added 0 history steps, not 1
+bench-results/2B-20261215-145121-wgl.json

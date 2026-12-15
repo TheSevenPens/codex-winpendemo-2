@@ -50,4 +50,3 @@ public class BrushTests {
   Assert.True(flow>.95);Assert.Equal(.3,cap,6);Assert.Equal(.36,Stroke.Deposit(.2,.2,true),6);
  }
 }
-

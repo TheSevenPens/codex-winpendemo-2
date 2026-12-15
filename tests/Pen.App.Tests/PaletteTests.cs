@@ -82,4 +82,3 @@ public class PaletteTests {
   }finally{File.Delete(path);}
  }
 }
-

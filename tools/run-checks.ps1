@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$Faults,[switch]$Inject,[switch]$Bench,[switch]$Gate,[switch]$Quick,
+param([switch]$Faults,[switch]$Inject,[switch]$Bench,[switch]$Gate,[switch]$Profile,[switch]$Quick,
       [string[]]$Stages=@(),[string]$Report='scratch/checks.txt')
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/.."
@@ -7,7 +7,11 @@ New-Item -ItemType Directory -Force scratch | Out-Null
 "Release checks $(Get-Date -Format o)" | Set-Content $Report
 $script:result=0
 function Invoke-Checked([string]$File,[string[]]$Arguments){
+  if($File -ne 'dotnet'){
+    "$(Get-Date -Format o) $File $Arguments" | Tee-Object -FilePath $Report -Append
+  }
   & $File @Arguments 2>&1 | Tee-Object -FilePath $Report -Append
+  if($LASTEXITCODE -eq 2 -and $File -ne 'dotnet'){exit 2}
   if($LASTEXITCODE){$script:result=$LASTEXITCODE}
 }
 Invoke-Checked dotnet @('build','Pen.slnx','-c','Release')
@@ -35,7 +39,8 @@ if(!$Quick){
   $id=$stage.Name.Substring('Pen.App.Stage'.Length)
   if($Stages.Count -and $id -notin $Stages){continue}
   $exe="$stage/bin/Release/net11.0-windows/$($stage.Name).exe"
-  Invoke-Checked $exe @('--selftest')
+  if($Profile){Invoke-Checked $exe @('--selftest','--profile')}
+  else{Invoke-Checked $exe @('--selftest')}
   Invoke-Checked $exe @('--replay')
   if($Inject){
    Write-Output "Running --inject in Stage $id. Synthetic pen stops on loss of foreground."

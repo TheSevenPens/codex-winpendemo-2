@@ -40,7 +40,11 @@ public partial class Board {
    return grid.Children.IndexOf(slot);
   }
   async Task Menu(int slot){
-   var result=await view.Ask("Favorite "+(slot+1),"Use the current foreground color or empty this slot.","Cancel","Replace","Clear");
+
+#if FAULTS
+  if(Faults.Is("favorite context actions ignored"))return;
+#endif
+  var result=await view.Ask("Favorite "+(slot+1),"Use the current foreground color or empty this slot.","Cancel","Replace","Clear");
    if(result is not ("Clear" or "Replace"))return;
    var copy=favorites.ToArray();copy[slot]=result=="Replace"?fg:null;SetValue("color.favorites",copy,Phase.End);
   }
@@ -57,4 +61,3 @@ public partial class Board {
   },RoutingStrategies.Tunnel);
  }
 }
-

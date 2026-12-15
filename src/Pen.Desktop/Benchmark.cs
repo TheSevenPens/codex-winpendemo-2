@@ -17,16 +17,16 @@ public partial class Desktop{
    }
    await Task.Delay(400);
    // Keep one owner while the runner creates fresh, independent workload windows.
-   
+
    var lost=new List<string>();int index=0;
    var names=After("--workloads")?.Split(',');
    var variant=Has("--extras")?"supplemental":null;
    string? specDir=null;
    if(variant!=null){
-    if(Stage!="2B")throw new ArgumentException("Supplemental workloads require Stage 2B");
-    specDir=Supplement.Prepare();names??=Supplement.Cases;
+    if(Stage!="2B"&&names!=null&&names.Any(n=>n!="fastFit"&&n!="fast200"))throw new ArgumentException("Other supplemental workloads require 2B");
+    specDir=Supplement.Prepare();names??=Stage=="2B"?Supplement.Cases:["fastFit","fast200"];
    }
-   
+
    var result=await Bench.RunAsync(new(){
     Trials=Has("--gate")?5:1,Stage=Stage,App="Pen.App.Stage"+Stage+" "+name,
     Workloads=names,SpecDir=specDir,Fault=After("--fault"),
@@ -57,7 +57,3 @@ public partial class Board:IShellApp {
  IShell? shell;
  ICanvasHost? host;
 }
-
-
-
-

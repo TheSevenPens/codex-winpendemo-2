@@ -17,9 +17,17 @@ public partial class Stroke{
  double remaining;
  public static double Deposit(double previous,double value,bool flow)=>flow?previous+(1-previous)*value:Math.Max(previous,value);
  public static Dab Shape(BrushSettings b,Sample p){
+
+#if FAULTS
+  if(Faults.Is("no width floor"))b.Minimum=0;
+#endif
   double d=b.Size;
   if(b.Tip is Tip.Width or Tip.Round or Tip.Eraser or Tip.Pencil)d*=b.Minimum+(1-b.Minimum)*p.Pressure;
   double minor=d,angle=0;
+
+#if FAULTS
+  if(Faults.Is("the pencil ignores how far the pen leans"))p=p with{Lean=0};
+#endif
   switch(b.Tip){
    case Tip.Direction: case Tip.Rotation:minor=d*.28;angle=(b.Tip==Tip.Direction?p.Direction:p.Twist)??0;break;
    case Tip.Amount:case Tip.Pencil:angle=p.Direction??0;minor=d*.32;d=minor+(d-minor)*Math.Clamp((p.Lean??0)/70,0,1);break;
@@ -30,7 +38,7 @@ public partial class Stroke{
   if(s.Phase==Contact.Hover)return;
   if(s.Phase is Contact.Cancel or Contact.Up){
 #if FAULTS
-   if(Faults.Is("paint the release")&&s.Phase==Contact.Up)Stamp(s);
+   if(Faults.Is("the release sample is always drawn")&&s.Phase==Contact.Up)Stamp(s);
 #endif
    if(Advanced&&s.Phase==Contact.Up)FinishLine();
    foreach(var m in masks.Values)pool.Push(m);
@@ -43,6 +51,13 @@ public partial class Stroke{
  }
  void Line(Sample s){
   double dx=s.X-last.X,dy=s.Y-last.Y,len=Math.Sqrt(dx*dx+dy*dy);
+
+#if FAULTS
+  if(Faults.Is("a long input gap stamps an extra, larger dab"))if(s.Us-last.Us>25000)Stamp(last with{Pressure=1});
+  if(Faults.Is("repeat stationary dabs"))if(len==0)Stamp(s);
+  if(Faults.Is("spacing in whole pixels"))remaining=Math.Round(remaining);
+  if(Faults.Is("forget distance between reports"))remaining=Settings.Spacing*Settings.Size;
+#endif
   double at=remaining;
 #if FAULTS
   if(Faults.Is("reset spacing"))at=.5;
@@ -68,15 +83,33 @@ public partial class Stroke{
   }
   Observe?.Invoke(dab);
   remaining=Math.Max(.5,dab.Minor*Settings.Spacing);
+
+#if FAULTS
+  if(Faults.Is("dabs spaced three diameters apart"))remaining=Math.Max(.5,dab.Diameter*3);
+  if(Faults.Is("dabs at the start spaced for full width, ignoring the taper"))if(clip==null)remaining=Settings.Size*Settings.Spacing;
+#endif
   var b=Settings;
+#if FAULTS
+  if(Faults.Is("the eraser paints instead of removing paint"))b.Erase=false;
+#endif
+
   double rx=dab.Diameter*.5,ry=dab.Minor*.5;if(rx<=0||ry<=0)return;
   double angle=dab.Angle*Math.PI/180,c=Math.Cos(angle),sn=Math.Sin(angle);
   double halfW=Math.Sqrt(rx*rx*c*c+ry*ry*sn*sn)+1,halfH=Math.Sqrt(rx*rx*sn*sn+ry*ry*c*c)+1;
   int left=Math.Max(0,(int)(s.X-halfW)),right=Math.Min(page.Width,(int)Math.Ceiling(s.X+halfW));
   int top=Math.Max(0,(int)(s.Y-halfH)),bottom=Math.Min(page.Height,(int)Math.Ceiling(s.Y+halfH));
+
+#if FAULTS
+  if(Faults.Is("eraser bit ignored"))s=s with{Eraser=false};
+#endif
   uint color=s.Eraser&&!b.Erase?0xff2020e5:b.Color;
   double invX=1/(rx*rx),invY=1/(ry*ry);
   bool round=rx==ry,hard=b.Hardness>=1;
+
+#if FAULTS
+  if(Faults.Is("anti-aliasing None treated as the default soft edge"))if(b.Edge==0)b.Edge=1;
+  if(Faults.Is("every anti-aliasing level gives the same edge"))b.Edge=1;
+#endif
   double edge=b.Edge,inner=Math.Max(0,rx-edge/2),inner2=inner*inner,outer2=(rx+edge/2)*(rx+edge/2);
   for(int by=top/64;by*64<bottom;by++)for(int bx=left/64;bx*64<right;bx++){
    int x0=Math.Max(left,bx*64),x1=Math.Min(right,bx*64+64);
@@ -91,6 +124,12 @@ public partial class Stroke{
    if(!masks.TryGetValue(key,out var mask)){
     if(!pool.TryPop(out mask))mask=new float[4096];else Array.Clear(mask);
     masks.Add(key,mask);
+   }
+   float[]? precise=null,initial=null;
+   if(page.MeasureAlpha){
+    page.Alpha.TryGetValue(key,out initial);
+    if(!page.LiveAlpha.TryGetValue(key,out precise))
+     page.LiveAlpha[key]=precise=initial?.ToArray()??new float[4096];
    }
    for(int y=y0;y<y1;y++){
     double dy=y+.5-s.Y,dy2=dy*dy;
@@ -113,12 +152,16 @@ public partial class Stroke{
      if(b.Tip==Tip.Pencil)a*=1-b.Grain*Grain(x,y);
      if(a<=0)continue;
      #if FAULTS
-     if(Faults.Is("add overlapping dabs"))mask[index]=(float)Deposit(mask[index],a*dab.Alpha,true);
+     if(Faults.Is("stroke blend adds dabs source-over instead of keeping the maximum"))mask[index]=(float)Deposit(mask[index],a*dab.Alpha,true);
+  if(Faults.Is("ignore flow"))b.FlowMode=false;
+  if(Faults.Is("opaque opacity brush"))dab=dab with{Alpha=1};
 #endif
-     var alpha=Deposit(mask[index],a*(b.FlowMode?b.Flow:dab.Alpha),b.FlowMode);
+  var alpha=Deposit(mask[index],a*(b.FlowMode?b.Flow:dab.Alpha),b.FlowMode);
      if(alpha<=mask[index])continue;
      mask[index]=(float)alpha;
-     int amount=Pixels.Byte(alpha*(b.FlowMode?dab.Alpha:1));
+     var deposited=alpha*(b.FlowMode?dab.Alpha:1);
+     int amount=Pixels.Byte(deposited);
+     if(precise!=null)precise[index]=(float)((b.Erase?0:deposited)+(1-deposited)*(initial?[index]??0));
      uint old=source?[index]??0;
      dest[index]=b.Erase?Pixels.Scale(old,255-amount):b.AlphaLock?
        Pixels.Scale(Pixels.Scale(color,(int)(old>>24)),amount)+Pixels.Scale(old,255-amount):
@@ -128,7 +171,3 @@ public partial class Stroke{
   }
  }
 }
-
-
-
-

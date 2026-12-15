@@ -6,7 +6,7 @@ public sealed class Modifiers {
   var was=group.Count!=0;
   if(down)group.Add(source);else group.Remove(source);
 #if FAULTS
-  if(!down&&Faults.Is("modifier released by one source"))group.Clear();
+  if(!down&&Faults.Is("a modifier held as one flag, so any source releasing it releases it for all"))group.Clear();
 #endif
   return was!=(group.Count!=0);
  }

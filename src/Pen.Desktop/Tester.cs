@@ -49,8 +49,12 @@ public partial class Board{
   Win.MinWidth=760;Win.MinHeight=460;
   return root;
  }
- void ResetSurface(){
-  mouse.Clear();mouseDown=false;Cancel();tiles.Dispose();tiles=new();page=new(W,H);stroke=new(page);ConfigureStroke();InvalidateVisual();
+ internal void ResetSurface(){
+  mouse.Clear();mouseDown=false;Cancel();
+#if FAULTS
+  if(Faults.Is("Clear does not cancel the stroke in progress"))route.Cancel(true);
+#endif
+  tiles.Dispose();tiles=new();page=new(W,H);stroke=new(page);ConfigureStroke();InvalidateVisual();
  }
  Sample latest;XY local;
  bool changed,twisted;
@@ -95,6 +99,3 @@ public partial class Board{
   }
  }
 }
-
-
-

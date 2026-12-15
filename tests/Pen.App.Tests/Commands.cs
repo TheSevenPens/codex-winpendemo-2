@@ -116,5 +116,3 @@ public class Commands{
   }finally{o.Window.Close();}
  }
 }
-
-

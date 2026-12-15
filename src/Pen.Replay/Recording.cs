@@ -39,7 +39,12 @@ public static class Recording {
      var pair=PenTilt.ToSpherical(tx.Value,ty.Value);
      lean=90-pair.Item2;if(lean>.5)dir=(pair.Item1+90)%360;
     }
-    return new Sample(N(0),N(1),N(2)/max,Opt(3)??index*5000,lean,dir,Opt(6),mask,(mask&32)!=0,v.Length>9?v[9]:"pen",v.Length>8?v[8] switch{"d"=>Contact.Down,"u"=>Contact.Up,"m"=>Contact.Move,_=>Contact.Hover}:Contact.Hover,tx,ty);
+    // The web fixtures include the tip in bit 0. The app stores only barrels.
+    int barrels=(mask>>1)&7;
+#if FAULTS
+    if(Faults.Is("tip interpreted as barrel"))barrels=mask;
+#endif
+    return new Sample(N(0),N(1),N(2)/max,Opt(3)??index*5000,lean,dir,Opt(6),barrels,(mask&32)!=0,v.Length>9?v[9]:"pen",v.Length>8?v[8] switch{"d"=>Contact.Down,"u"=>Contact.Up,"m"=>Contact.Move,_=>Contact.Hover}:Contact.Hover,tx,ty);
    }).ToArray();
   }
   using var json=JsonDocument.Parse(File.ReadAllText(file)); var root=json.RootElement;
@@ -72,7 +77,3 @@ public static class Recording {
   return data.ToArray();
  }
 }
-
-
-
-

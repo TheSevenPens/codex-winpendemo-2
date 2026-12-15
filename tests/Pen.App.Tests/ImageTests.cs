@@ -1,7 +1,7 @@
 using Ink;
 using SkiaSharp;
 public class ImageTests{
- [Fact]public void T4_LM10(){
+ [Fact]public void T4(){
   var d=new Document(260,3);var ramp=Enumerable.Range(0,256).Select(i=>(uint)i*0x01000001).ToArray();
   d.Import("Sketch",256,1,ramp);d.PaperVisible=false;
   var bytes=Images.Export(d,false);using var bmp=SKBitmap.Decode(bytes);
@@ -25,4 +25,3 @@ public class ImageTests{
   p.Push(new(1,1,1,0,Phase:Contact.Down));Assert.Equal(0x80008000u,a.Pixels.Pixel(0,0));Assert.Equal(0u,a.Pixels.Pixel(1,0));
  }
 }
-

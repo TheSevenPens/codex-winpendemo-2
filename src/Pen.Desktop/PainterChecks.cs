@@ -24,7 +24,6 @@ public partial class Board{
   t.Check("T5",Doc.ColorAt(a,b)==0xffff0000&&current=="round","eraser through rotated mirror");
   Run("edit.undo");KeyHeld("tool.eraser",true);Tap(a,b);KeyHeld("tool.eraser",false);
   t.Check("HoldE",Doc.ColorAt(a,b)==0xffff0000&&current=="round","temporary eraser");
-  Fit();hover=null;fg="#1c3566";
+  Fit();hover=null;fg="#1c3566";if(Full)await HoldSpray(t);
  }
 }
-

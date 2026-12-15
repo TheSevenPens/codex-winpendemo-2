@@ -32,4 +32,3 @@ sealed class Cadence(Window w){
    ticks,gen0=gc0})!;
  }
 }
-
