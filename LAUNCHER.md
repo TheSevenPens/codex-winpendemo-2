@@ -12,3 +12,5 @@ Run `dotnet run -c Release --project src/Pen.App.Stage0`, substituting the stage
 
 
 WinPenKit e47b511907a51f672b10287329cb7f646e026a65 · [qualification](reports/Qualification.md) · [evaluation](reports/Evaluation.md). No physical pen certification. PNG export in 2B flattens the picture. Closing loses the layers.
+
+[Guide review](REVIEW.md) · [step times through qualification](reports/time.csv) · [review time and final total on issue 148](https://github.com/TheSevenPens/devnotes/issues/148)
