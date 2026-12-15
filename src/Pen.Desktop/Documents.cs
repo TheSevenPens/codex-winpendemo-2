@@ -24,7 +24,9 @@ public partial class Board{
  bool skip;
  BrushSettings? borrowed;
  void Paint(Sample s){
+  if(Pick(s))return;
   if(s.Phase==Contact.Down){
+   sprayTime=Stopwatch.GetTimestamp();
    if(held!=null)drewWhileHeld=true;
    skip=!Doc.Selected.Visible||Doc.Selected.Locked;
    if(skip){shell?.Notice(Doc.Selected.Locked?"Layer is locked":"Layer is hidden",Doc.Current);return;}
@@ -45,7 +47,7 @@ public partial class Board{
  Snapshot WithDocument(Snapshot s)=>s with{
   Documents=[new(Manager.Front.Id,"Untitled",Doc.Dirty)],CurrentDocumentId=Manager.Front.Id,
   CurrentLayerId=Doc.Current,Layers=Doc.Layers.AsEnumerable().Reverse().Select(l=>new LayerInfo(l.Id,"paint",l.Name,l.Visible,l.Locked,l.AlphaLocked,l.Opacity,"normal",l.Changed)).ToArray(),
-  Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°{(Camera.MirrorX?" H":"")}{(Camera.MirrorY?" V":"")}",Doc.Selected.Name,$"Undo {Doc.Bytes/1048576d:F1} MiB"],
+  Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°{(Camera.MirrorX?" H":"")}{(Camera.MirrorY?" V":"")}",$"{current} {stroke.Size:0} {(stroke.Settings.Erase?"erase":fg)}",Doc.Selected.Name,$"Undo {Doc.Bytes/1048576d:F1} MiB"],
   Revision=Doc.Revision
  };
  bool LayerAction(string id){
@@ -74,4 +76,5 @@ public partial class Board{
   Rebind();return true;
  }
 }
+
 

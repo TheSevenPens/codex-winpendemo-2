@@ -15,7 +15,7 @@ public partial class Board{
  };
  static readonly BrushInfo[] basic=[new("round","Round","round",false),new("eraser","Eraser","eraser",true)];
  public void AttachCanvas(ICanvasHost h,IShell s){
-  shell=s;host=h;h.Surface.Children.Add(this);
+  shell=s;host=h;LoadChoices();h.Surface.Children.Add(this);
   AttachedToVisualTree+=(_,_)=>{if(Win==null)Win=(Window)TopLevel.GetTopLevel(this)!;};
   h.OnResize(size=>{
    if(Win==null||size.Width<=0)return;
@@ -42,8 +42,8 @@ public partial class Board{
  public Snapshot Snapshot(){
   var snapshot=new Snapshot{
    Revision=Revision,View=new(Camera.Zoom,Camera.Angle,Camera.MirrorX,Camera.MirrorY),
-   Brushes=Version=="1"?testBrushes:Painter?basic:[basic[0]],CurrentBrushId=Version=="1"?stroke.Settings.Tip.ToString():current,
-   Settings=Settings(),Tool=tool,Color=new(fg,bg,favorites),PaintOrErase="paint",
+   Brushes=Version=="1"?testBrushes:Full?allBrushes:Painter?basic:[basic[0]],CurrentBrushId=Version=="1"?stroke.Settings.Tip.ToString():current,
+   Settings=Settings(),Tool=tool,Color=new(fg,bg,favorites),PaintOrErase=stroke.Settings.Erase?"erase":"paint",
    DocumentSize=new(W,H),Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°",$"{current} {stroke.Size:0.#} px"],
    Layers=[new("1","paint","Layer 1",true,false,false,1,"normal",(int)Revision)],CurrentLayerId="1",Paper=new("#ffffff",true)
   };
@@ -52,13 +52,14 @@ public partial class Board{
  
  public new CommandState IsEnabled(string id,object? args=null){
   if(Painter){
-   bool? enabled=id switch{"layer.new"=>true,"layer.delete"=>Doc.Layers.Count>1&&!Doc.Selected.Locked,"edit.undo"=>Doc.Depth>0,"edit.redo"=>Doc.CanRedo,_=>(bool?)null};
+   bool? enabled=id switch{"color.swap"=>true,"layer.new"=>true,"layer.delete"=>Doc.Layers.Count>1&&!Doc.Selected.Locked,"edit.undo"=>Doc.Depth>0,"edit.redo"=>Doc.CanRedo,_=>(bool?)null};
    if(enabled!=null)return enabled.Value?CommandState.On:CommandState.Off("No available edit");
   }
   if(id.StartsWith("view.")||id.StartsWith("brush.")||id.StartsWith("tool.")||id.StartsWith("help.")||shell?.Handles(id)==true)return CommandState.On;
   return CommandState.Off("Unavailable at this stage");
  }
  public void Run(string id,object? args=null){
+  if(Full&&ArtistCommand(id))return;
   if(LayerAction(id))return;
   double x=Win==null?0:PixelWidth*.5,y=Win==null?0:PixelHeight*.5;
   switch(id){
@@ -81,6 +82,7 @@ public partial class Board{
   shell?.Changed("brush","tool","status");
  }
  public void SetValue(string path,object? value,Phase phase){
+  if(Full&&ArtistValue(path,value))return;
   if(LayerSetting(path,value,phase))return;
   double N()=>Convert.ToDouble(value,System.Globalization.CultureInfo.InvariantCulture);
   switch(path){
@@ -95,11 +97,13 @@ public partial class Board{
   }
  }
  public void KeyHeld(string id,bool down){
+  if(id=="tool.eyedropperHeld")altPick=down;
   if(id=="tool.pan")panHeld=down;
   if(id=="tool.eraser")EraserKey(down);
  }
  public Avalonia.Media.Imaging.Bitmap? Thumbnail(string layerId,int width,int height)=>null;
  public string Notes()=>"4000 × 3000 px · 8-bit layers. No layered save. Closing loses work. Touch is ignored. No selections, blend modes or transforms.";
 }
+
 
 

@@ -67,7 +67,7 @@ public partial class Board{
  Surface page=new(4000,3000);
  Stroke stroke;
  Tiles tiles=new();
- public Board(string? version=null){Version=version??Desktop.Stage;stroke=new(page);ConfigureStroke();if(Painter){Manager.New();Camera=Manager.Front.View;Rebind();}}
+ public Board(string? version=null){Version=version??Desktop.Stage;PrepareTools();stroke=new(page);ConfigureStroke();if(Painter){Manager.New();Camera=Manager.Front.View;Rebind();}}
  public override void Render(DrawingContext context){
   var bounds=new Rect(Bounds.Size);
   context.FillRectangle(Brushes.DimGray,bounds);
@@ -78,6 +78,7 @@ public partial class Board{
   shell?.FrameWork(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
  }
 }
+
 
 
 

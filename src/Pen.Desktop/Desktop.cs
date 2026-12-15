@@ -146,7 +146,8 @@ public partial class Board:Control {
     }
    }
   }
-  if(route.Active&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
+  Spray();
+  if(route.Active&&!stroke.Spraying&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
   Present(start);if(route.Active)Wake();
  }
  public void Feed(Sample raw,XY origin){
@@ -224,6 +225,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 

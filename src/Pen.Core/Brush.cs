@@ -38,7 +38,7 @@ public partial class Stroke{
    if(s.Phase==Contact.Up&&Commit!=null)Commit();else page.Finish(s.Phase==Contact.Cancel);return;
   }
   if(Advanced)s=Smooth(s);
-  if(s.Phase==Contact.Down){distance=0;history.Clear();Stamp(s,0);last=s;return;}
+  if(s.Phase==Contact.Down){sprayCarry=0;distance=0;history.Clear();Stamp(s,0);last=s;return;}
   Line(s);
  }
  void Line(Sample s){
@@ -77,7 +77,7 @@ public partial class Stroke{
   uint color=s.Eraser&&!b.Erase?0xff2020e5:b.Color;
   double invX=1/(rx*rx),invY=1/(ry*ry);
   bool round=rx==ry,hard=b.Hardness>=1;
-  double inner=Math.Max(0,rx-.5),inner2=inner*inner,outer2=(rx+.5)*(rx+.5);
+  double edge=b.Edge,inner=Math.Max(0,rx-edge/2),inner2=inner*inner,outer2=(rx+edge/2)*(rx+edge/2);
   for(int by=top/64;by*64<bottom;by++)for(int bx=left/64;bx*64<right;bx++){
    int x0=Math.Max(left,bx*64),x1=Math.Min(right,bx*64+64);
    int y0=Math.Max(top,by*64),y1=Math.Min(bottom,by*64+64);
@@ -100,7 +100,8 @@ public partial class Stroke{
      double dx=x+.5-s.X,a;
      if(round){
       var dist=dx*dx+dy2;if(dist>=outer2)continue;
-      a=hard?(dist<=inner2?1:Pixels.Disk(dist,rx)):Math.Min(Pixels.Disk(dist,rx),Math.Clamp((1-Math.Sqrt(dist)/rx)/(1-b.Hardness),0,1));
+      a=dist<=inner2||edge==0?1:Math.Clamp(.5+(rx-Math.Sqrt(dist))/edge,0,1);
+      if(!hard)a=Math.Min(a,Math.Clamp((1-Math.Sqrt(dist)/rx)/(1-b.Hardness),0,1));
      }else{
       double u=dx*c+dy*sn,v=dy*c-dx*sn;
       double gu=u*invX,gv=v*invY;
@@ -109,6 +110,7 @@ public partial class Stroke{
       a=q<.000001?1:Math.Clamp(.5+(1-q)/(2*Math.Sqrt(gu*gu+gv*gv)),0,1);
       if(!hard)a*=Math.Clamp((1-Math.Sqrt(q))/(1-b.Hardness),0,1);
      }
+     if(b.Tip==Tip.Pencil)a*=1-b.Grain*Grain(x,y);
      if(a<=0)continue;
      #if FAULTS
      if(Faults.Is("add overlapping dabs"))mask[index]=(float)Deposit(mask[index],a*dab.Alpha,true);
@@ -126,6 +128,7 @@ public partial class Stroke{
   }
  }
 }
+
 
 
 

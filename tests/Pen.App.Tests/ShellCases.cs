@@ -1,7 +1,7 @@
 using PenShell.Conformance;
 using Avalonia.Headless.XUnit;
 public class ShellCases{
- [AvaloniaTheory][InlineData("2A","dark")][InlineData("2A","light")]
+ [AvaloniaTheory][InlineData("2B","dark")][InlineData("2B","light")][InlineData("2A","dark")][InlineData("2A","light")]
  public void Contract(string stage,string theme){
   var errors=new List<string>();
   foreach(var id in Checks.Ids){
@@ -12,3 +12,4 @@ public class ShellCases{
   Assert.True(errors.Count==0,string.Join(Environment.NewLine,errors));
  }
 }
+
