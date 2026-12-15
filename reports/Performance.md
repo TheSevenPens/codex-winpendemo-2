@@ -21,3 +21,4 @@ The first WGL profile measured Fit contact / hover median 1.495 / 2.153 ms, desp
 
 
 Stage 1 surface / fast, supplied bench host, stand-in, 3 commits, work p95 0.23 ms, max lift 0.13 ms, gap 33.24 ms. Native tester 1:1 contact / hover median 0.163 / 0.050 ms in profile1.txt.
+Stage 1 complete / 7 of 7, [five brushes](../bench-results/1-20261215-125611-wgl.json), 26 commits, zero runner late, max gap 37.04 ms, work p95 up to 1.41 ms and max lift 1.03 ms. 16/16 measured segments exceed the separate monitor threshold.

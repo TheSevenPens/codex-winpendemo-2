@@ -27,13 +27,14 @@ public partial class Board:IShellApp {
  public void AttachCanvas(ICanvasHost h,IShell s){shell=s;host=h;h.Surface.Children.Add(this);}
  public Snapshot Snapshot()=>new(){
   Revision=Revision,View=new(Camera.Zoom,Camera.Angle,Camera.MirrorX,Camera.MirrorY),
-  Brushes=[new("round","Round","brush",false)],CurrentBrushId="round",
+  Brushes=Desktop.Stage=="1"?testBrushes:[new("round","Round","brush",false)],CurrentBrushId=Desktop.Stage=="1"?stroke.Settings.Tip.ToString():"round",
   Settings=[new("brush.size","Size","slider",stroke.Size,1,300)],
   DocumentSize=new(W,H),Status=["Stage "+Desktop.Stage]
  };
  public new CommandState IsEnabled(string id,object? args=null)=>id=="view.fit"?CommandState.On:CommandState.Off("Bench only");
  public void Run(string id,object? args=null){if(id=="view.fit")Fit();}
  public void SetValue(string path,object? value,Phase phase){
+  if(path=="brush.current"&&Desktop.Stage=="1"&&Enum.TryParse<Tip>(value?.ToString(),out var tip))stroke.Settings.Tip=tip;
   if(path=="brush.size")stroke.Size=Convert.ToDouble(value);
   if(path=="view.zoom"){
    Camera.Zoom=Convert.ToDouble(value);
@@ -44,4 +45,5 @@ public partial class Board:IShellApp {
  public Bitmap? Thumbnail(string layerId,int width,int height)=>null;
  public void KeyHeld(string id,bool down){}
 }
+
 

@@ -69,7 +69,7 @@ public partial class Board:Control {
  }
  public Window Create(){
   Win=new Window{Title="Pen · Stage "+Desktop.Stage,Width=960,Height=680,WindowStartupLocation=WindowStartupLocation.CenterScreen};
-  AttachMouse();ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
+  PointerExited+=(_,_)=>{hover=null;InvalidateVisual();};AttachMouse();ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
   if(Desktop.Has("--bench")){
    Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage="2A"});
   }else Win.Content=Tester?TesterPanel():BenchPanel();
@@ -136,7 +136,10 @@ public partial class Board:Control {
    var origin=Origin();int n;
    while((n=session.DrainPoints(buffer))>0)for(int i=0;i<n;i++){
     var pt=buffer[i];near=pt.IsInProximity;
-    if(Win.IsActive&&!mouseDown)Feed(Recording.ConvertPoint(pt,session.MaxPressure,session.Capabilities,buttons),origin);
+    if(Win.IsActive&&!mouseDown){
+     Feed(Recording.ConvertPoint(pt,session.MaxPressure,session.Capabilities,buttons),origin);
+     if(!near&&session.Api!=InputApi.AvaloniaPointer)hover=null;
+    }
    }
   }
   if(route.Active&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
@@ -146,6 +149,7 @@ public partial class Board:Control {
   if(Tester)Read(raw,origin);if(injecting)delivered.Add(raw);last=Stopwatch.GetTimestamp();
   double x=raw.X-origin.X,y=raw.Y-origin.Y;
   var s=route.Map(raw,origin,Camera,x>=0&&y>=0&&x<Bounds.Width*Scale&&y<Bounds.Height*Scale);
+  hover=x>=0&&y>=0&&x<PixelWidth&&y<PixelHeight?s:null;
   if(recording)capture.Add(s);
   Process(s);
  }
@@ -158,7 +162,7 @@ public partial class Board:Control {
    var cancel=new Sample(0,0,0,capture.Count==0?0:capture[^1].Us,Phase:Contact.Cancel);
    if(recording)capture.Add(cancel);Process(cancel);Wake();
   }
-  route.Cancel(reset);buttons.Reset();
+  hover=null;route.Cancel(reset);buttons.Reset();
  }
  
  public async Task<int> Play(string file){
@@ -208,7 +212,7 @@ public partial class Board:Control {
   }else{
    var a=Origin();Feed(new(a.X+100,a.Y+100,1,0),a);var started=route.Active;Cancel(true);
    t.Check("Cancel",started&&!route.Active&&Revision==0&&page.Blocks.All(b=>b==null),"discarded");
-   await TestScreen(t);if(Tester)TestContacts(t);if(Desktop.Has("--profile"))await Profile(t);if(Desktop.Has("--inject"))await Inject(t);
+   await TestScreen(t);if(Tester){TestContacts(t);TestTester(t);if(!Desktop.Has("--inject"))await LayoutTest(t);}if(Desktop.Has("--profile"))await Profile(t);if(Desktop.Has("--inject"))await Inject(t);
   }
   var report=t.Format();Console.WriteLine(report);
   var name=Desktop.Has("--profile")?"profile":Desktop.Has("--inject")?"inject":Desktop.Has("--replay")?"replay":"selftest";
@@ -216,6 +220,7 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
 
 
 

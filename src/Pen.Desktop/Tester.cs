@@ -42,7 +42,8 @@ public partial class Board{
    line.Children.Add(value);readouts.Children.Add(line);
   }
   var note=new TextBlock{Text="Test only · no save, layers, zoom or undo. Eraser draws red. Touch is ignored.",TextWrapping=TextWrapping.Wrap,FontSize=12,Opacity=.72,Margin=new(0,8,0,0)};
-  readouts.Children.Add(note);
+  readouts.Children.Add(new TextBlock{Text="RECENT PRESSURE",FontWeight=FontWeight.SemiBold,Height=24});
+  readouts.Children.Add(graph);readouts.Children.Add(note);
   var side=new ScrollViewer{Content=readouts,Width=260,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
   DockPanel.SetDock(side,Dock.Right);root.Children.Add(side);root.Children.Add(this);
   Win.MinWidth=760;Win.MinHeight=460;
@@ -54,7 +55,7 @@ public partial class Board{
  Sample latest;XY local;
  bool changed,twisted;
  void Read(Sample raw,XY origin){
-  latest=raw;local=new(raw.X-origin.X,raw.Y-origin.Y);changed=true;
+  graph.Add(raw.Pressure);latest=raw;local=new(raw.X-origin.X,raw.Y-origin.Y);changed=true;
   twisted|=raw.Twist is not null and not 0;
   arrivals.Enqueue(Stopwatch.GetTimestamp());
  }
@@ -68,12 +69,12 @@ public partial class Board{
   Set("Pressure",s.Pressure.ToString("0.0000"));Set("Raw / max",$"{s.Pressure*session.MaxPressure:F0} / {session.MaxPressure}");
   Set("Tilt X, Y",Angle(s.TiltX)+"  "+Angle(s.TiltY));Set("Direction",s.Lean<=.5?"upright":Angle(s.Direction));Set("Altitude",Angle(90-s.Lean));
   Set("Twist",Angle(s.Twist)+(twisted?" · seen":" · none yet"));
-  Set("Buttons",$"{s.Buttons} · {(s.Pressure>0?"tip":"up")}{(s.Eraser?" · eraser":"")}");
+  Set("Buttons",$"{(s.Buttons<<1)|(s.Pressure>0?1:0)|(s.Eraser?32:0)} · {(s.Pressure>0?"tip":"up")}{(s.Eraser?" · eraser":"")}");
   string State(int n)=>(s.Buttons&n)!=0?"down":"up";
   Set("Barrels",pointer?State(1)+" / — / —":$"{State(1)} / {State(2)} / {State(4)}");
   Set("Cursor",s.Eraser?"Eraser":"Pen");Set("Proximity",pointer?"not reported":near?"in":"out");
   Set("Samples/s",arrivals.Count.ToString());
-  status.Text=Desktop.Has("--replay")?"Recorded pen":s.Pointer=="mouse"?"Mouse: no pressure":"Pen detected";
+  status.Text=Desktop.Has("--replay")?"Recorded pen":s.Pointer=="mouse"?"Mouse: no pressure":brushPicker.SelectedIndex==4&&!twisted?"No rotation received":"Pen detected";
  }
  bool near;
  async void MonitorRate(){
@@ -94,5 +95,6 @@ public partial class Board{
   }
  }
 }
+
 
 

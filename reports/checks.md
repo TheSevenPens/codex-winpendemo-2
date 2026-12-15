@@ -41,3 +41,36 @@ Physical screen runs are at 225%. Arithmetic runs cover 100, 125, 150, 175, 200,
 |I12|N/A, web mouse ownership trap, WinPenKit only sends pen|—|—|
 |I14|N/A, neither API predicts samples|—|—|
 
+|S1|Geometry.S1 rectangle 5..14|independent|off by one|
+|S2|Geometry.S2 half coverage|independent|round left|
+|S3|Geometry.S3 12 centre lines <0.1 px|independent|binary disk|
+|S4|Geometry.S4 area error <1%|independent|binary disk|
+|C1 surface|Geometry.C1 byte multiplication and black over white|independent|divide by 256|
+|C2 surface|Outline is outside the page, explicit overlay pixel proof pending|physical|write directly|
+|C3 surface|BrushTests.B8_B9_C3 caps alpha|independent|add overlaps|
+|C4 surface|CompareFull three cache rebuilds|physical|miss block|
+|D1|WS3|physical|DIP sizing|
+|D2|V9 random image, checkerboard covered separately in painter|physical|smoothing|
+|D3|WorkedExample and WI3|seven|omit offset|
+|D4|WS3 physical and arithmetic suite|seven|fractional sizing|
+|D5|Geometry.D5 retains old ink and draws in new extent|independent|omit growth|
+|B1|B1_B2_B7 split segments|independent|reset spacing|
+|B2|B1_B2_B7 exact gap|independent|wrong carry|
+|B3|B3 ramp|independent|omit interpolation|
+|B4|B4_B5 timing equality|independent|time dab|
+|B5|B4_B5 minimum|independent|zero minimum|
+|B6|B6 hardware flood connectivity|independent|long spacing|
+|B7|B1_B2_B7 still pen|independent|stamp every sample|
+|B8|B8_B9_C3 flow|independent|cap flow|
+|B9|B8_B9_C3 byte overlaps|independent|add dabs|
+|I4|MouseEvent filters touch and right button, injection pending|physical|accept touch|
+|I5|MouseEvent ignores mouse during pen, injection pending|physical|take over|
+|I6|Raster and TestContacts discard|physical|commit cancel|
+|I7|TestContacts switch resets|physical|leave active|
+|I8|TestContacts recontact|physical|depend on barrel|
+|I9|Ends.I9 no tail|independent|draw release|
+|I10|TestTester Clear|physical|carry old stroke|
+|I11|TestTester exit|physical|leave hover|
+|I13|TestTester red|physical|ignore eraser|
+|WI4|TestContacts ownership|physical|capture at entry|
+|WI5|TestContacts switch|physical|skip reset|

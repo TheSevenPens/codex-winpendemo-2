@@ -1,0 +1,10 @@
+Fault timestamps rounded on save -> Recordings.R1 caught=True
+Fault pressure maximum ignored -> Recordings.R2 caught=True
+Fault mapping ignores the canvas offset in both directions -> Mapping.WorkedExample caught=True
+Fault a cancelled stroke is committed -> Raster.CancelRestoresEveryBlock caught=True
+Fault drop dirty uploads -> TileChecks.WP1_PF3 caught=True
+Fault round document sample coordinates -> Recordings.Ninety caught=True
+Fault round rectangle origin -> Geometry.S2 caught=True
+Fault binary disk -> Geometry.S4 caught=True
+Fault pressure not interpolated between samples -> BrushTests.B3 caught=True
+Fault paint the release -> Ends.I9 caught=True

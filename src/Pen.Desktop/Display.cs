@@ -71,13 +71,14 @@ public partial class Board{
  public override void Render(DrawingContext context){
   var bounds=new Rect(Bounds.Size);
   context.FillRectangle(Brushes.DimGray,bounds);
-  context.Custom(new Tiles.Draw(tiles,bounds,Camera,Scale,W,H));
+  context.Custom(new Tiles.Draw(tiles,bounds,Camera,Scale,W,H));Outline(context);
  }
  void Present(long start){
   tiles.Update(page);UpdatePanel();InvalidateVisual();
   shell?.FrameWork(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
  }
 }
+
 
 
 
