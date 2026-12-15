@@ -40,7 +40,6 @@ Physical screen runs are at 225%. Arithmetic runs cover 100, 125, 150, 175, 200,
 |I3|N/A, CSS touch-action is browser-specific|—|—|
 |I12|N/A, web mouse ownership trap, WinPenKit only sends pen|—|—|
 |I14|N/A, neither API predicts samples|—|—|
-
 |S1|Geometry.S1 rectangle 5..14|independent|off by one|
 |S2|Geometry.S2 half coverage|independent|round left|
 |S3|Geometry.S3 12 centre lines <0.1 px|independent|binary disk|
@@ -74,3 +73,25 @@ Physical screen runs are at 225%. Arithmetic runs cover 100, 125, 150, 175, 200,
 |I13|TestTester red|physical|ignore eraser|
 |WI4|TestContacts ownership|physical|capture at entry|
 |WI5|TestContacts switch|physical|skip reset|
+|V1–8, V10–13|Views and Sampling exercise round trips, pivot, bounds, tilt, mirror and zoom|arithmetic|remove axis correction|
+|C1–C15 shell|ShellCases runs each supplied check in dark and light, 2A and 2B|headless|shell faults not exhaustively run|
+|L1–3|History, live composite over paper and opacity|core|ignore layer opacity|
+|L4–7|History + LongSession + TwoDocuments, block restoration, pruning, independent document state|core/headless|lose blocks or remove budget|
+|Q1–6|PressureCases filtering, final sample, local tail, transfer curve|core|bypass smoothing, skip catch-up, replay whole stroke, ignore curve|
+|AA1–2|Tools compares edge widths including a one-pixel hard stamp|core|disable edge control|
+|T1 and B10|Tools counts dabs and checks deposited alpha for elapsed time with spray off/on|core|spray on every sample|
+|T2|Tools compares upright and 65° Pencil footprint|core|ignore tilt|
+|T3|Artist samples on Alt without adding undo|headless|picker paints|
+|T4|ImageTests ramp PNG import and transparent / paper exports|core + Skia|flatten transparency|
+|T5|PainterChecks restores lower layer under rotated mirror and hold E|physical|paint white|
+|T6|PreviewTests verifies settings, tinted erasing and empty undo|headless|preview adds undo|
+|K1–2|Workflow 5832 RGB round trips and blue through gray|headless|discard hue|
+|K3–4|Only six-digit hex, incomplete value and hue conversion asserted. Ring offset and short hex differ|partial|see 2B report|
+|K5|Workflow valid and broken prefs and promoted paths|headless|forget favorites|
+|K6–8|Artist exercises slots, swap, painting and picking|headless|picker paints|
+|K9|Independent OKLab L calculation contrasts yellow and blue|math only|use HSV V|
+|LM|ImageTests, WorkflowHistory, PanelAndMenu exercise locks, independent copies, order, right-click selection and undo|core/headless|duplicate shares pixels|
+|WP6|T1 simulated elapsed time, no dedicated native stationary benchmark|partial|disable timer|
+|PF6–7|Performance and native view readback|core/physical|redraw all tiles|
+|I1–2|Arbitrary and calibrated traces, input sequence and final image comparison|physical 225%|round positions|
+

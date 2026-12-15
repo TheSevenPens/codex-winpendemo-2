@@ -1,0 +1,17 @@
+SELFTEST Pen 0
+[PASS] L0.dpi-awareness          PerMonitorV2
+[PASS] L0.window-placement       client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query          answered 0x19, expected 0x19
+[PASS] L0.scale                  2.25x
+[PASS] Cancel                    discarded
+[PASS] L1.surface-physical       bitmap 2160x1438, expected 2160x1438 (= ceil(960x639 logical x 2.25))
+[PASS] L1.surface-alignment      origin 840.00,378.00px
+[PASS] L1.presentation-1to1      bitmap 2160x1438 presented at 2160.0x1438.0 device px
+[PASS] L2.recording-subpixel     0.0% of 480 recorded points are on whole pixels
+[PASS] L3.conversion-snap        0.0% of converted points land on whole device pixels
+[PASS] L3.conversion-lossless    mean turn angle in 0.74 deg, out 0.74 deg (delta 0.00)
+[PASS] L3.origin-tracks-window   moved 37,23px; conversion followed
+[PASS] L1.presentation-sampling  markers 540x359 surface px apart appeared 540.0x359.0 device px apart (x 1.000, y 1.000; 1225/1225 px matched, 1225 drawn)
+[PASS] V9                        0 mismatches in 300 x 200 with one-pixel border
+RESULT 14/14 passed
+
