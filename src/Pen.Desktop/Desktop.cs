@@ -139,6 +139,7 @@ public partial class Board:Control {
  bool penContact;
  void Signal(object? sender,PointerEventArgs e){
   if(e.Pointer.Type!=PointerType.Pen)return;
+  lastMotion=Stopwatch.GetTimestamp();
   if(e is PointerPressedEventArgs)penContact=true;
   if(e is PointerReleasedEventArgs)penContact=false;
   if(e is PointerPressedEventArgs&&shell is PenShell.ShellView s)blocked=s.OpenSurfaceKinds.Count>0;
@@ -146,7 +147,7 @@ public partial class Board:Control {
  }
  void Wake(){if(!queued){queued=true;Win.RequestAnimationFrame(Frame);}}
  int frameNumber;
- long lastRelease;
+ long lastMotion;
  void Frame(TimeSpan _){
   frameNumber++;sampleFrames?.Add(Stopwatch.GetTimestamp());
   queued=false;if(session==null||!Win.IsVisible)return;var start=Stopwatch.GetTimestamp();
@@ -164,9 +165,9 @@ public partial class Board:Control {
   Spray();
   if(route.Active&&!stroke.Spraying&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
   Present(start);
-  // A short presentation tail keeps closely spaced strokes on the same cadence.
-  // Otherwise the Win32 compositor falls back to half rate between marks.
-  if(route.Active||Stopwatch.GetElapsedTime(lastRelease).TotalMilliseconds<350)Wake();
+  // Keep a short presentation tail through motion as well as release.
+  // A gap in hover delivery must not switch the compositor to idle cadence.
+  if(route.Active||Stopwatch.GetElapsedTime(lastMotion).TotalMilliseconds<350)Wake();
  }
  public void Feed(Sample raw,XY origin){
 
@@ -185,7 +186,7 @@ public partial class Board:Control {
   Process(s);
  }
  void Process(Sample s){
-  if(s.Phase==Contact.Up)lastRelease=Stopwatch.GetTimestamp();
+  if(s.Phase is Contact.Hover or Contact.Up)lastMotion=Stopwatch.GetTimestamp();
   if(Painter){Paint(s);return;}stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
 

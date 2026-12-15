@@ -1,0 +1,24 @@
+Release pan not rounded and smoothing on at 100% (seen on screen)
+xUnit.net v3 In-Process Runner v3.2.2+728c1dce01 (64-bit .NET 11.0.0)
+  Discovering: Pen.App.Tests
+  Discovered:  Pen.App.Tests
+  Starting:    Pen.App.Tests
+  Finished:    Pen.App.Tests (ID = 'c74238a8d0eb08c83190c960d6917ac0130f7d9d16127bc18e50f5577409d378')
+=== TEST EXECUTION SUMMARY ===
+   Pen.App.Tests  Total: 1, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 0.974s
+Faults pan not rounded and smoothing on at 100% (seen on screen)
+xUnit.net v3 In-Process Runner v3.2.2+728c1dce01 (64-bit .NET 11.0.0)
+  Discovering: Pen.App.Tests
+  Discovered:  Pen.App.Tests
+  Starting:    Pen.App.Tests
+    ProjectView.V9 [FAIL]
+      Assert.Equal() Failure: Values differ
+      Expected: 50
+      Actual:   50.25
+      Stack Trace:
+        tests\Pen.App.Tests\ProjectView.cs(33,0): at ProjectView.V9()
+           at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+           at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Finished:    Pen.App.Tests (ID = '9fbaa56c817a663c90e060a3bd59bf6d14173a38dd930c4b86f2a168d8249301')
+=== TEST EXECUTION SUMMARY ===
+   Pen.App.Tests  Total: 1, Errors: 0, Failed: 1, Skipped: 0, Not Run: 0, Time: 0.993s

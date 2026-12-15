@@ -106,3 +106,4 @@
 "drop fractional canvas offset","App","DisplayMath.D3"
 "omit partially painted tiles","App","Integration.C4"
 "allocate alpha on every stroke","App","TileChecks.WP2"
+"pan not rounded and smoothing on at 100% (seen on screen)","App","ProjectView.V9"

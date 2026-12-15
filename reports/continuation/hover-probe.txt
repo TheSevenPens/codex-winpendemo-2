@@ -1,0 +1,2 @@
+PASS  sustained   trial 1/1  interval p95 16.78 ms, late 0, app work p95 0.13 ms, pen-up max 0.79 ms
+bench-results/2B-20261215-154337-wgl.json

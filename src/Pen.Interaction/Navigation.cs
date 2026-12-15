@@ -24,12 +24,13 @@ public partial class View{
  public void Pan(double dx,double dy){
   X+=dx;Y+=dy;
 #if FAULTS
-  if(Faults.Is("pan not rounded and smoothing on at 100%"))return;
+  if(Faults.Is("pan not rounded and smoothing on at 100%")||Faults.Is("pan not rounded and smoothing on at 100% (seen on screen)"))return;
 #endif
   if(Zoom%1==0&&Angle%90==0){X=Math.Round(X);Y=Math.Round(Y);}
  }
  public bool Smooth=>
 #if FAULTS
+  Faults.Is("pan not rounded and smoothing on at 100% (seen on screen)")||
   Faults.Is("smoothing always on, even zoomed in")||
 #endif
   Zoom<1||Angle%90!=0;

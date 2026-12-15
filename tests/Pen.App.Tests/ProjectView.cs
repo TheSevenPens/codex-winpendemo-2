@@ -12,6 +12,27 @@ public class ProjectView{
    Assert.True(Math.Abs(expected.X-actual.X*scale)<.0001&&Math.Abs(expected.Y-actual.Y*scale)<.0001);
   }
  }
+ [AvaloniaFact]public void V9(){
+  var o=Opened.Open(()=>new Board("2B"));
+  try{
+   var b=(Board)o.App;b.NewDocument(300,200);
+   var p=b.CurrentSurface;var random=new Random(148);var expected=new byte[60000];
+   random.NextBytes(expected);
+   for(int i=0;i<expected.Length;i++){
+    int x=i%300,y=i/300;
+    p.Edit(y/64*p.Cols+x/64)[(y%64)*64+x%64]=0xff000000u+expected[i]*0x010101u;
+   }
+   b.Doc.Commit();b.ShowDocument(b.Manager.Front.Id);
+   b.Camera=new();b.Camera.Pan(50.25,60.375);b.InvalidateVisual();o.Settle();
+   using var image=o.Frame();var start=o.RectOf(b).Position+new Point(50,60);
+   var patch=new byte[60000*4];
+   unsafe{fixed(byte* ptr=patch)image.CopyPixels(new PixelRect((int)start.X,(int)start.Y,300,200),(nint)ptr,patch.Length,1200);}
+   for(int i=0;i<60000;i++)Assert.Equal(expected[i],patch[4*i]);
+   // Some Skia backends snap a translated 1:1 image even with linear filtering.
+   // Require exact coordinates from the app as well as the observed bytes.
+   Assert.Equal(50,b.Camera.X);Assert.Equal(60,b.Camera.Y);Assert.False(b.Camera.Smooth);
+  }finally{o.Window.Close();}
+ }
  [AvaloniaFact]public void V13(){
   var o=Opened.Open(()=>new Board("2B"));
   try{
