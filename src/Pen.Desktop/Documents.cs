@@ -28,6 +28,8 @@ public partial class Board{
   if(s.Phase==Contact.Down){
    sprayTime=Stopwatch.GetTimestamp();
    if(held!=null)drewWhileHeld=true;
+   skip=Doc.Selected.AlphaLocked&&(s.Eraser||stroke.Settings.Erase);
+   if(skip){shell?.Notice("Alpha is locked",Doc.Current);return;}
    skip=!Doc.Selected.Visible||Doc.Selected.Locked;
    if(skip){shell?.Notice(Doc.Selected.Locked?"Layer is locked":"Layer is hidden",Doc.Current);return;}
    if(s.Eraser){borrowed=stroke.Settings;stroke.Settings=presets["eraser"];}
@@ -45,6 +47,7 @@ public partial class Board{
   var val=Convert.ToUInt32(hex.TrimStart('#'),16);return 0xff000000u|(val&255)<<16|(val&65280)|(val>>16&255);
  }
  Snapshot WithDocument(Snapshot s)=>s with{
+  Paper=new(ToHex(Doc.Paper),Doc.PaperVisible),
   Documents=[new(Manager.Front.Id,"Untitled",Doc.Dirty)],CurrentDocumentId=Manager.Front.Id,
   CurrentLayerId=Doc.Current,Layers=Doc.Layers.AsEnumerable().Reverse().Select(l=>new LayerInfo(l.Id,"paint",l.Name,l.Visible,l.Locked,l.AlphaLocked,l.Opacity,"normal",l.Changed)).ToArray(),
   Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°{(Camera.MirrorX?" H":"")}{(Camera.MirrorY?" V":"")}",$"{current} {stroke.Size:0} {(stroke.Settings.Erase?"erase":fg)}",Doc.Selected.Name,$"Undo {Doc.Bytes/1048576d:F1} MiB"],
@@ -54,6 +57,11 @@ public partial class Board{
   if(!Painter||!(id.StartsWith("layer.")||id.StartsWith("edit.")))return false;
   Cancel();Doc.CancelPreview();
   switch(id){
+   case "layer.duplicate":Doc.Duplicate();break;
+   case "edit.clear":case "layer.clear":Doc.Clear();break;
+   case "layer.toggleLock":Doc.Change(()=>Doc.Selected.Locked=!Doc.Selected.Locked);break;
+   case "layer.toggleVisible":Doc.Change(()=>Doc.Selected.Visible=!Doc.Selected.Visible);break;
+   case "layer.alphaLock":Doc.Change(()=>Doc.Selected.AlphaLocked=!Doc.Selected.AlphaLocked);break;
    case "layer.new":Doc.Add();break;
    case "layer.delete":Doc.Delete();break;
    case "edit.undo":Doc.Undo();break;
@@ -63,12 +71,21 @@ public partial class Board{
   Rebind();return true;
  }
  bool LayerSetting(string path,object? value,Phase phase){
-  if(!Painter||!path.StartsWith("layer."))return false;
+  if(!Painter||(!path.StartsWith("layer.")&&path!="paper.color"))return false;
   Cancel();
   if(path!="layer.opacity")Doc.CancelPreview();
   switch(path){
    case "layer.current":Doc.Current=(string)value!;break;
+   case "paper.color":Doc.Change(()=>Doc.Paper=ParseHex((string)value!));break;
+   case "layer.name":
+    var (uid,name)=((string,string))value!;Doc.Change(()=>Doc.Layers.Single(x=>x.Id==uid).Name=name);break;
+   case "layer.move":
+    var (source,target,above)=((string,string,bool))value!;Doc.Move(source,target,above);break;
+   case "layer.locked":case "layer.alphaLocked":
+    var a=Doc.Layers.Single(x=>x.Id==value?.ToString());
+    if(path=="layer.locked")Doc.Change(()=>a.Locked=!a.Locked);else Doc.Change(()=>a.AlphaLocked=!a.AlphaLocked);break;
    case "layer.visible":
+    if(value?.ToString()=="paper"){Doc.Change(()=>Doc.PaperVisible=!Doc.PaperVisible);break;}
     var l=Doc.Layers.FirstOrDefault(l=>l.Id==value?.ToString());if(l!=null)Doc.Change(()=>l.Visible=!l.Visible);break;
    case "layer.opacity":Doc.PreviewOpacity(Convert.ToDouble(value),phase==Phase.End);break;
    default:return false;
@@ -76,5 +93,6 @@ public partial class Board{
   Rebind();return true;
  }
 }
+
 
 

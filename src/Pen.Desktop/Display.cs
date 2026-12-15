@@ -38,7 +38,13 @@ public sealed class Tiles:IDisposable{
   }
  }
  public void Dispose(){lock(cache){foreach(var b in cache.Values)b.Dispose();cache.Clear();foreach(var i in images.Values)i.Dispose();images.Clear();}}
- public sealed class Draw(Tiles owner,Rect bounds,View v,double scale,int w,int h):ICustomDrawOperation{
+ static readonly Lazy<SKPaint> checker=new(()=>{
+  using var b=new SKBitmap(32,32);
+  for(int y=0;y<32;y++)for(int x=0;x<32;x++)b.SetPixel(x,y,(x<16)==(y<16)?SKColors.White:SKColors.LightGray);
+  using var shader=SKShader.CreateBitmap(b,SKShaderTileMode.Repeat,SKShaderTileMode.Repeat);
+  return new SKPaint{Shader=shader};
+ });
+ public sealed class Draw(Tiles owner,Rect bounds,View v,double scale,int w,int h,uint paper=0xffffffff):ICustomDrawOperation{
   public Rect Bounds=>bounds;
   readonly SKMatrix matrix=new((float)(v.A/scale),(float)(v.C/scale),(float)(v.X/scale),(float)(v.B/scale),(float)(v.D/scale),(float)(v.Y/scale),0,0,1);
   readonly bool smooth=v.Zoom<1||v.Angle%90!=0;
@@ -49,7 +55,7 @@ public sealed class Tiles:IDisposable{
    var start=Stopwatch.GetTimestamp();
    using var lease=context.TryGetFeature<ISkiaSharpApiLeaseFeature>()!.Lease();
    var c=lease.SkCanvas;c.Save();var m=matrix;c.Concat(in m);
-   c.ClipRect(SKRect.Create(w,h));c.DrawColor(SKColors.White);
+   c.ClipRect(SKRect.Create(w,h));if(paper==0)c.DrawPaint(checker.Value);else c.DrawColor(new SKColor((byte)paper,(byte)(paper>>8),(byte)(paper>>16)));
    lock(owner.cache){
     var sampling=new SKSamplingOptions(smooth?SKFilterMode.Linear:SKFilterMode.Nearest);
     foreach(var (id,b) in owner.cache){
@@ -71,13 +77,14 @@ public partial class Board{
  public override void Render(DrawingContext context){
   var bounds=new Rect(Bounds.Size);
   context.FillRectangle(Brushes.DimGray,bounds);
-  context.Custom(new Tiles.Draw(tiles,bounds,Camera,Scale,W,H));Outline(context);
+  context.Custom(new Tiles.Draw(tiles,bounds,Camera,Scale,W,H,Full?(Doc.PaperVisible?Doc.Paper:0):0xffffffff));Outline(context);
  }
  void Present(long start){
   if(Painter){Doc.Compose();tiles.Update(Doc.Composite);}else tiles.Update(page);UpdatePanel();InvalidateVisual();
   shell?.FrameWork(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
  }
 }
+
 
 
 

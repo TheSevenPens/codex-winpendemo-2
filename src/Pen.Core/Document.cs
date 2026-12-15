@@ -8,7 +8,7 @@ public sealed class Layer(string name,Surface pixels){
  public int Changed;
  public Layer Snapshot()=>(Layer)MemberwiseClone();
 }
-public class Document{
+public partial class Document{
  public readonly int Width,Height;
  public readonly Surface Composite;
  public List<Layer> Layers=[];
@@ -145,5 +145,6 @@ public class Document{
   return result;
  }
 }
+
 
 

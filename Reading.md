@@ -57,3 +57,4 @@ Targeted sections and check tables included. Browser startup, DOM, CDP, web laye
 1. [painting-app-ui/colour-picker.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/painting-app-ui/colour-picker.md)
 1. [painting-app-ui/brush-settings.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/painting-app-ui/brush-settings.md)
 1. [processing-pen-data/pressure-curves/editing-a-curve.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/processing-pen-data/pressure-curves/editing-a-curve.md)
+1. [build-a-pen-windows-app/4-files-and-autosave.md](https://github.com/TheSevenPens/devnotes/blob/e5c4a3aac508e6b1b28c1b0ab35508a032489a0f/docs/build-a-pen-windows-app/4-files-and-autosave.md)

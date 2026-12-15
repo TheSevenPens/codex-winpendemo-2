@@ -52,6 +52,8 @@ public partial class Board{
  
  public new CommandState IsEnabled(string id,object? args=null){
   if(Painter){
+   if(Full&&id is "file.import" or "file.exportOnPaper" or "file.exportTransparent" or "layer.duplicate" or "layer.alphaLock" or "layer.toggleLock" or "layer.toggleVisible")return CommandState.On;
+   if(Full&&id is "edit.clear" or "layer.clear")return Doc.Selected.Visible&&!Doc.Selected.Locked&&!Doc.Selected.AlphaLocked?CommandState.On:CommandState.Off("Check visibility and locks");
    bool? enabled=id switch{"color.swap"=>true,"layer.new"=>true,"layer.delete"=>Doc.Layers.Count>1&&!Doc.Selected.Locked,"edit.undo"=>Doc.Depth>0,"edit.redo"=>Doc.CanRedo,_=>(bool?)null};
    if(enabled!=null)return enabled.Value?CommandState.On:CommandState.Off("No available edit");
   }
@@ -59,6 +61,7 @@ public partial class Board{
   return CommandState.Off("Unavailable at this stage");
  }
  public void Run(string id,object? args=null){
+  if(Full&&id is "file.import" or "file.exportOnPaper" or "file.exportTransparent"){ImageCommand(id);return;}
   if(Full&&ArtistCommand(id))return;
   if(LayerAction(id))return;
   double x=Win==null?0:PixelWidth*.5,y=Win==null?0:PixelHeight*.5;
@@ -101,9 +104,11 @@ public partial class Board{
   if(id=="tool.pan")panHeld=down;
   if(id=="tool.eraser")EraserKey(down);
  }
- public Avalonia.Media.Imaging.Bitmap? Thumbnail(string layerId,int width,int height)=>null;
+ 
  public string Notes()=>"4000 × 3000 px · 8-bit layers. No layered save. Closing loses work. Touch is ignored. No selections, blend modes or transforms.";
 }
+
+
 
 
 
