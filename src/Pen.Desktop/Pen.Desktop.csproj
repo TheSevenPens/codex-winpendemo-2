@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<ItemGroup>
+<ProjectReference Include="../Pen.Core/Pen.Core.csproj" />
+<ProjectReference Include="../Pen.Interaction/Pen.Interaction.csproj" />
+<ProjectReference Include="../Pen.Replay/Pen.Replay.csproj" />
+<ProjectReference Include="../../external/WinPenKit/WinPenKit.Avalonia/WinPenKit.Avalonia.csproj" />
+<ProjectReference Include="../../vendor/windows/reference-shell/src/PenShell.Bench/PenShell.Bench.csproj" />
+<PackageReference Include="Avalonia.Win32" Version="$(AvaloniaVersion)" />
+<PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+<PackageReference Include="Avalonia.HarfBuzz" Version="$(AvaloniaVersion)" />
+<PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+</ItemGroup><ItemGroup>
+<Content Include="../../vendor/painting-app-ui/shell-spec/strokes/*.json;../../tests/recordings/*.csv" Link="recordings/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup></Project>

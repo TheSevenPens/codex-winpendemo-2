@@ -1,0 +1,39 @@
+namespace Ink;
+public class View {
+ public double Zoom=1, Angle, X,Y;
+ public bool MirrorX,MirrorY;
+ public double A=>Math.Cos(Angle*Math.PI/180)*Zoom*(MirrorX?-1:1);
+ public double B=>Math.Sin(Angle*Math.PI/180)*Zoom*(MirrorX?-1:1);
+ public double C=>-Math.Sin(Angle*Math.PI/180)*Zoom*(MirrorY?-1:1);
+ public double D=>Math.Cos(Angle*Math.PI/180)*Zoom*(MirrorY?-1:1);
+ public XY Screen(double x,double y)=>new(A*x+C*y+X,B*x+D*y+Y);
+ public XY Document(double x,double y){
+  x-=X;y-=Y; double det=A*D-B*C;
+  return new((x*D-y*C)/det,(y*A-x*B)/det);
+ }
+ public double? Axis(double? a){
+  if(a==null)return null;
+  var t=a.Value-Angle;
+  if(MirrorX)t=180-t;if(MirrorY)t=-t;
+  return (t%360+360)%360;
+ }
+ public void Fit(double width,double height,int w=4000,int h=3000){
+  Zoom=Math.Min(width/w,height/h); Angle=0;MirrorX=MirrorY=false;
+  X=Math.Round((width-w*Zoom)/2);Y=Math.Round((height-h*Zoom)/2);
+ }
+}
+public class ContactRouter {
+ bool held;
+ public bool Active {get;private set;}
+ public Sample Map(Sample raw,XY origin,View view,bool inside){
+  var p=view.Document(raw.X-origin.X,raw.Y-origin.Y);
+  var down=raw.Pressure>0;
+  var phase=Contact.Hover;
+  if(down&&!held&&inside){Active=true;phase=Contact.Down;}
+  else if(Active){phase=down?Contact.Move:Contact.Up;Active=down;}
+  held=down;
+  return raw with{X=p.X,Y=p.Y,Direction=view.Axis(raw.Direction),Twist=view.Axis(raw.Twist),Phase=phase};
+ }
+ public void Cancel(bool reset=false){Active=false;if(reset)held=false;}
+}
+public static class MappingMath { public static XY Origin(double x,double y,double left,double top,double scale)=>new(x+left*scale,y+top*scale); }
