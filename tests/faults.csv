@@ -7,3 +7,5 @@ drop dirty uploads,App,TileChecks.WP1_PF3
 round document sample coordinates,App,Recordings.Ninety
 round rectangle origin,Core,Geometry.S2
 binary disk,Core,Geometry.S4
+pressure not interpolated between samples,App,BrushTests.B3
+paint the release,Core,Ends.I9

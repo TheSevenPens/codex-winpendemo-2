@@ -27,6 +27,7 @@ public partial class Board{
    try{File.WriteAllText(ApiFile,session!.Api.ToString());}catch(IOException){status.Text="API preference not saved";}catch(UnauthorizedAccessException){status.Text="API preference not saved";}
   };
   brushPicker.ItemsSource=new[]{"Width","Opacity","Tilt direction","Tilt amount","Rotation"};brushPicker.SelectedIndex=0;
+  brushPicker.SelectionChanged+=(_,_)=>{Cancel();ConfigureStroke();};
   var clear=new Button{Content="Clear",Height=30};clear.Click+=(_,_)=>ResetSurface();
   var row=new StackPanel{Orientation=Orientation.Horizontal,Spacing=10,Height=40,Margin=new(10,0)};
   TextBlock Label(string s)=>new(){Text=s,VerticalAlignment=VerticalAlignment.Center};
@@ -48,7 +49,7 @@ public partial class Board{
   return root;
  }
  void ResetSurface(){
-  Cancel();tiles.Dispose();tiles=new();page=new(W,H);stroke=new(page);InvalidateVisual();
+  mouse.Clear();mouseDown=false;Cancel();tiles.Dispose();tiles=new();page=new(W,H);stroke=new(page);ConfigureStroke();InvalidateVisual();
  }
  Sample latest;XY local;
  bool changed,twisted;
@@ -58,7 +59,7 @@ public partial class Board{
   arrivals.Enqueue(Stopwatch.GetTimestamp());
  }
  void UpdatePanel(){
-  if(!Tester||!changed)return;changed=false;
+  if(!Tester||!changed||session==null)return;changed=false;
   while(arrivals.Count>0&&Stopwatch.GetElapsedTime(arrivals.Peek()).TotalSeconds>=1)arrivals.Dequeue();
   void Set(string key,string text)=>values[key].Text=text;
   var s=latest;bool pointer=session?.Api==InputApi.AvaloniaPointer;
@@ -93,3 +94,5 @@ public partial class Board{
   }
  }
 }
+
+

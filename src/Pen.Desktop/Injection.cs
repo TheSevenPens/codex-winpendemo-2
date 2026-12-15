@@ -88,7 +88,7 @@ public partial class Board{
     var points=Enumerable.Range(0,110).Select(i=>new PixelPoint(xs[i%xs.Count],ys[i%ys.Count])).ToArray();
     await Trial("calibrated",points,true);
     await Send(points[^1],Update);
-    var independent=new Surface(W,H);var painter=new Stroke(independent){Size=stroke.Size};
+    var independent=new Surface(W,H);var painter=new Stroke(independent){Settings=stroke.Settings.Copy()};
     foreach(var s in combined)painter.Push(s);
     t.Check("I2.inject",EqualPixels(page,independent)&&combined.Any(s=>s.Phase==Contact.Down),"mapped contact pixels vs core");
    }
@@ -97,5 +97,6 @@ public partial class Board{
   }
  }
 }
+
 
 

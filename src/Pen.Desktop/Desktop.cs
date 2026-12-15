@@ -69,7 +69,7 @@ public partial class Board:Control {
  }
  public Window Create(){
   Win=new Window{Title="Pen · Stage "+Desktop.Stage,Width=960,Height=680,WindowStartupLocation=WindowStartupLocation.CenterScreen};
-  ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
+  AttachMouse();ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
   if(Desktop.Has("--bench")){
    Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage="2A"});
   }else Win.Content=Tester?TesterPanel():BenchPanel();
@@ -91,7 +91,7 @@ public partial class Board:Control {
    if(Bounds.Width<=0||Bounds.Height<=0)return;
    Cancel();
    var grown=page.Width==4000&&page.Height==3000&&Revision==0?new Surface(PixelWidth,PixelHeight):Pixels.Grow(page,PixelWidth,PixelHeight);
-   if(!ReferenceEquals(page,grown)){page=grown;W=page.Width;H=page.Height;stroke=new(page);tiles.Update(page);}
+   if(!ReferenceEquals(page,grown)){page=grown;W=page.Width;H=page.Height;stroke=new(page);ConfigureStroke();tiles.Update(page);}
    Camera=new();InvalidateVisual();return;
   }
   if(Bounds.Width>0){Camera.Fit(Bounds.Width*Scale,Bounds.Height*Scale,W,H);InvalidateVisual();}}
@@ -130,12 +130,13 @@ public partial class Board:Control {
  int frameNumber;
  void Frame(TimeSpan _){
   frameNumber++;
-  queued=false;var start=Stopwatch.GetTimestamp();
+  queued=false;if(session==null||!Win.IsVisible)return;var start=Stopwatch.GetTimestamp();
+  while(mouse.TryDequeue(out var m))Feed(m,default);
   if(session!=null&&session.HasNewData){
    var origin=Origin();int n;
    while((n=session.DrainPoints(buffer))>0)for(int i=0;i<n;i++){
     var pt=buffer[i];near=pt.IsInProximity;
-    if(Win.IsActive)Feed(Recording.ConvertPoint(pt,session.MaxPressure,session.Capabilities,buttons),origin);
+    if(Win.IsActive&&!mouseDown)Feed(Recording.ConvertPoint(pt,session.MaxPressure,session.Capabilities,buttons),origin);
    }
   }
   if(route.Active&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
@@ -199,7 +200,7 @@ public partial class Board:Control {
    var file=Desktop.After("--replay")??Files.First(f=>f.EndsWith("fast-stroke.json"));
    int n=await Play(file);t.Check("Replay",n>0&&Revision>0&&!route.Active,$"{n} samples, {Revision} commits");
    recording=false;
-   var direct=new Surface(W,H);var pen=new Stroke(direct){Size=stroke.Size};
+   var direct=new Surface(W,H);var pen=new Stroke(direct){Settings=stroke.Settings.Copy()};
    foreach(var p in capture)pen.Push(p);
    t.Check("WA3/I2",EqualPixels(page,direct)&&direct.Blocks.Any(b=>b!=null),"direct core vs frame loop");
    Console.WriteLine($"Updated {tiles.Total} display tiles in replay");
@@ -207,7 +208,7 @@ public partial class Board:Control {
   }else{
    var a=Origin();Feed(new(a.X+100,a.Y+100,1,0),a);var started=route.Active;Cancel(true);
    t.Check("Cancel",started&&!route.Active&&Revision==0&&page.Blocks.All(b=>b==null),"discarded");
-   await TestScreen(t);if(Desktop.Has("--profile"))await Profile(t);if(Desktop.Has("--inject"))await Inject(t);
+   await TestScreen(t);if(Tester)TestContacts(t);if(Desktop.Has("--profile"))await Profile(t);if(Desktop.Has("--inject"))await Inject(t);
   }
   var report=t.Format();Console.WriteLine(report);
   var name=Desktop.Has("--profile")?"profile":Desktop.Has("--inject")?"inject":Desktop.Has("--replay")?"replay":"selftest";
@@ -215,6 +216,8 @@ public partial class Board:Control {
   return t.AllPassed?0:1;
  }
 }
+
+
 
 
 

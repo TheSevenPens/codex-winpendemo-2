@@ -1,0 +1,108 @@
+namespace Ink;
+public enum Tip { Fixed, Width, Opacity, Direction, Amount, Rotation, Round, Eraser, Airbrush, Pencil }
+public class BrushSettings{
+ public Tip Tip;
+ public double Size=32,Spacing=.15,Minimum=.1,Opacity=1,Flow=1,Hardness=1;
+ public bool Erase,AlphaLock,FlowMode;
+ public uint Color=0xff66351c;
+ public BrushSettings Copy()=>(BrushSettings)MemberwiseClone();
+}
+public readonly record struct Dab(double X,double Y,double Diameter,double Minor,double Angle,double Alpha);
+public partial class Stroke{
+ public BrushSettings Settings=new();
+ public Action<Dab>? Observe;
+ readonly Dictionary<int,float[]> masks=[];
+ readonly Stack<float[]> pool=[];
+ double remaining;
+ public static double Deposit(double previous,double value,bool flow)=>flow?previous+(1-previous)*value:Math.Max(previous,value);
+ public static Dab Shape(BrushSettings b,Sample p){
+  double d=b.Size;
+  if(b.Tip is Tip.Width or Tip.Round or Tip.Eraser or Tip.Pencil)d*=b.Minimum+(1-b.Minimum)*p.Pressure;
+  double minor=d,angle=0;
+  switch(b.Tip){
+   case Tip.Direction: case Tip.Rotation:minor=d*.28;angle=(b.Tip==Tip.Direction?p.Direction:p.Twist)??0;break;
+   case Tip.Amount:case Tip.Pencil:angle=p.Direction??0;minor=d*.32;d=minor+(d-minor)*Math.Clamp((p.Lean??0)/70,0,1);break;
+  }
+  return new(p.X,p.Y,d,minor,angle,b.Opacity*(b.Tip==Tip.Opacity?p.Pressure:1));
+ }
+ void Dynamic(Sample s){
+  if(s.Phase==Contact.Hover)return;
+  if(s.Phase is Contact.Cancel or Contact.Up){
+#if FAULTS
+   if(Faults.Is("paint the release")&&s.Phase==Contact.Up)Stamp(s);
+#endif
+   foreach(var m in masks.Values)pool.Push(m);
+   masks.Clear();
+   page.Finish(s.Phase==Contact.Cancel);return;
+  }
+  if(s.Phase==Contact.Down){Stamp(s);last=s;return;}
+  double dx=s.X-last.X,dy=s.Y-last.Y,len=Math.Sqrt(dx*dx+dy*dy);
+  double at=remaining;
+  while(at<=len+1e-10&&len>0){
+   double t=Math.Min(1,at/len);
+   var pressure=last.Pressure+(s.Pressure-last.Pressure)*t;
+#if FAULTS
+   if(Faults.Is("pressure not interpolated between samples"))pressure=last.Pressure;
+#endif
+   Stamp(s with{X=last.X+dx*t,Y=last.Y+dy*t,Pressure=pressure});
+   at+=remaining;
+  }
+  remaining=Math.Max(1e-9,at-len);last=s;
+ }
+ void Stamp(Sample s){
+  var dab=Shape(Settings,s);Observe?.Invoke(dab);
+  remaining=Math.Max(.5,dab.Minor*Settings.Spacing);
+  var b=Settings;
+  double rx=dab.Diameter*.5,ry=dab.Minor*.5;if(rx<=0||ry<=0)return;
+  double angle=dab.Angle*Math.PI/180,c=Math.Cos(angle),sn=Math.Sin(angle);
+  double halfW=Math.Sqrt(rx*rx*c*c+ry*ry*sn*sn)+1,halfH=Math.Sqrt(rx*rx*sn*sn+ry*ry*c*c)+1;
+  int left=Math.Max(0,(int)(s.X-halfW)),right=Math.Min(page.Width,(int)Math.Ceiling(s.X+halfW));
+  int top=Math.Max(0,(int)(s.Y-halfH)),bottom=Math.Min(page.Height,(int)Math.Ceiling(s.Y+halfH));
+  uint color=s.Eraser&&!b.Erase?0xff2020e5:b.Color;
+  double invX=1/(rx*rx),invY=1/(ry*ry);
+  bool round=rx==ry,hard=b.Hardness>=1;
+  double inner=Math.Max(0,rx-.5),inner2=inner*inner,outer2=(rx+.5)*(rx+.5);
+  for(int by=top/64;by*64<bottom;by++)for(int bx=left/64;bx*64<right;bx++){
+   int x0=Math.Max(left,bx*64),x1=Math.Min(right,bx*64+64);
+   int y0=Math.Max(top,by*64),y1=Math.Min(bottom,by*64+64);
+   int key=by*page.Cols+bx;
+   if(round){
+    double l=Math.Clamp(s.X,x0,x1)-s.X,h=Math.Clamp(s.Y,y0,y1)-s.Y;
+    if(l*l+h*h>=outer2)continue;
+   }
+   var dest=page.Edit(key);var source=page.Before[key];
+   if(!masks.TryGetValue(key,out var mask)){
+    if(!pool.TryPop(out mask))mask=new float[4096];else Array.Clear(mask);
+    masks.Add(key,mask);
+   }
+   for(int y=y0;y<y1;y++){
+    double dy=y+.5-s.Y,dy2=dy*dy;
+    int index=(y&63)*64+(x0&63);
+    for(int x=x0;x<x1;x++,index++){
+     if(mask[index]>=1)continue;
+     double dx=x+.5-s.X,a;
+     if(round){
+      var dist=dx*dx+dy2;if(dist>=outer2)continue;
+      a=hard?(dist<=inner2?1:Pixels.Disk(dist,rx)):Math.Min(Pixels.Disk(dist,rx),Math.Clamp((1-Math.Sqrt(dist)/rx)/(1-b.Hardness),0,1));
+     }else{
+      double u=dx*c+dy*sn,v=dy*c-dx*sn;
+      double gu=u*invX,gv=v*invY;
+      double q=u*gu+v*gv;
+      if(q>1+2/ry)continue;
+      a=q<.000001?1:Math.Clamp(.5+(1-q)/(2*Math.Sqrt(gu*gu+gv*gv)),0,1);
+      if(!hard)a*=Math.Clamp((1-Math.Sqrt(q))/(1-b.Hardness),0,1);
+     }
+     if(a<=0)continue;
+     var alpha=Deposit(mask[index],a*(b.FlowMode?b.Flow:dab.Alpha),b.FlowMode);
+     if(alpha<=mask[index])continue;
+     mask[index]=(float)alpha;
+     int amount=Pixels.Byte(alpha*(b.FlowMode?dab.Alpha:1));
+     uint old=source?[index]??0;
+     dest[index]=b.Erase?Pixels.Scale(old,255-amount):b.AlphaLock?
+       Pixels.Scale(Pixels.Scale(color,(int)(old>>24)),amount)+Pixels.Scale(old,255-amount):
+       Pixels.Over(Pixels.Scale(color,amount),old);
+    }
+   }
+  }
+ }
+}

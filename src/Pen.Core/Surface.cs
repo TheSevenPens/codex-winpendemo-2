@@ -29,10 +29,11 @@ public sealed class Surface(int width,int height){
   Before.Clear();
  }
 }
-public class Stroke(Surface page){
- public double Size=32;
+public partial class Stroke(Surface page){
+ public double Size{get=>Settings.Size;set=>Settings.Size=value;}
  Sample last;
  public void Push(Sample s){
+  if(Settings.Tip!=Tip.Fixed){Dynamic(s);return;}
   if(s.Phase is Contact.Cancel or Contact.Up){page.Finish(s.Phase==Contact.Cancel);return;}
   if(s.Phase==Contact.Hover)return;
   if(s.Phase==Contact.Down)last=s;
@@ -55,4 +56,5 @@ public class Stroke(Surface page){
   }
  }
 }
+
 
