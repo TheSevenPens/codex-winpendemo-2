@@ -19,6 +19,9 @@ public partial class Board{
   mouse.Enqueue(new(p.Position.X*Scale,p.Position.Y*Scale,up?0:1,e.Timestamp*1000,Pointer:"mouse"));
   if(up){mouseDown=false;e.Pointer.Capture(null);}Wake();
  }
+ internal void DrainMouse(){
+  while(mouse.TryDequeue(out var m))Feed(m,default);
+ }
  void AttachMouse(){
   PointerPressed+=MouseEvent;PointerMoved+=MouseEvent;PointerReleased+=MouseEvent;
   PointerCaptureLost+=(_,_)=>{if(mouseDown)LoseContact();};

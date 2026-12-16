@@ -44,7 +44,8 @@ if(!$Quick){
   Invoke-Checked $exe @('--replay')
   if($Inject){
    Write-Output "Running --inject in Stage $id. Synthetic pen stops on loss of foreground."
-   Invoke-Checked $exe @('--selftest','--inject')
+   if($id -in '2A','2B'){Invoke-Checked $exe @('--selftest','--inject','--auto-input')}
+   else{Invoke-Checked $exe @('--selftest','--inject')}
   }
   if($Gate){Invoke-Checked $exe @('--bench','--gate')}
   elseif($Bench){Invoke-Checked $exe @('--bench')}

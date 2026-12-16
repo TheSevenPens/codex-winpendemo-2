@@ -1,5 +1,7 @@
 # Windows build review · issue 148
 
+> [Manual-use findings](reports/LiveDrawing.md) supersede the readiness conclusions. The ordinary mouse edge path crashed, and a real tablet failed to paint. Check the visible mark and the actual input API on the normal launch before accepting automated results.
+
 > [Follow-up qualification](reports/Continuation.md) records the later fixes, the 60 Hz comparison and the remaining stationary airbrush outlier. The review below describes the original timed build.
 
 [Qualification](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/reports/Qualification.md) · [Launcher](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/LAUNCHER.md) · [Reading order and omissions](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/Reading.md) · [Time log](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/reports/time.csv)

@@ -13,7 +13,7 @@ public partial class Board{
  readonly TextBlock status=new(){Text="No input yet",VerticalAlignment=VerticalAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis};
  static string ApiName(InputApi api)=>api switch{InputApi.WintabDigitizer=>"Wintab (high-res)",InputApi.WintabSystem=>"Wintab",_=>"Avalonia Pointer"};
  InputApi DefaultApi(){
-  if(Desktop.Stage=="0"||Desktop.Has("--bench")||Desktop.Has("--inject")||Desktop.Has("--replay"))return InputApi.AvaloniaPointer;
+  if(Desktop.Stage=="0"||Desktop.Has("--bench")||(Desktop.Has("--inject")&&!Desktop.Has("--auto-input"))||Desktop.Has("--replay"))return InputApi.AvaloniaPointer;
   apis=AvaloniaPenApis.GetAvailable();
   if(File.Exists(ApiFile)&&Enum.TryParse<InputApi>(File.ReadAllText(ApiFile),out var a)&&apis.Contains(a))return a;
   return apis.Contains(InputApi.WintabDigitizer)?InputApi.WintabDigitizer:InputApi.AvaloniaPointer;

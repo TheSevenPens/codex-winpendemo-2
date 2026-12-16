@@ -71,7 +71,7 @@ public partial class Board{
   Paper=new(ToHex(Doc.Paper),Doc.PaperVisible),
   Documents=[new(Manager.Front.Id,"Untitled",Doc.Dirty)],CurrentDocumentId=Manager.Front.Id,
   CurrentLayerId=Doc.Current,Layers=Doc.Layers.AsEnumerable().Reverse().Select(l=>new LayerInfo(l.Id,"paint",l.Name,l.Visible,l.Locked,l.AlphaLocked,l.Opacity,"normal",l.Changed)).ToArray(),
-  Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°{(Camera.MirrorX?" H":"")}{(Camera.MirrorY?" V":"")}",$"{current} {stroke.Size:0} {(stroke.Settings.Erase?"erase":fg)}",Doc.Selected.Name,$"Undo {Doc.Bytes/1048576d:F1} MiB"],
+  Status=[$"{Camera.Zoom:P0}",$"{Camera.Angle}°{(Camera.MirrorX?" H":"")}{(Camera.MirrorY?" V":"")}",$"{current} {stroke.Size:0} {(stroke.Settings.Erase?"erase":fg)}",Doc.Selected.Name,$"Undo {Doc.Bytes/1048576d:F1} MiB",PainterInput],
   Revision=Manager.Documents.Sum(item=>item.Document.Revision)
  };
  bool LayerAction(string id){

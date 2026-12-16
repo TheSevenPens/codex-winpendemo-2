@@ -29,6 +29,16 @@ public class Interactive{
   unsafe{fixed(byte* p=dst)bmp.CopyPixels(new PixelRect(bmp.PixelSize),(nint)p,dst.Length,n);}
   return dst;
  }
+ [AvaloniaFact]public void MousePastEdge()=>With((o,b)=>{
+  var start=o.RectOf(b).Position;
+  o.Window.MouseDown(start+new Point(170,170),MouseButton.Left);
+  for(int x=180;x<=420;x+=10)o.Window.MouseMove(start+new Point(x,170),RawInputModifiers.LeftMouseButton);
+  o.Window.MouseUp(start+new Point(420,170),MouseButton.Left);
+  b.DrainMouse();o.Settle();
+  Assert.Equal(1,b.Doc.Depth);Assert.False(b.HasContact);
+  Assert.NotEqual(0u,b.CurrentSurface.Pixel(300,120));
+  b.Run("edit.undo");Assert.Equal(0u,b.CurrentSurface.Pixel(300,120));
+ });
  [AvaloniaFact]public void C2()=>With((o,b)=>{
   byte[] Patch(){
    b.InvalidateVisual();o.Settle();using var shot=o.Frame();var xy=o.RectOf(b).Position+new Point(170,170);

@@ -1,7 +1,9 @@
 # Pen on Windows
 [Brief](https://github.com/TheSevenPens/devnotes/issues/148) · [reading log](Reading.md) · [checks](tools/run-checks.ps1) · guide e5c4a3aac508e6b1b28c1b0ab35508a032489a0f
 
-Stage tags mark the original milestones. See the [follow-up report](reports/Continuation.md) for the current code, retained failures, native file checks and timing caveats.
+**Physical pen input needs rechecking.** The [live drawing report](reports/LiveDrawing.md) covers the mouse crash and missing pen strokes found after qualification. In 2A and 2B, check the input API in the status bar. Press F8 to switch between Wintab and Avalonia Pointer.
+
+Stage tags mark the original milestones. The [speed results](reports/Continuation.md) below apply to 87b4f70, before the live drawing fixes.
 
 Run `dotnet run -c Release --project src/Pen.App.Stage0`, substituting the stage suffix below. Append `-- --selftest` or `-- --replay [path]`.
 

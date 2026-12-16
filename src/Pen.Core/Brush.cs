@@ -98,6 +98,12 @@ public partial class Stroke{
   double halfW=Math.Sqrt(rx*rx*c*c+ry*ry*sn*sn)+1,halfH=Math.Sqrt(rx*rx*sn*sn+ry*ry*c*c)+1;
   int left=Math.Max(0,(int)(s.X-halfW)),right=Math.Min(page.Width,(int)Math.Ceiling(s.X+halfW));
   int top=Math.Max(0,(int)(s.Y-halfH)),bottom=Math.Min(page.Height,(int)Math.Ceiling(s.Y+halfH));
+  // A captured pointer can cross the page while still over its padded last tile.
+  // Keep spacing above, but never allocate or clamp an empty intersection.
+#if FAULTS
+  if(!Faults.Is("clamp outside final tile"))
+#endif
+  if(left>=right||top>=bottom)return;
 
 #if FAULTS
   if(Faults.Is("eraser bit ignored"))s=s with{Eraser=false};

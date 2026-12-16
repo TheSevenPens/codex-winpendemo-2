@@ -71,13 +71,14 @@ public partial class Board:Control {
  }
  public Window Create(){
   Win=new Window{Title="Pen · Stage "+Desktop.Stage,Width=960,Height=680,WindowStartupLocation=WindowStartupLocation.CenterScreen};
-  PointerExited+=(_,_)=>{hover=null;InvalidateVisual();};AttachMouse();ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
+  PointerExited+=(_,_)=>{hover=null;InvalidateVisual();};ClipToBounds=true;Cursor=new(StandardCursorType.Cross);
   if(Painter||Desktop.Has("--bench")){
    Win.Width=1240;Win.Height=800;Win.Content=new PenShell.ShellView(this,new(){Stage=Painter?Version:"2A",Prefs=new PenShell.Prefs(Desktop.Args.Length==0?Path.Combine(AppContext.BaseDirectory,"prefs.json"):null)});
   }else Win.Content=Tester?TesterPanel():BenchPanel();
   if(Full&&!Desktop.Args.Any(x=>x is "--bench" or "--selftest" or "--profile" or "--replay" or "--inject"))GuardClose();
   Win32Properties.AddWndProcHookCallback(Win,TabletGestures.Hook);
   Win.Opened+=(_,_)=>StartInput();
+  if(Painter)Win.AddHandler(KeyDownEvent,SelectPainterInput,Avalonia.Interactivity.RoutingStrategies.Tunnel);
   Win.AddHandler(PointerMovedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.AddHandler(PointerPressedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
   Win.AddHandler(PointerReleasedEvent,Signal,Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
@@ -120,18 +121,27 @@ public partial class Board:Control {
   row.Children.Add(select);row.Children.Add(play);row.Children.Add(record);row.Children.Add(info);
   DockPanel.SetDock(row,Dock.Top);dock.Children.Add(row);dock.Children.Add(this);return dock;
  }
- void Stop(){Cancel(true);poll?.Cancel();session?.Stop();session?.Dispose();session=null;}
+ void Stop(){
+  Cancel(true);ClearPending();poll?.Cancel();poll?.Dispose();poll=null;
+  standby?.Dispose();standby=null;session?.Dispose();session=null;automaticFallback=false;
+ }
  public void Switch(InputApi api){
   Stop();
   session=api==InputApi.AvaloniaPointer?new AvaloniaPointerSession(Win):PenSessionFactory.Create(api);
   string? error=session.Start(Win.TryGetPlatformHandle()!.Handle);
   if(error!=null){if(api!=InputApi.AvaloniaPointer)Switch(InputApi.AvaloniaPointer);Message=error;status.Text="Wintab: no driver · "+error;return;}
   if(Tester){values["API"].Text=ApiName(api);arrivals.Clear();twisted=false;}
-  poll=new();Watch(session,poll.Token);
+  PreparePainterInput();poll=new();Watch(session,poll.Token);
  }
  async void Watch(IPenSession input,CancellationToken token){
   if(input.Api==InputApi.AvaloniaPointer)return;
+  var heartbeat=Stopwatch.GetTimestamp();
   try{while(!token.IsCancellationRequested){
+   // Wintab checks for a lost driver context in DrainPoints, even when
+   // it has stopped reporting packets. Leave every pending sample queued.
+   if(Win.IsActive&&Stopwatch.GetElapsedTime(heartbeat).TotalSeconds>=1){
+    input.DrainPoints(Span<PenPoint>.Empty);heartbeat=Stopwatch.GetTimestamp();
+   }
    if(input.HasNewData||route.Active)Wake();
    await Task.Delay(4,token);
   }}catch(OperationCanceledException){}
@@ -151,19 +161,20 @@ public partial class Board:Control {
  void Frame(TimeSpan _){
   frameNumber++;sampleFrames?.Add(Stopwatch.GetTimestamp());
   queued=false;if(session==null||!Win.IsVisible)return;var start=Stopwatch.GetTimestamp();
-  while(mouse.TryDequeue(out var m))Feed(m,default);
-  if(session!=null&&session.HasNewData){
+  DrainMouse();
+  if(session.HasNewData){
    var origin=Origin();int n;
    while((n=session.DrainPoints(buffer))>0)for(int i=0;i<n;i++){
     var pt=buffer[i];near=pt.IsInProximity;
     if(Win.IsActive&&!mouseDown){
+     if(standby!=null&&pt.Pressure>0)NativeContact();
      Feed(Recording.ConvertPoint(pt,session.MaxPressure,session.Capabilities,buttons),origin);
      if(!near&&session.Api!=InputApi.AvaloniaPointer)hover=null;
     }
    }
   }
-  Spray();
-  if(route.Active&&!stroke.Spraying&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
+  ConsiderPointer();Spray();
+  if(route.Active&&!mouseDown&&!stroke.Spraying&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
   Present(start);
   // A short grace period bridges uneven hover deliveries. Stop within a few
   // frames of the last motion. After lift allow time for the next stroke.
@@ -193,6 +204,7 @@ public partial class Board:Control {
  }
 
  public void Cancel(bool reset=false){
+  ClearPending();
   if(route.Active){
    var cancel=new Sample(0,0,0,capture.Count==0?0:capture[^1].Us,Phase:Contact.Cancel);
    if(recording)capture.Add(cancel);Process(cancel);Wake();

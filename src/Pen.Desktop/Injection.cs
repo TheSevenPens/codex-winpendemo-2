@@ -27,7 +27,8 @@ public partial class Board{
   Console.WriteLine("--inject: synthetic pen on this canvas only. Changing foreground stops the test.");
   await Task.Delay(800);
   if(!ScreenCheck.InFront(Win))throw new ScreenCheck.Covered();
-  Switch(InputApi.AvaloniaPointer);
+  if(!Desktop.Has("--auto-input"))Switch(InputApi.AvaloniaPointer);
+  var initialApi=session!.Api;
   var origin=Origin();var bounds=Bounds;
   var hwnd=Win.TryGetPlatformHandle()!.Handle;
   int left=GetSystemMetrics(76),top=GetSystemMetrics(77);
@@ -73,6 +74,22 @@ public partial class Board{
   try{
    injecting=recording=true;
    await Trial("arbitrary",Enumerable.Range(0,110).Select(i=>new PixelPoint(mid.X-330+i*6,mid.Y-220+i*3)).ToArray(),false);
+   if(Painter&&Desktop.Has("--auto-input"))t.Check("LiveInput",session!.Api==InputApi.AvaloniaPointer&&
+    (initialApi==InputApi.AvaloniaPointer||automaticFallback),$"{initialApi} -> {session.Api}, fallback={automaticFallback}");
+   if(Painter){
+    // Inspect actual displayed pixels well away from the end-of-stroke outline.
+    await Send(new PixelPoint(mid.X,mid.Y-360),Range|Update);
+    await Task.Delay(200);
+    var shot=await CanvasShot();int matches=0,stored=0;
+    for(int i=15;i<95;i++){
+     int x=mid.X-330+i*6-(int)Math.Round(origin.X),y=mid.Y-220+i*3-(int)Math.Round(origin.Y);
+     var doc=Camera.Document(x+.5,y+.5);
+     if(page.Pixel((int)doc.X,(int)doc.Y)==0xff66351c)stored++;
+     if((shot[y*PixelWidth+x]&0xffffff)==0x1c3566)matches++;
+     else Console.WriteLine($"Ink mismatch {i} host {x},{y} doc {Camera.Document(x+.5,y+.5)} RGB {shot[y*PixelWidth+x]&0xffffff:x6}");
+    }
+    t.Check("VisibleInk",matches==80&&stored==80,$"brush color at {matches}/80 screen locations and {stored}/80 layer pixels");
+   }
    var xs=new List<int>();var ys=new List<int>();
    for(int i=0;i<150;i++){
     var a=new PixelPoint(mid.X-300+4*i,mid.Y-225+3*i);

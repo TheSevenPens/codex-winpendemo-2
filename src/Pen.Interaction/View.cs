@@ -37,11 +37,7 @@ public class ContactRouter {
  public Sample Map(Sample raw,XY origin,View view,bool inside){
   #if FAULTS
   if(InputFaults.IgnoreOffset)origin=default;
-  if(Faults.Is("touch accepted"))
-#if FAULTS
-  if(Faults.Is("any accepted pointer can take over during a stroke"))owner=null;
-#endif
-  if(raw.Pointer=="touch")raw=raw with{Pointer="pen"};
+  if(Faults.Is("touch accepted")&&raw.Pointer=="touch")raw=raw with{Pointer="pen"};
   if(Faults.Is("any accepted pointer can take over during a stroke"))owner=null;
 #endif
   if(raw.Pointer=="touch"||owner!=null&&owner!=raw.Pointer)return raw with{Phase=Contact.Hover};
