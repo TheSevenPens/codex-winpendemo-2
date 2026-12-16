@@ -1,5 +1,7 @@
 # Performance
 
+[New foreground measurements and supplemental workloads](Continuation.md). The following tables describe the first run.
+
 [All judged segments](speed.csv) · [Raw benchmark reports](../bench-results)
 
 Windows 11 build 26200 x64, NVIDIA GeForce RTX 3060, driver 32.0.16.1088, 3840 × 2160 display at 225%, Windows video controller reports 59 Hz. Release .NET 11, Avalonia 12.1.2. Fixed replay uses Avalonia Pointer through WinPenKit. The raw result's graphics backend is authoritative for the selected path.
@@ -11,7 +13,7 @@ Windows 11 build 26200 x64, NVIDIA GeForce RTX 3060, driver 32.0.16.1088, 3840 �
 
 The [cached WGL gate](../bench-results/0-20261215-123940-wgl.json) passed 35/35 with zero runner late intervals, a 36.16 ms maximum gap, 0.80 ms worst work p95, 0.32 ms worst lift and 90 commits. All 40 segments exceeded the monitor threshold at least once.
 
-The CSV includes short diagnostic runs as well. Regenerate with `pwsh -File tools/speed-log.ps1`. Each segment links back by file, workload and trial number to the heap readings, stroke proofs, per-second work means and individual late intervals. Warmups stay in JSON only. The benchmark measures the median period of 90 idle callbacks for each new window, but persists only the first. That median can exceed 30 ms. Compare the independent DisplayGap column, which flags **any** segment with a maximum over 1500/59 ms. A segment count is a lower bound on misses, not a count of late frames. The supplied JSON does not retain all interval samples. Both initial gates had at least one such gap in every judged segment. This limits confidence even where the runner passes.
+The CSV includes short diagnostic runs as well. Regenerate with `pwsh -File tools/speed-log.ps1`. Each segment links back by file, workload and trial number to the heap readings, stroke proofs, per-second work means and individual late intervals. Warmups stay in JSON only. The benchmark measures the median period of 90 idle callbacks for each new window, but persists only the first. That median can exceed 30 ms. Compare the independent DisplayGap column, which flags **any** segment with a maximum over 1500/59 ms for the original run or 1500 / primaryHz in newer files. A segment count is a lower bound on misses, not a count of late frames. The supplied JSON does not retain all interval samples. Both initial gates had at least one such gap in every judged segment. This limits confidence even where the runner passes.
 
 ## Cache and attribution
 

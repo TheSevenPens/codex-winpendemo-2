@@ -1,4 +1,6 @@
-# Windows qualification · 15 December 2026
+# Original Windows qualification · 15 December 2026
+
+[Follow-up qualification](Continuation.md) covers the later code and the gaps listed here. This page retains the original measurements.
 
 [Launcher](../LAUNCHER.md) · [build and mutations](final/automated.txt) · [check index](checks.md) · [evaluation](Evaluation.md) · [machine and earlier runs](Performance.md)
 

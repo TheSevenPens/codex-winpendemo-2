@@ -2,6 +2,7 @@ param([double]$Hz=59)
 Set-Location "$PSScriptRoot/.."
 $rows=foreach($file in Get-ChildItem bench-results/*.json | Sort-Object Name){
  $r=Get-Content $file -Raw | ConvertFrom-Json
+ $displayHz=if($r.observations.primaryHz){[double]$r.observations.primaryHz}else{$Hz}
  foreach($w in $r.workloads){
   foreach($trial in $w.trials){
    foreach($seg in $trial.segments){
@@ -13,7 +14,10 @@ $rows=foreach($file in Get-ChildItem bench-results/*.json | Sort-Object Name){
      WorstSecond=($seg.appWork.secondMeans|Measure-Object -Maximum).Maximum
      UpMs=($seg.strokes.penUpMs|Measure-Object -Maximum).Maximum
      Commits=($seg.strokes.proof.revisionStep|Measure-Object -Sum).Sum
-     BenchPass=$seg.passed;DisplayGap=($seg.intervals.max -gt 1500/$Hz)
+     BenchPass=$seg.passed;DisplayGap=($seg.intervals.max -gt 1500/$displayHz)
+     DisplayHz=$displayHz;DisplayLimitMs=1500/$displayHz;Variant=$r.observations.variant
+     FocusExceptions=$r.observations.notForegroundAtOpenOrDeactivated;Tracing=$r.observations.tracing
+     Brush=$seg.brush;Size=$seg.size;Failures=($seg.failures -join ' / ')
     }
    }
   }
@@ -27,4 +31,3 @@ $rows | Group-Object File | ForEach-Object {
   Gap=($g.GapMs|Measure-Object -Maximum).Maximum;Work95=($g.Work95ms|Measure-Object -Maximum).Maximum
   Up=($g.UpMs|Measure-Object -Maximum).Maximum;Commits=($g.Commits|Measure-Object -Sum).Sum}
 } | Format-Table -AutoSize
-

@@ -1,5 +1,7 @@
 # Windows build review · issue 148
 
+> [Follow-up qualification](reports/Continuation.md) records the later fixes, the 60 Hz comparison and the remaining stationary airbrush outlier. The review below describes the original timed build.
+
 [Qualification](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/reports/Qualification.md) · [Launcher](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/LAUNCHER.md) · [Reading order and omissions](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/Reading.md) · [Time log](https://github.com/TheSevenPens/codex-winpendemo-2/blob/main/reports/time.csv)
 
 The guide got me from recorded samples to a usable Windows sketch-to-ink workflow. The biggest unresolved question is what the speed pass proves. A 38.83 ms callback gap passed on a display reporting 59 Hz. Keep the app as a candidate pending measurement and real-pen checks.

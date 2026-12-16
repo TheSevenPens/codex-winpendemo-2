@@ -1,0 +1,11 @@
+PASS  fastFit     trial 1/1  interval p95 17 ms, late 0, app work p95 3.28 ms, pen-up max 1.55 ms
+PASS  fast200     trial 1/1  interval p95 17.02 ms, late 0, app work p95 0.43 ms, pen-up max 0.54 ms
+PASS  withoutThumbsFit trial 1/1  interval p95 17.03 ms, late 0, app work p95 1.2 ms, pen-up max 0.44 ms
+PASS  withoutThumbs200 trial 1/1  interval p95 16.77 ms, late 0, app work p95 0.42 ms, pen-up max 0.39 ms
+PASS  importFit   trial 1/1  interval p95 17.19 ms, late 0, app work p95 1.32 ms, pen-up max 1.06 ms
+PASS  import200   trial 1/1  interval p95 17.01 ms, late 0, app work p95 0.66 ms, pen-up max 9.41 ms
+PASS  pencilUpright trial 1/1  interval p95 16.85 ms, late 0, app work p95 3.36 ms, pen-up max 1.87 ms
+PASS  pencilLean65 trial 1/1  interval p95 16.8 ms, late 0, app work p95 3.8 ms, pen-up max 1.07 ms
+PASS  longTaper   trial 1/1  interval p95 16.79 ms, late 0, app work p95 1.1 ms, pen-up max 8.34 ms
+PASS  heldSpray   trial 1/1  interval p95 16.83 ms, late 0, app work p95 1.89 ms, pen-up max 0.71 ms
+bench-results/2B-20261215-165853-wgl.json

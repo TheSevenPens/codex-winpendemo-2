@@ -1,0 +1,3 @@
+PASS  fastFit     trial 1/1  interval p95 16.81 ms, late 0, app work p95 2.26 ms, pen-up max 0.54 ms
+PASS  fast200     trial 1/1  interval p95 16.83 ms, late 0, app work p95 0.14 ms, pen-up max 0.06 ms
+bench-results/2A-20261215-165841-wgl.json
