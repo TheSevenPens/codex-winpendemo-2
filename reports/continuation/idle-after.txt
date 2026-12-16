@@ -1,0 +1,38 @@
+SELFTEST Pen 1
+[PASS] L0.dpi-awareness          PerMonitorV2
+[PASS] L0.window-placement       client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query          answered 0x19, expected 0x19
+[PASS] L0.scale                  2.25x
+[PASS] Cancel                    discarded
+[PASS] L1.surface-physical       bitmap 1575x1440, expected 1575x1440 (= ceil(700x640 logical x 2.25))
+[PASS] L1.surface-alignment      origin 840.00,376.00px
+[PASS] L1.presentation-1to1      bitmap 1575x1440 presented at 1575.0x1440.0 device px
+[PASS] L2.recording-subpixel     0.0% of 480 recorded points are on whole pixels
+[PASS] L3.conversion-snap        0.0% of converted points land on whole device pixels
+[PASS] L3.conversion-lossless    mean turn angle in 0.74 deg, out 0.74 deg (delta 0.00)
+[PASS] L3.origin-tracks-window   moved 37,23px; conversion followed
+[PASS] L1.presentation-sampling  markers 393x360 surface px apart appeared 393.0x360.0 device px apart (x 1.000, y 1.000; 1296/1296 px matched, 1296 drawn)
+[PASS] D2                        128 square checkerboard at one device pixel
+[PASS] V9                        0 mismatches in 300 x 200 with one-pixel border
+[PASS] WI4                       dock entry ignored, canvas exit retained
+[PASS] I6/I7                     cancelled on switch
+[PASS] WI5                       WintabDigitizer -> AvaloniaPointer
+[PASS] I9                        no tail
+[PASS] I8                        two contacts with barrel held
+[PASS] I13                       eraser red
+[PASS] I10                       clear mid contact
+[PASS] Graph                     one per sample
+[PASS] I11                       exit hides outline
+[PASS] Layout                    Light canvas 0, 40, 700, 640 chart bottom 604.4
+[PASS] Layout                    Dark canvas 0, 40, 700, 640 chart bottom 604.4
+[PASS] WP8                       Fit contact n=95 median=0.117 ms p95=0.363 max=4.655, uploads=146
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       Fit hover n=94 median=0.043 ms p95=0.049 max=0.060, uploads=0
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       200% contact n=96 median=0.096 ms p95=0.173 max=0.360, uploads=123
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       200% hover n=94 median=0.030 ms p95=0.035 max=0.061, uploads=0
+[PASS] WP1                       uploads follow contact
+[PASS] WP3                       0 application frame callbacks during 1100 ms idle after 100 ms settle
+RESULT 35/35 passed
+

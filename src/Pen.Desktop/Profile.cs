@@ -44,7 +44,7 @@ public partial class Board{
       var start=Stopwatch.GetTimestamp();
       double x=PixelWidth*(.15+.7*i/100),y=PixelHeight*(.5+.22*Math.Sin(.12*i));
       Feed(new(x,y,paint&&i<99?.8:0,i*16667),default);
-      Present(start);next.SetResult();
+      Present(start);if(!paint&&i==99)Wake();next.SetResult();
      });
      await next.Task;
     }
@@ -56,6 +56,6 @@ public partial class Board{
    }
   }
   var marker=frameNumber;await Task.Delay(1100);
-  t.Check("WP3",frameNumber==marker,"no application frame callbacks in idle second");
+  t.Check("WP3",frameNumber==marker,$"{frameNumber-marker} application frame callbacks during 1100 ms idle after 100 ms settle");
  }
 }

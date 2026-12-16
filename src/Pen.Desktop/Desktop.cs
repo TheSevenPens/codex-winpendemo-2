@@ -147,7 +147,7 @@ public partial class Board:Control {
  }
  void Wake(){if(!queued){queued=true;Win.RequestAnimationFrame(Frame);}}
  int frameNumber;
- long lastMotion;
+ long lastMotion,lastRelease;
  void Frame(TimeSpan _){
   frameNumber++;sampleFrames?.Add(Stopwatch.GetTimestamp());
   queued=false;if(session==null||!Win.IsVisible)return;var start=Stopwatch.GetTimestamp();
@@ -165,9 +165,10 @@ public partial class Board:Control {
   Spray();
   if(route.Active&&!stroke.Spraying&&Stopwatch.GetElapsedTime(last).TotalMilliseconds>500)Cancel(true);
   Present(start);
-  // Keep a short presentation tail through motion as well as release.
-  // A gap in hover delivery must not switch the compositor to idle cadence.
-  if(route.Active||Stopwatch.GetElapsedTime(lastMotion).TotalMilliseconds<350)Wake();
+  // A short grace period bridges uneven hover deliveries. Stop within a few
+  // frames of the last motion. After lift allow time for the next stroke.
+  if(route.Active||Stopwatch.GetElapsedTime(lastMotion).TotalMilliseconds<40||
+     Stopwatch.GetElapsedTime(lastRelease).TotalMilliseconds<350)Wake();
  }
  public void Feed(Sample raw,XY origin){
 
@@ -186,7 +187,8 @@ public partial class Board:Control {
   Process(s);
  }
  void Process(Sample s){
-  if(s.Phase is Contact.Hover or Contact.Up)lastMotion=Stopwatch.GetTimestamp();
+  if(s.Phase==Contact.Hover)lastMotion=Stopwatch.GetTimestamp();
+  if(s.Phase==Contact.Up)lastRelease=Stopwatch.GetTimestamp();
   if(Painter){Paint(s);return;}stroke.Push(s);if(s.Phase==Contact.Up)Revision++;
  }
 

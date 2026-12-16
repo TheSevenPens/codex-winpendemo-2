@@ -1,0 +1,471 @@
+Release checks 2026-12-15T15:45:20.1933364-08:00
+  Determining projects to restore...
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Core\Pen.Core.csproj (in 90 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Interaction\Pen.Interaction.csproj (in 91 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Replay\Pen.Replay.csproj (in 111 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\external\WinPenKit\WinPenKit\WinPenKit.csproj (in 104 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\PenShell.csproj (in 481 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\external\WinPenKit\WinPenKit.Avalonia\WinPenKit.Avalonia.csproj (in 476 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Bench\PenShell.Bench.csproj (in 464 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\PenShell.Conformance.csproj (in 543 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Desktop\Pen.Desktop.csproj (in 558 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage2B\Pen.App.Stage2B.csproj (in 554 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage2A\Pen.App.Stage2A.csproj (in 542 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage0\Pen.App.Stage0.csproj (in 562 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage1\Pen.App.Stage1.csproj (in 572 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Interaction.Tests\Pen.Interaction.Tests.csproj (in 585 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Core.Tests\Pen.Core.Tests.csproj (in 593 ms).
+  Restored C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.App.Tests\Pen.App.Tests.csproj (in 527 ms).
+  Pen.Core -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Core\bin\Release\net11.0-windows\Pen.Core.dll
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\ShellView.cs(499,72): warning CS0618: 'TextBox.Watermark' is obsolete: 'Use PlaceholderText instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\PenShell.csproj]
+  PenShell -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\bin\Release\net11.0-windows\PenShell.dll
+  WinPenKit -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\external\WinPenKit\WinPenKit\bin\Release\net10.0-windows\WinPenKit.dll
+  Pen.Interaction -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Interaction\bin\Release\net11.0-windows\Pen.Interaction.dll
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\Opened.cs(52,111): warning CS0618: 'Bitmap.Save(string, int?)' is obsolete: 'Use the overload accepting BitmapEncoderOptions instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\PenShell.Conformance.csproj]
+  WinPenKit.Avalonia -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\external\WinPenKit\WinPenKit.Avalonia\bin\Release\net10.0-windows\WinPenKit.Avalonia.dll
+  Pen.Core.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Core.Tests\bin\Release\net11.0-windows\Pen.Core.Tests.dll
+  PenShell.Conformance -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\bin\Release\net11.0-windows\PenShell.Conformance.dll
+  PenShell.Bench -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Bench\bin\Release\net11.0-windows\PenShell.Bench.dll
+  Pen.Replay -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Replay\bin\Release\net11.0-windows\Pen.Replay.dll
+  Pen.Interaction.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Interaction.Tests\bin\Release\net11.0-windows\Pen.Interaction.Tests.dll
+  Pen.Desktop -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Desktop\bin\Release\net11.0-windows\Pen.Desktop.dll
+  Pen.App.Stage2B -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage2B\bin\Release\net11.0-windows\Pen.App.Stage2B.dll
+  Pen.App.Stage0 -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage0\bin\Release\net11.0-windows\Pen.App.Stage0.dll
+  Pen.App.Stage2A -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage2A\bin\Release\net11.0-windows\Pen.App.Stage2A.dll
+  Pen.App.Stage1 -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage1\bin\Release\net11.0-windows\Pen.App.Stage1.dll
+  Pen.App.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.App.Tests\bin\Release\net11.0-windows\Pen.App.Tests.dll
+
+Build succeeded.
+
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\ShellView.cs(499,72): warning CS0618: 'TextBox.Watermark' is obsolete: 'Use PlaceholderText instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\PenShell.csproj]
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\Opened.cs(52,111): warning CS0618: 'Bitmap.Save(string, int?)' is obsolete: 'Use the overload accepting BitmapEncoderOptions instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\PenShell.Conformance.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.44
+Test run for C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Core.Tests\bin\Release\net11.0-windows\Pen.Core.Tests.dll (.NETCoreApp,Version=v11.0)
+Test run for C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.App.Tests\bin\Release\net11.0-windows\Pen.App.Tests.dll (.NETCoreApp,Version=v11.0)
+Test run for C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Interaction.Tests\bin\Release\net11.0-windows\Pen.Interaction.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    83, Skipped:     0, Total:    83, Duration: 260 ms - Pen.Interaction.Tests.dll (net11.0)
+
+Passed!  - Failed:     0, Passed:    39, Skipped:     0, Total:    39, Duration: 301 ms - Pen.Core.Tests.dll (net11.0)
+
+Passed!  - Failed:     0, Passed:   137, Skipped:     0, Total:   137, Duration: 16 s - Pen.App.Tests.dll (net11.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  WinPenKit -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\external\WinPenKit\WinPenKit\bin\Faults\net10.0-windows\WinPenKit.dll
+  Pen.Core -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Core\bin\Faults\net11.0-windows\Pen.Core.dll
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\ShellView.cs(499,72): warning CS0618: 'TextBox.Watermark' is obsolete: 'Use PlaceholderText instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\PenShell.csproj]
+  PenShell -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\bin\Faults\net11.0-windows\PenShell.dll
+  Pen.Interaction -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Interaction\bin\Faults\net11.0-windows\Pen.Interaction.dll
+  PenShell.Bench -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Bench\bin\Faults\net11.0-windows\PenShell.Bench.dll
+  WinPenKit.Avalonia -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\external\WinPenKit\WinPenKit.Avalonia\bin\Faults\net10.0-windows\WinPenKit.Avalonia.dll
+  Pen.Replay -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Replay\bin\Faults\net11.0-windows\Pen.Replay.dll
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\Opened.cs(52,111): warning CS0618: 'Bitmap.Save(string, int?)' is obsolete: 'Use the overload accepting BitmapEncoderOptions instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\PenShell.Conformance.csproj]
+  PenShell.Conformance -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\bin\Faults\net11.0-windows\PenShell.Conformance.dll
+  Pen.Core.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Core.Tests\bin\Faults\net11.0-windows\Pen.Core.Tests.dll
+  Pen.Interaction.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.Interaction.Tests\bin\Faults\net11.0-windows\Pen.Interaction.Tests.dll
+  Pen.Desktop -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.Desktop\bin\Faults\net11.0-windows\Pen.Desktop.dll
+  Pen.App.Stage2B -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage2B\bin\Faults\net11.0-windows\Pen.App.Stage2B.dll
+  Pen.App.Stage2A -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage2A\bin\Faults\net11.0-windows\Pen.App.Stage2A.dll
+  Pen.App.Stage1 -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage1\bin\Faults\net11.0-windows\Pen.App.Stage1.dll
+  Pen.App.Stage0 -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage0\bin\Faults\net11.0-windows\Pen.App.Stage0.dll
+  Pen.App.Tests -> C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\tests\Pen.App.Tests\bin\Faults\net11.0-windows\Pen.App.Tests.dll
+
+Build succeeded.
+
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\ShellView.cs(499,72): warning CS0618: 'TextBox.Watermark' is obsolete: 'Use PlaceholderText instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell\PenShell.csproj]
+C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\Opened.cs(52,111): warning CS0618: 'Bitmap.Save(string, int?)' is obsolete: 'Use the overload accepting BitmapEncoderOptions instead.' [C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\vendor\windows\reference-shell\src\PenShell.Conformance\PenShell.Conformance.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.92
+Fault timestamps rounded on save -> Recordings.R1 caught=True
+Fault pressure maximum ignored -> Recordings.R2 caught=True
+Fault mapping ignores the canvas offset in both directions -> Mapping.WorkedExample caught=True
+Fault a cancelled stroke is committed -> Raster.CancelRestoresEveryBlock caught=True
+Fault drop dirty uploads -> TileChecks.WP1_PF3 caught=True
+Fault round document sample coordinates -> Recordings.Ninety caught=True
+Fault round rectangle origin -> Geometry.S2 caught=True
+Fault binary disk -> Geometry.S4 caught=True
+Fault pressure not interpolated between samples -> BrushTests.B3 caught=True
+Fault the release sample is always drawn -> Ends.I9 caught=True
+Fault ignore pressure curve -> PressureCases.Q6_T5 caught=True
+Fault smoothing strength ignored -> Pipeline.Q2 caught=True
+Fault no catch-up when the pen lifts -> PressureCases.Q4 caught=True
+Fault redraw whole taper -> PressureCases.Q5 caught=True
+Fault undo does not restore pixels -> Layers.L4 caught=True
+Fault unbounded history -> History.L7 caught=True
+Fault layer opacity ignored when compositing -> Layers.L1 caught=True
+Fault document not grown when the canvas grows -> Geometry.D5 caught=True
+Fault zoom and rotate about the cursor without moving the pan -> ViewReference.V2 caught=True
+Fault tilt direction not turned by the view rotation -> ViewReference.V6 caught=True
+Fault no pressure fallback: a tip touching with only the barrel bit is not contact -> Contacts.WI4_I8_I9 caught=True
+Fault ignore dock ownership -> Contacts.WI4_I8_I9 caught=True
+Fault reset spacing -> BrushTests.B1_B2_B7 caught=True
+Fault stroke blend adds dabs source-over instead of keeping the maximum -> BrushReference.B9 caught=True
+Fault preview adds undo -> PreviewTests.T6 caught=True
+Fault flatten transparency -> ImageTests.T4 caught=True
+Fault duplicate shares pixels -> ImageTests.LM1_LM2_LM3_LM4 caught=True
+Fault forget favorites -> Workflow.K5_Pins caught=True
+Fault Alt does not pick a color -> Artist.T3 caught=True
+Fault a failed undo leaves the step half done -> Recovery.AR5 caught=True
+Fault screen to document inverts the wrong matrix entry -> ViewReference.V1 caught=True
+Fault the view drawn with zoom and pan only, ignoring rotation and flip -> ProjectView.V3 caught=True
+Fault pan not rounded and smoothing on at 100% -> ViewReference.V4 caught=True
+Fault pen positions not mapped through the view -> ViewReference.V7 caught=True
+Fault rotation angle not kept between -180° and 180° -> ViewReference.V11 caught=True
+Fault top-to-bottom mirroring ignored when mapping -> ViewReference.V12 caught=True
+Fault the picture slides when the view changes size -> ProjectView.V13 caught=True
+Fault touch accepted -> Interactive.I4 caught=True
+Fault any accepted pointer can take over during a stroke -> Interactive.I5 caught=True
+Fault hovering locks ownership (the bug found with a real pen) -> Interactive.I12 caught=True
+Fault lost pointer capture not handled -> Interactive.I7 caught=True
+Fault Clear does not cancel the stroke in progress -> Interactive.I10 caught=True
+Fault pointerleave not handled -> Interactive.I11 caught=True
+Fault eraser bit ignored -> Interactive.I13 caught=True
+Fault missing hover outline -> Interactive.C2 caught=True
+Fault a hidden paper still drawn, with no checkerboard -> Interactive.LP1 caught=True
+Fault tool logic in the shell: the tablet erases with a tap of its own instead of the interaction model's eraser -> Architecture.AR1 caught=True
+Fault a widget that keeps its own copy of the brush size -> Architecture.AR4 caught=True
+Fault the eraser end switches to the eraser brush for good -> Interactive.T5 caught=True
+Fault one pressure curve shared by every brush -> Interactive.T5 caught=True
+Fault stale layer thumbnail -> Interactive.LM1 caught=True
+Fault ignore layer lock -> Interactive.LM3 caught=True
+Fault ignore alpha lock -> Interactive.LM4 caught=True
+Fault curve nodes allowed to cross -> Commands.T6 caught=True
+Fault ring has red at noon -> PaletteTests.K4 caught=True
+Fault short hex ignored -> PaletteTests.K3 caught=True
+Fault a modifier held as one flag, so any source releasing it releases it for all -> Architecture.AR3 caught=True
+Fault the interaction model reading the keyboard itself -> ViewReference.AR2 caught=True
+Fault a zoom ladder without exactly 100% -> ViewReference.V10 caught=True
+Fault smoothing always on, even zoomed in -> ViewReference.V5 caught=True
+Fault a long input gap stamps an extra, larger dab -> BrushReference.B4 caught=True
+Fault no width floor -> BrushReference.B5 caught=True
+Fault dabs spaced three diameters apart -> BrushTests.B6 caught=True
+Fault repeat stationary dabs -> BrushReference.B7 caught=True
+Fault ignore flow -> BrushReference.B8 caught=True
+Fault the pencil ignores how far the pen leans -> Tools.T2 caught=True
+Fault airbrush rate ignored -> BrushReference.B10 caught=True
+Fault the airbrush only adds dabs when samples arrive -> Tools.T1 caught=True
+Fault the airbrush sprays while held still by default -> Tools.T1 caught=True
+Fault anti-aliasing None treated as the default soft edge -> Tools.AA1 caught=True
+Fault every anti-aliasing level gives the same edge -> Tools.AA2 caught=True
+Fault the eraser paints instead of removing paint -> Layers.L2 caught=True
+Fault no dead zone -> Pipeline.Q1 caught=True
+Fault dabs at the start spaced for full width, ignoring the taper -> Pipeline.Q5 caught=True
+Fault the tapered end redrawn with the dabs spaced for full width -> Pipeline.Q5 caught=True
+Fault only the end's own dabs redrawn, not the body passing through its tiles -> Pipeline.Q5 caught=True
+Fault a tapered stroke stops short of where the pen lifted -> Pipeline.Q5 caught=True
+Fault no minimum width -> Pipeline.Q5 caught=True
+Fault the dead zone still draws at the minimum width -> Pipeline.Q6 caught=True
+Fault stroke opacity applied twice when committing -> Layers.L3 caught=True
+Fault undo saves the whole layer before every stroke -> Layers.L5 caught=True
+Fault layer property changes not recorded for undo -> Layers.L6 caught=True
+Fault a deleted layer not charged to the undo budget -> History.L7 caught=True
+Fault the commit marks the stroke for redisplay -> Performance.PF6 caught=True
+Fault the whole view redrawn for every change of paint -> Performance.PF7 caught=True
+Fault export without bringing the document canvas up to date -> ImageTests.T4 caught=True
+Fault inclusive right edge -> Geometry.S1 caught=True
+Fault divide by 256 -> Geometry.C1 caught=True
+Fault a shell that converts screen to document ignoring its own canvas position -> Architecture.AR1 caught=True
+Fault smoothing strength ignored (position) -> Pipeline.Q3 caught=True
+Fault tilt direction not turned by the view rotation (through the app) -> ViewReference.V8 caught=True
+Fault swap replaces the background -> Interactive.K7 caught=True
+Fault stroke changes favorites -> Interactive.K6 caught=True
+Fault eyedropper reads paper only -> Interactive.K8 caught=True
+Fault pin toggle ignored -> Workflow.Promoted caught=True
+Fault switch keeps uncommitted brush changes -> Interactive.SwitchCancelsPreview caught=True
+Fault skip dirty prompt -> Interactive.DirtyClose caught=True
+Fault spacing in whole pixels -> BrushReference.B2 caught=True
+Fault opaque opacity brush -> BrushReference.C3 caught=True
+Fault snap line start -> Geometry.S3 caught=True
+Fault forget distance between reports -> BrushReference.B1 caught=True
+Fault favorite context actions ignored -> PaletteTests.K5 caught=True
+Fault tip interpreted as barrel -> Recordings.TipMask caught=True
+Fault size backing in DIPs -> DisplayMath.D1 caught=True
+Fault drop fractional canvas offset -> DisplayMath.D3 caught=True
+Fault omit partially painted tiles -> Integration.C4 caught=True
+Fault allocate alpha on every stroke -> TileChecks.WP2 caught=True
+Fault pan not rounded and smoothing on at 100% (seen on screen) -> ProjectView.V9 caught=True
+2026-12-15T15:47:06.8605086-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage0/bin/Release/net11.0-windows/Pen.App.Stage0.exe --selftest --profile
+SELFTEST Pen 0
+[PASS] L0.dpi-awareness          PerMonitorV2
+[PASS] L0.window-placement       client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query          answered 0x19, expected 0x19
+[PASS] L0.scale                  2.25x
+[PASS] Cancel                    discarded
+[PASS] L1.surface-physical       bitmap 2160x1438, expected 2160x1438 (= ceil(960x639 logical x 2.25))
+[PASS] L1.surface-alignment      origin 840.00,378.00px
+[PASS] L1.presentation-1to1      bitmap 2160x1438 presented at 2160.0x1438.0 device px
+[PASS] L2.recording-subpixel     0.0% of 480 recorded points are on whole pixels
+[PASS] L3.conversion-snap        0.0% of converted points land on whole device pixels
+[PASS] L3.conversion-lossless    mean turn angle in 0.74 deg, out 0.74 deg (delta 0.00)
+[PASS] L3.origin-tracks-window   moved 37,23px; conversion followed
+[PASS] L1.presentation-sampling  markers 540x359 surface px apart appeared 540.0x359.0 device px apart (x 1.000, y 1.000; 1225/1225 px matched, 1225 drawn)
+[PASS] D2                        128 square checkerboard at one device pixel
+[PASS] V9                        0 mismatches in 300 x 200 with one-pixel border
+[PASS] WP8                       Fit contact n=91 median=0.140 ms p95=0.482 max=1.162, uploads=148
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       Fit hover n=91 median=0.086 ms p95=0.140 max=0.143, uploads=0
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       200% contact n=91 median=0.091 ms p95=0.300 max=0.509, uploads=125
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       200% hover n=91 median=0.033 ms p95=0.049 max=0.092, uploads=0
+[PASS] WP1                       uploads follow contact
+[PASS] WP3                       no application frame callbacks in idle second
+RESULT 24/24 passed
+
+2026-12-15T15:47:19.2629430-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage0/bin/Release/net11.0-windows/Pen.App.Stage0.exe --replay
+90 samples · 490.3 ms · 47.9% · 0° · 121.0, 0.0
+961 samples · 4002.6 ms · 47.9% · 0° · 121.0, 0.0
+201 samples · 1012.8 ms · 47.9% · 0° · 121.0, 0.0
+4365 samples · 22336.5 ms · 47.9% · 0° · 121.0, 0.0
+4818 samples · 27023.9 ms · 47.9% · 0° · 121.0, 0.0
+1566 samples · 9027.1 ms · 47.9% · 0° · 121.0, 0.0
+480 samples · 2401.4 ms · 47.9% · 0° · 121.0, 0.0
+120 samples · 627.9 ms · 47.9% · 0° · 121.0, 0.0
+2070 samples · 11515.8 ms · 47.9% · 0° · 121.0, 0.0
+Updated 3858 display tiles in replay
+SELFTEST Pen 0
+[PASS] L0.dpi-awareness     PerMonitorV2
+[PASS] L0.window-placement  client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query     answered 0x19, expected 0x19
+[PASS] L0.scale             2.25x
+[PASS] Replay               fast-stroke.json · 90 samples, 1 commits
+[PASS] WA3/I2               fast-stroke.json direct core vs frame loop
+[PASS] Replay               figure-eight.json · 961 samples, 1 commits
+[PASS] WA3/I2               figure-eight.json direct core vs frame loop
+[PASS] Replay               low-pressure-noise.csv · 201 samples, 1 commits
+[PASS] WA3/I2               low-pressure-noise.csv direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-171943.json · 4365 samples, 5 commits
+[PASS] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-171943.json direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-172050.json · 4818 samples, 12 commits
+[PASS] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-172050.json direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-172455.json · 1566 samples, 4 commits
+[PASS] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-172455.json direct core vs frame loop
+[PASS] Replay               reference-curve.csv · 480 samples, 1 commits
+[PASS] WA3/I2               reference-curve.csv direct core vs frame loop
+[PASS] Replay               slow-second-point.csv · 120 samples, 1 commits
+[PASS] WA3/I2               slow-second-point.csv direct core vs frame loop
+[PASS] Replay               wmpointer-hardware-stroke.csv · 2070 samples, 1 commits
+[PASS] WA3/I2               wmpointer-hardware-stroke.csv direct core vs frame loop
+[PASS] Partial1             47.9%, 0 degrees, mirror False
+[PASS] Partial2             100.0%, 0 degrees, mirror False
+[PASS] Partial3             35.0%, 21 degrees, mirror True
+RESULT 25/25 passed
+
+2026-12-15T15:48:41.7572193-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage0/bin/Release/net11.0-windows/Pen.App.Stage0.exe --selftest --inject
+--inject: synthetic pen on this canvas only. Changing foreground stops the test.
+SELFTEST Pen 0
+[PASS] L0.dpi-awareness          PerMonitorV2
+[PASS] L0.window-placement       client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query          answered 0x19, expected 0x19
+[PASS] L0.scale                  2.25x
+[PASS] Cancel                    discarded
+[PASS] L1.surface-physical       bitmap 2160x1438, expected 2160x1438 (= ceil(960x639 logical x 2.25))
+[PASS] L1.surface-alignment      origin 840.00,378.00px
+[PASS] L1.presentation-1to1      bitmap 2160x1438 presented at 2160.0x1438.0 device px
+[PASS] L2.recording-subpixel     0.0% of 480 recorded points are on whole pixels
+[PASS] L3.conversion-snap        0.0% of converted points land on whole device pixels
+[PASS] L3.conversion-lossless    mean turn angle in 0.74 deg, out 0.74 deg (delta 0.00)
+[PASS] L3.origin-tracks-window   moved 37,23px; conversion followed
+[PASS] L1.presentation-sampling  markers 540x359 surface px apart appeared 540.0x359.0 device px apart (x 1.000, y 1.000; 1225/1225 px matched, 1225 drawn)
+[PASS] D2                        128 square checkerboard at one device pixel
+[PASS] V9                        0 mismatches in 300 x 200 with one-pixel border
+[PASS] I1.arbitrary              110 delivered, 110 mapped. Max aim error 0.108959, mapping 0.00000000, commits 1
+[PASS] I1.calibration            11 horizontal, 9 vertical
+[PASS] I1.calibrated             110 delivered, 110 mapped. Max aim error 0.007438, mapping 0.00000000, commits 1
+[PASS] I2.inject                 mapped contact pixels vs core
+RESULT 19/19 passed
+
+2026-12-15T15:48:50.5956121-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage0/bin/Release/net11.0-windows/Pen.App.Stage0.exe --bench --gate
+PASS  fast        trial 1/5  interval p95 16.87 ms, late 0, app work p95 0.37 ms, pen-up max 0.17 ms
+PASS  fast        trial 2/5  interval p95 16.87 ms, late 0, app work p95 0.12 ms, pen-up max 0.06 ms
+PASS  fast        trial 3/5  interval p95 16.84 ms, late 0, app work p95 0.11 ms, pen-up max 0.08 ms
+PASS  fast        trial 4/5  interval p95 16.83 ms, late 0, app work p95 0.1 ms, pen-up max 0.06 ms
+PASS  fast        trial 5/5  interval p95 16.77 ms, late 0, app work p95 0.11 ms, pen-up max 0.06 ms
+PASS  slowLight   trial 1/5  interval p95 16.78 ms, late 0, app work p95 0.08 ms, pen-up max 0.03 ms
+PASS  slowLight   trial 2/5  interval p95 16.78 ms, late 0, app work p95 0.05 ms, pen-up max 0.03 ms
+PASS  slowLight   trial 3/5  interval p95 16.77 ms, late 0, app work p95 0.04 ms, pen-up max 0.03 ms
+PASS  slowLight   trial 4/5  interval p95 16.76 ms, late 0, app work p95 0.04 ms, pen-up max 0.03 ms
+PASS  slowLight   trial 5/5  interval p95 16.75 ms, late 0, app work p95 0.04 ms, pen-up max 0.03 ms
+PASS  loops       trial 1/5  interval p95 16.79 ms, late 0, app work p95 0.12 ms, pen-up max 0.03 ms
+PASS  loops       trial 2/5  interval p95 16.78 ms, late 0, app work p95 0.06 ms, pen-up max 0.04 ms
+PASS  loops       trial 3/5  interval p95 16.78 ms, late 0, app work p95 0.06 ms, pen-up max 0.04 ms
+PASS  loops       trial 4/5  interval p95 16.8 ms, late 0, app work p95 0.06 ms, pen-up max 0.04 ms
+PASS  loops       trial 5/5  interval p95 16.78 ms, late 0, app work p95 0.06 ms, pen-up max 0.04 ms
+PASS  largestFit  trial 1/5  interval p95 16.79 ms, late 0, app work p95 0.82 ms, pen-up max 0.04 ms
+PASS  largestFit  trial 2/5  interval p95 16.8 ms, late 0, app work p95 0.65 ms, pen-up max 0.1 ms
+PASS  largestFit  trial 3/5  interval p95 16.78 ms, late 0, app work p95 0.26 ms, pen-up max 0.13 ms
+PASS  largestFit  trial 4/5  interval p95 16.78 ms, late 0, app work p95 0.29 ms, pen-up max 0.61 ms
+PASS  largestFit  trial 5/5  interval p95 16.81 ms, late 0, app work p95 0.48 ms, pen-up max 0.05 ms
+PASS  largest200  trial 1/5  interval p95 16.89 ms, late 0, app work p95 0.53 ms, pen-up max 0.23 ms
+PASS  largest200  trial 2/5  interval p95 16.75 ms, late 0, app work p95 0.24 ms, pen-up max 0.21 ms
+PASS  largest200  trial 3/5  interval p95 16.79 ms, late 0, app work p95 0.28 ms, pen-up max 0.19 ms
+PASS  largest200  trial 4/5  interval p95 16.8 ms, late 0, app work p95 0.28 ms, pen-up max 0.03 ms
+PASS  largest200  trial 5/5  interval p95 16.76 ms, late 0, app work p95 0.23 ms, pen-up max 0.02 ms
+PASS  afterSwitch trial 1/5  interval p95 16.84 ms, late 0, app work p95 0.13 ms, pen-up max 0.05 ms
+PASS  afterSwitch trial 2/5  interval p95 16.84 ms, late 0, app work p95 0.08 ms, pen-up max 0.06 ms
+PASS  afterSwitch trial 3/5  interval p95 16.74 ms, late 0, app work p95 0.08 ms, pen-up max 0.05 ms
+PASS  afterSwitch trial 4/5  interval p95 16.9 ms, late 0, app work p95 0.11 ms, pen-up max 0.06 ms
+PASS  afterSwitch trial 5/5  interval p95 16.81 ms, late 0, app work p95 0.08 ms, pen-up max 0.05 ms
+PASS  sustained   trial 1/5  interval p95 16.8 ms, late 0, app work p95 0.06 ms, pen-up max 0.05 ms
+PASS  sustained   trial 2/5  interval p95 16.79 ms, late 0, app work p95 0.05 ms, pen-up max 0.06 ms
+PASS  sustained   trial 3/5  interval p95 16.78 ms, late 0, app work p95 0.05 ms, pen-up max 0.04 ms
+PASS  sustained   trial 4/5  interval p95 16.79 ms, late 0, app work p95 0.05 ms, pen-up max 0.06 ms
+PASS  sustained   trial 5/5  interval p95 16.79 ms, late 0, app work p95 0.05 ms, pen-up max 0.1 ms
+bench-results/0-20261215-154851-wgl.json
+2026-12-15T15:57:00.5489416-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage1/bin/Release/net11.0-windows/Pen.App.Stage1.exe --selftest --profile
+SELFTEST Pen 1
+[PASS] L0.dpi-awareness          PerMonitorV2
+[PASS] L0.window-placement       client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query          answered 0x19, expected 0x19
+[PASS] L0.scale                  2.25x
+[PASS] Cancel                    discarded
+[PASS] L1.surface-physical       bitmap 1575x1440, expected 1575x1440 (= ceil(700x640 logical x 2.25))
+[PASS] L1.surface-alignment      origin 840.00,376.00px
+[PASS] L1.presentation-1to1      bitmap 1575x1440 presented at 1575.0x1440.0 device px
+[PASS] L2.recording-subpixel     0.0% of 480 recorded points are on whole pixels
+[PASS] L3.conversion-snap        0.0% of converted points land on whole device pixels
+[PASS] L3.conversion-lossless    mean turn angle in 0.74 deg, out 0.74 deg (delta 0.00)
+[PASS] L3.origin-tracks-window   moved 37,23px; conversion followed
+[PASS] L1.presentation-sampling  markers 393x360 surface px apart appeared 393.0x360.0 device px apart (x 1.000, y 1.000; 1296/1296 px matched, 1296 drawn)
+[PASS] D2                        128 square checkerboard at one device pixel
+[PASS] V9                        0 mismatches in 300 x 200 with one-pixel border
+[PASS] WI4                       dock entry ignored, canvas exit retained
+[PASS] I6/I7                     cancelled on switch
+[PASS] WI5                       WintabDigitizer -> AvaloniaPointer
+[PASS] I9                        no tail
+[PASS] I8                        two contacts with barrel held
+[PASS] I13                       eraser red
+[PASS] I10                       clear mid contact
+[PASS] Graph                     one per sample
+[PASS] I11                       exit hides outline
+[PASS] Layout                    Light canvas 0, 40, 700, 640 chart bottom 604.4
+[PASS] Layout                    Dark canvas 0, 40, 700, 640 chart bottom 604.4
+[PASS] WP8                       Fit contact n=94 median=0.114 ms p95=0.317 max=0.537, uploads=146
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       Fit hover n=96 median=0.041 ms p95=0.047 max=0.052, uploads=0
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       200% contact n=95 median=0.091 ms p95=0.159 max=0.319, uploads=123
+[PASS] WP1                       uploads follow contact
+[PASS] WP8                       200% hover n=95 median=0.029 ms p95=0.034 max=0.046, uploads=0
+[PASS] WP1                       uploads follow contact
+[FAIL] WP3                       no application frame callbacks in idle second
+RESULT 34/35 passed
+
+2026-12-15T15:57:14.2581050-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage1/bin/Release/net11.0-windows/Pen.App.Stage1.exe --replay
+90 samples · 490.2 ms · 100.0% · 0° · 0.0, 0.0
+961 samples · 4010.5 ms · 100.0% · 0° · 0.0, 0.0
+201 samples · 1014.8 ms · 100.0% · 0° · 0.0, 0.0
+4365 samples · 22344.8 ms · 100.0% · 0° · 0.0, 0.0
+4818 samples · 27031.5 ms · 100.0% · 0° · 0.0, 0.0
+1566 samples · 9029.9 ms · 100.0% · 0° · 0.0, 0.0
+480 samples · 2401.1 ms · 100.0% · 0° · 0.0, 0.0
+120 samples · 629.8 ms · 100.0% · 0° · 0.0, 0.0
+2070 samples · 11506.6 ms · 100.0% · 0° · 0.0, 0.0
+Updated 3317 display tiles in replay
+SELFTEST Pen 1
+[PASS] L0.dpi-awareness     PerMonitorV2
+[PASS] L0.window-placement  client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query     answered 0x19, expected 0x19
+[PASS] L0.scale             2.25x
+[PASS] Replay               fast-stroke.json · 90 samples, 1 commits
+[PASS] WA3/I2               fast-stroke.json direct core vs frame loop
+[PASS] Replay               figure-eight.json · 961 samples, 1 commits
+[PASS] WA3/I2               figure-eight.json direct core vs frame loop
+[PASS] Replay               low-pressure-noise.csv · 201 samples, 1 commits
+[PASS] WA3/I2               low-pressure-noise.csv direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-171943.json · 4365 samples, 5 commits
+[PASS] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-171943.json direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-172050.json · 4818 samples, 12 commits
+[PASS] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-172050.json direct core vs frame loop
+[PASS] Replay               multi-stroke-intuosprolarge-2025-20261008-172455.json · 1566 samples, 4 commits
+[PASS] WA3/I2               multi-stroke-intuosprolarge-2025-20261008-172455.json direct core vs frame loop
+[PASS] Replay               reference-curve.csv · 480 samples, 1 commits
+[PASS] WA3/I2               reference-curve.csv direct core vs frame loop
+[PASS] Replay               slow-second-point.csv · 120 samples, 1 commits
+[PASS] WA3/I2               slow-second-point.csv direct core vs frame loop
+[PASS] Replay               wmpointer-hardware-stroke.csv · 2070 samples, 1 commits
+[PASS] WA3/I2               wmpointer-hardware-stroke.csv direct core vs frame loop
+[PASS] Partial1             100.0%, 0 degrees, mirror False
+[PASS] Partial2             100.0%, 0 degrees, mirror False
+[PASS] Partial3             35.0%, 21 degrees, mirror True
+RESULT 25/25 passed
+
+2026-12-15T15:58:36.6420590-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage1/bin/Release/net11.0-windows/Pen.App.Stage1.exe --selftest --inject
+--inject: synthetic pen on this canvas only. Changing foreground stops the test.
+SELFTEST Pen 1
+[PASS] L0.dpi-awareness          PerMonitorV2
+[PASS] L0.window-placement       client 2160x1530 at 840,286; work area 3840x2052 at 0,0
+[PASS] L0.gesture-query          answered 0x19, expected 0x19
+[PASS] L0.scale                  2.25x
+[PASS] Cancel                    discarded
+[PASS] L1.surface-physical       bitmap 1575x1440, expected 1575x1440 (= ceil(700x640 logical x 2.25))
+[PASS] L1.surface-alignment      origin 840.00,376.00px
+[PASS] L1.presentation-1to1      bitmap 1575x1440 presented at 1575.0x1440.0 device px
+[PASS] L2.recording-subpixel     0.0% of 480 recorded points are on whole pixels
+[PASS] L3.conversion-snap        0.0% of converted points land on whole device pixels
+[PASS] L3.conversion-lossless    mean turn angle in 0.74 deg, out 0.74 deg (delta 0.00)
+[PASS] L3.origin-tracks-window   moved 37,23px; conversion followed
+[PASS] L1.presentation-sampling  markers 393x360 surface px apart appeared 393.0x360.0 device px apart (x 1.000, y 1.000; 1296/1296 px matched, 1296 drawn)
+[PASS] D2                        128 square checkerboard at one device pixel
+[PASS] V9                        0 mismatches in 300 x 200 with one-pixel border
+[PASS] WI4                       dock entry ignored, canvas exit retained
+[PASS] I6/I7                     cancelled on switch
+[PASS] WI5                       AvaloniaPointer -> WintabDigitizer
+[PASS] I9                        no tail
+[PASS] I8                        two contacts with barrel held
+[PASS] I13                       eraser red
+[PASS] I10                       clear mid contact
+[PASS] Graph                     one per sample
+[PASS] I11                       exit hides outline
+[PASS] I1.arbitrary              110 delivered, 110 mapped. Max aim error 0.053870, mapping 0.00000000, commits 1
+[PASS] I1.calibration            21 horizontal, 19 vertical
+[PASS] I1.calibrated             110 delivered, 110 mapped. Max aim error 0.007793, mapping 0.00000000, commits 1
+[PASS] I2.inject                 mapped contact pixels vs core
+RESULT 28/28 passed
+
+2026-12-15T15:58:45.5286098-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage1/bin/Release/net11.0-windows/Pen.App.Stage1.exe --bench --gate
+PASS  fast        trial 1/5  interval p95 16.83 ms, late 0, app work p95 0.62 ms, pen-up max 0.33 ms
+PASS  fast        trial 2/5  interval p95 16.93 ms, late 0, app work p95 0.76 ms, pen-up max 0.12 ms
+PASS  fast        trial 3/5  interval p95 16.82 ms, late 0, app work p95 0.44 ms, pen-up max 0.15 ms
+PASS  fast        trial 4/5  interval p95 16.81 ms, late 0, app work p95 0.44 ms, pen-up max 0.15 ms
+PASS  fast        trial 5/5  interval p95 16.83 ms, late 0, app work p95 0.44 ms, pen-up max 0.12 ms
+PASS  slowLight   trial 1/5  interval p95 16.81 ms, late 0, app work p95 0.09 ms, pen-up max 0.03 ms
+PASS  slowLight   trial 2/5  interval p95 16.79 ms, late 0, app work p95 0.06 ms, pen-up max 0.04 ms
+PASS  slowLight   trial 3/5  interval p95 16.75 ms, late 0, app work p95 0.06 ms, pen-up max 0.04 ms
+PASS  slowLight   trial 4/5  interval p95 16.83 ms, late 0, app work p95 0.06 ms, pen-up max 0.05 ms
+PASS  slowLight   trial 5/5  interval p95 16.77 ms, late 0, app work p95 0.06 ms, pen-up max 0.05 ms
+PASS  loops       trial 1/5  interval p95 16.82 ms, late 0, app work p95 0.16 ms, pen-up max 0.05 ms
+PASS  loops       trial 2/5  interval p95 16.78 ms, late 0, app work p95 0.12 ms, pen-up max 0.05 ms
+PASS  loops       trial 3/5  interval p95 16.8 ms, late 0, app work p95 0.12 ms, pen-up max 0.06 ms
+PASS  loops       trial 4/5  interval p95 16.79 ms, late 0, app work p95 0.12 ms, pen-up max 0.05 ms
+PASS  loops       trial 5/5  interval p95 16.79 ms, late 0, app work p95 0.12 ms, pen-up max 0.06 ms
+PASS  largestFit  trial 1/5  interval p95 16.81 ms, late 0, app work p95 1.75 ms, pen-up max 1.46 ms
+PASS  largestFit  trial 2/5  interval p95 16.84 ms, late 0, app work p95 1.76 ms, pen-up max 0.14 ms
+PASS  largestFit  trial 3/5  interval p95 16.87 ms, late 0, app work p95 1.67 ms, pen-up max 0.6 ms
+PASS  largestFit  trial 4/5  interval p95 16.83 ms, late 0, app work p95 1.64 ms, pen-up max 0.8 ms
+PASS  largestFit  trial 5/5  interval p95 16.81 ms, late 0, app work p95 1.57 ms, pen-up max 0.15 ms
+PASS  largest200  trial 1/5  interval p95 16.82 ms, late 0, app work p95 0.69 ms, pen-up max 0.03 ms
+PASS  largest200  trial 2/5  interval p95 16.82 ms, late 0, app work p95 0.66 ms, pen-up max 0.03 ms
+PASS  largest200  trial 3/5  interval p95 16.83 ms, late 0, app work p95 0.67 ms, pen-up max 0.14 ms
+PASS  largest200  trial 4/5  interval p95 16.79 ms, late 0, app work p95 0.64 ms, pen-up max 0.03 ms
+PASS  largest200  trial 5/5  interval p95 16.84 ms, late 0, app work p95 0.64 ms, pen-up max 0.49 ms
+PASS  afterSwitch trial 1/5  interval p95 16.89 ms, late 0, app work p95 0.73 ms, pen-up max 0.38 ms
+PASS  afterSwitch trial 2/5  interval p95 16.83 ms, late 0, app work p95 0.61 ms, pen-up max 0.35 ms
+PASS  afterSwitch trial 3/5  interval p95 16.86 ms, late 0, app work p95 0.63 ms, pen-up max 1.22 ms
+PASS  afterSwitch trial 4/5  interval p95 16.82 ms, late 0, app work p95 0.52 ms, pen-up max 0.23 ms
+PASS  afterSwitch trial 5/5  interval p95 16.83 ms, late 0, app work p95 0.78 ms, pen-up max 1.03 ms
+PASS  sustained   trial 1/5  interval p95 16.79 ms, late 0, app work p95 0.12 ms, pen-up max 0.11 ms
+PASS  sustained   trial 2/5  interval p95 16.78 ms, late 0, app work p95 0.11 ms, pen-up max 0.23 ms
+PASS  sustained   trial 3/5  interval p95 16.79 ms, late 0, app work p95 0.11 ms, pen-up max 0.1 ms
+PASS  sustained   trial 4/5  interval p95 16.79 ms, late 0, app work p95 0.11 ms, pen-up max 0.1 ms
+PASS  sustained   trial 5/5  interval p95 16.79 ms, late 0, app work p95 0.11 ms, pen-up max 0.09 ms
+bench-results/1-20261215-155846-wgl.json
+2026-12-15T16:09:51.1237277-08:00 C:\Users\seven\Documents\ChatGPT\DevNotes_Project\codex-winpendemo-2\scratch\qualification4\src\Pen.App.Stage2A/bin/Release/net11.0-windows/Pen.App.Stage2A.exe --selftest --profile
